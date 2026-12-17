@@ -55,8 +55,11 @@ export function simulateSummary(text: string, title?: string) {
   return s.length > 96 ? s.slice(0, 93).trimEnd() + '…' : s.replace(/[.!?]$/, '')
 }
 
+const stemCache = new Map<string, Set<string>>()
 function stems(text: string) {
-  return new Set(
+  const hit = stemCache.get(text)
+  if (hit) return hit
+  const out = new Set(
     text
       .toLowerCase()
       .replace(/[^a-z\s]/g, ' ')
@@ -64,15 +67,18 @@ function stems(text: string) {
       .filter((w) => w.length > 2 && !STOP.has(w))
       .map((w) => w.slice(0, 4)),
   )
+  stemCache.set(text, out)
+  return out
 }
 
 /** Dice overlap of word stems, nudged by department and distance. Demo only. */
 export function simulateSimilarity(
-  a: { text: string; department: Department | null; latitude?: number | null; longitude?: number | null },
-  b: { text: string; department: Department | null; latitude?: number | null; longitude?: number | null },
+  a: { text: string; translated_text?: string | null; department: Department | null; latitude?: number | null; longitude?: number | null },
+  b: { text: string; translated_text?: string | null; department: Department | null; latitude?: number | null; longitude?: number | null },
 ) {
-  const A = stems(a.text)
-  const B = stems(b.text)
+  // non-English petitions are compared through their English translation when one exists
+  const A = stems(a.translated_text || a.text)
+  const B = stems(b.translated_text || b.text)
   if (!A.size || !B.size) return 0
   let inter = 0
   A.forEach((w) => B.has(w) && inter++)

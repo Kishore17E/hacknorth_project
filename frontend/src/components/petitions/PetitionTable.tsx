@@ -23,7 +23,7 @@ function Th({ label, k, sort, onSort, className = '' }: { label: string; k?: Sor
   )
 }
 
-export function PetitionTable({ items, sort, onSort, compact, showConfidence = true }: { items: Petition[]; sort?: Sort; onSort?: (k: SortKey) => void; compact?: boolean; showConfidence?: boolean }) {
+export function PetitionTable({ items, sort, onSort, compact, showConfidence = true, selected, onSelect }: { items: Petition[]; sort?: Sort; onSort?: (k: SortKey) => void; compact?: boolean; showConfidence?: boolean; selected?: Set<string>; onSelect?: (refs: string[], on: boolean) => void }) {
   const navigate = useNavigate()
   const open = (p: Petition) => navigate(`/admin/petitions/${p.reference_code}`)
   const py = compact ? 'py-2' : 'py-3.5'
@@ -32,6 +32,7 @@ export function PetitionTable({ items, sort, onSort, compact, showConfidence = t
       <table className="w-full min-w-[860px] text-sm">
         <thead>
           <tr className="border-b border-line text-left text-[11px] tracking-wider text-dim uppercase">
+            {onSelect && <th className="w-10 pl-4"><input type="checkbox" aria-label="Select all on this page" className="size-4 accent-[var(--cp-accent)]" checked={items.length > 0 && items.every((p) => selected?.has(p.reference_code))} onChange={(e) => onSelect(items.map((p) => p.reference_code), e.target.checked)} /></th>}
             <Th label="Reference" />
             <Th label="Summary" />
             <Th label="Department" k="department" sort={sort} onSort={onSort} />
@@ -45,7 +46,8 @@ export function PetitionTable({ items, sort, onSort, compact, showConfidence = t
         <tbody className="divide-y divide-line">
           {items.map((p) => (
             <tr key={p.reference_code} tabIndex={0} onClick={() => open(p)} onKeyDown={(e) => e.key === 'Enter' && open(p)}
-              className="group cursor-pointer transition-colors hover:bg-white/[0.03] focus:bg-white/[0.04] focus:outline-none">
+              className={clsx('group cursor-pointer transition-colors hover:bg-tint/[0.03] focus:bg-tint/[0.04] focus:outline-none', selected?.has(p.reference_code) && 'bg-cyan/[0.05]')}>
+              {onSelect && <td className="pl-4" onClick={(e) => e.stopPropagation()}><input type="checkbox" aria-label={`Select ${p.reference_code}`} className="size-4 accent-[var(--cp-accent)]" checked={!!selected?.has(p.reference_code)} onChange={(e) => onSelect([p.reference_code], e.target.checked)} /></td>}
               <td className={clsx('px-4 font-mono text-xs whitespace-nowrap text-muted', py)}>{p.reference_code}</td>
               <td className={clsx('max-w-[380px] px-4', py)}>
                 <p className="truncate font-medium">{p.summary}</p>
@@ -90,7 +92,7 @@ export function PetitionCards({ items }: { items: Petition[] }) {
           </div>
           {p.department_confidence != null && (
             <div className="mt-3 flex items-center gap-2 text-[11px] text-dim">
-              <span className="h-1 flex-1 rounded-full bg-white/5"><span className="block h-full rounded-full bg-cyan/70" style={{ width: pct(p.department_confidence) }} /></span>
+              <span className="h-1 flex-1 rounded-full bg-tint/5"><span className="block h-full rounded-full bg-cyan/70" style={{ width: pct(p.department_confidence) }} /></span>
               {pct(p.department_confidence)} confidence
             </div>
           )}

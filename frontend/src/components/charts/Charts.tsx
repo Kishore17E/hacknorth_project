@@ -15,7 +15,7 @@ export function DepartmentBars({ data, onSelect, height = 260 }: { data: { depar
         <XAxis dataKey="department" {...AXIS} interval={0} tick={{ fontSize: 11 }} tickFormatter={shortDept} />
         <YAxis {...AXIS} allowDecimals={false} />
         <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
-        <Bar dataKey="total" name="Petitions" radius={[6, 6, 0, 0]} maxBarSize={44} cursor={onSelect ? 'pointer' : undefined}
+        <Bar isAnimationActive={false} dataKey="total" name="Petitions" radius={[6, 6, 0, 0]} maxBarSize={44} cursor={onSelect ? 'pointer' : undefined}
           onClick={(d: unknown) => onSelect?.((d as { department: Department }).department)}>
           {data.map((d) => <Cell key={d.department} fill={DEPT_META[d.department].color} fillOpacity={0.85} />)}
         </Bar>
@@ -45,7 +45,7 @@ export function UrgencyDonut({ data, onSelect, height = 220 }: { data: { urgency
       <ul className="w-full space-y-2.5 text-sm">
         {data.map((d) => (
           <li key={d.urgency}>
-            <button onClick={() => onSelect?.(d.urgency)} disabled={!onSelect} className="flex w-full items-center gap-2 rounded-lg px-1 py-0.5 text-left enabled:hover:bg-white/5">
+            <button onClick={() => onSelect?.(d.urgency)} disabled={!onSelect} className="flex w-full items-center gap-2 rounded-lg px-1 py-0.5 text-left enabled:hover:bg-tint/5">
               <span className="size-2.5 rounded-sm" style={{ background: URGENCY_META[d.urgency].color }} />
               <span className="text-muted">{d.urgency}</span>
               <span className="ml-auto font-medium tabular-nums">{d.count}</span>
@@ -71,8 +71,8 @@ export function TrendArea({ data, height = 260 }: { data: { label: string; submi
         <YAxis {...AXIS} allowDecimals={false} />
         <Tooltip content={<ChartTooltip />} />
         <Legend wrapperStyle={legendStyle} iconType="circle" iconSize={8} />
-        <Area type="monotone" dataKey="submitted" name="Submitted" stroke="#53E0D0" strokeWidth={2} fill="url(#g-sub)" />
-        <Area type="monotone" dataKey="resolved" name="Resolved" stroke="#579BFF" strokeWidth={2} fill="url(#g-res)" />
+        <Area isAnimationActive={false} type="monotone" dataKey="submitted" name="Submitted" stroke="#53E0D0" strokeWidth={2} fill="url(#g-sub)" />
+        <Area isAnimationActive={false} type="monotone" dataKey="resolved" name="Resolved" stroke="#579BFF" strokeWidth={2} fill="url(#g-res)" />
       </AreaChart>
     </ResponsiveContainer>
   )
@@ -86,7 +86,7 @@ export function StatusBars({ data, onSelect, height = 220 }: { data: { status: S
         <XAxis type="number" {...AXIS} allowDecimals={false} />
         <YAxis type="category" dataKey="status" {...AXIS} width={92} tick={{ fill: '#92A4B8', fontSize: 12 }} />
         <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
-        <Bar dataKey="count" name="Petitions" radius={[0, 6, 6, 0]} barSize={16} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { status: Status }).status)}>
+        <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={[0, 6, 6, 0]} barSize={16} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { status: Status }).status)}>
           {data.map((d) => <Cell key={d.status} fill={STATUS_META[d.status].color} />)}
         </Bar>
       </BarChart>
@@ -104,7 +104,7 @@ export function WorkloadStacked({ data, height = 260 }: { data: ({ department: D
         <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
         <Legend wrapperStyle={legendStyle} iconType="circle" iconSize={8} />
         {(['Critical', 'High', 'Medium', 'Low'] as Urgency[]).map((u, i, arr) => (
-          <Bar key={u} dataKey={u} stackId="w" fill={URGENCY_META[u].color} maxBarSize={44} radius={i === arr.length - 1 ? [6, 6, 0, 0] : 0} />
+          <Bar isAnimationActive={false} key={u} dataKey={u} stackId="w" fill={URGENCY_META[u].color} maxBarSize={44} radius={i === arr.length - 1 ? [6, 6, 0, 0] : 0} />
         ))}
       </BarChart>
     </ResponsiveContainer>

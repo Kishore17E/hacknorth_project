@@ -14,14 +14,14 @@ function ConfidenceRing({ value, color }: { value: number; color: string }) {
       <circle cx="32" cy="32" r={r} fill="none" stroke="rgba(146,164,184,0.12)" strokeWidth="6" />
       <motion.circle cx="32" cy="32" r={r} fill="none" stroke={color} strokeWidth="6" strokeLinecap="round" strokeDasharray={c}
         initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c * (1 - value) }} transition={{ duration: 0.9, ease: 'easeOut' }} />
-      <text x="32" y="36" textAnchor="middle" transform="rotate(90 32 32)" fill="#F1F5FA" fontSize="14" fontWeight="600" fontFamily="Space Grotesk">{Math.round(value * 100)}%</text>
+      <text x="32" y="36" textAnchor="middle" transform="rotate(90 32 32)" className="fill-fg" fontSize="14" fontWeight="600" fontFamily="Space Grotesk">{Math.round(value * 100)}%</text>
     </svg>
   )
 }
 
 /** The AI's suggestions, always presented as suggestions (never as official decisions). */
-export function AIAnalysisPanel({ p, loading }: { p: Petition | null; loading?: boolean }) {
-  const source = !p ? null : p.simulated ? { label: 'Demo simulation', tip: 'Keyword rules in the browser (demo mode), not the CivicPulse AI model.' } : IS_MOCK ? { label: 'Synthetic record', tip: 'Hand-written demo data, not model output.' } : null
+export function AIAnalysisPanel({ p, loading, nextAction }: { p: Petition | null; loading?: boolean; nextAction?: { text: string; source: string } | null }) {
+  const source = !p ? null : p.simulated ? { label: 'Demo simulation · rule-based', tip: 'Keyword rules in the browser (demo mode), not the CivicPulse AI model.' } : IS_MOCK ? { label: 'Synthetic record', tip: 'Hand-written demo data, not model output.' } : null
   return (
     <section className="panel relative overflow-hidden">
       <div className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-cyan/10 blur-3xl" />
@@ -29,7 +29,7 @@ export function AIAnalysisPanel({ p, loading }: { p: Petition | null; loading?: 
         <Sparkles className="size-4 text-cyan" />
         <h2 className="text-[15px] font-semibold">AI analysis</h2>
         <span className="rounded-md bg-cyan/10 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-cyan uppercase">Suggestion</span>
-        {source && <DemoTag label={source.label} title={source.tip} />}
+        {source ? <DemoTag label={source.label} title={source.tip} /> : p && <span className="rounded-md bg-ok/10 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-ok uppercase">Model output</span>}
         <span className="ml-auto text-[11px] text-dim">Requires officer confirmation</span>
       </header>
       {loading || !p ? (
@@ -59,7 +59,11 @@ export function AIAnalysisPanel({ p, loading }: { p: Petition | null; loading?: 
           </div>
           <div className="rounded-xl border-l-2 border-cyan/60 bg-cyan/[0.04] py-3 pr-4 pl-4">
             <p className="kicker">Why this urgency</p>
-            <p className="mt-1 text-sm leading-relaxed text-fg/90">{p.urgency_reason || 'No explanation was provided by the backend.'}</p>
+            <p className="mt-1 text-sm leading-relaxed text-fg/90">{p.urgency_reason || 'Unavailable: no explanation was provided by the backend.'}</p>
+          </div>
+          <div className="rounded-xl border border-line bg-bg-2/60 p-4">
+            <p className="kicker">Suggested next action</p>
+            {nextAction ? <><p className="mt-1 text-sm">{nextAction.text}</p><p className="mt-1 text-[11px] text-dim">Source: {nextAction.source}</p></> : <p className="mt-1 text-sm text-muted">Unavailable for this petition.</p>}
           </div>
         </div>
       )}

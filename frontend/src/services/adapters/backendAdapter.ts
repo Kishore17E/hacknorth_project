@@ -38,7 +38,8 @@ export function toStatus(v: unknown): Status {
   if (['under_review', 'in_review', 'review', 'reviewing'].includes(s)) return 'Under Review'
   if (['assigned', 'forwarded'].includes(s)) return 'Assigned'
   if (['in_progress', 'progress', 'working', 'ongoing'].includes(s)) return 'In Progress'
-  if (['resolved', 'closed', 'done', 'completed'].includes(s)) return 'Resolved'
+  if (['resolved', 'done', 'completed', 'fixed'].includes(s)) return 'Resolved'
+  if (['closed', 'archived'].includes(s)) return 'Closed'
   return 'Submitted' // "new", "submitted", "open", "pending", unknown
 }
 
@@ -64,6 +65,15 @@ export function adaptPetition(r: Raw): Petition {
     reference_code: str(r.reference_code ?? r.reference ?? r.ref ?? r.id),
     title: r.title ? str(r.title) : null,
     text,
+    language: r.language ? str(r.language) : null,
+    translated_text: r.translated_text || r.text_en ? str(r.translated_text ?? r.text_en) : null,
+    category: r.category ? str(r.category) : null,
+    assignee: r.assignee || r.assigned_to ? str(r.assignee ?? r.assigned_to) : null,
+    address: r.address ? str(r.address) : null,
+    evidence: Array.isArray(r.evidence ?? r.attachments) ? ((r.evidence ?? r.attachments) as Raw[]).map((e, i) => ({
+      id: str(e.id ?? i), kind: str(e.kind ?? e.type) === 'video' ? 'video' as const : 'image' as const, url: str(e.url), thumb_url: e.thumb_url ? str(e.thumb_url) : undefined,
+      file_name: str(e.file_name ?? e.name ?? 'file'), size_bytes: num(e.size_bytes ?? e.size), width: num(e.width), height: num(e.height), uploaded_at: str(e.uploaded_at ?? e.created_at),
+    })) : [],
     department: toDepartment(r.department ?? r.predicted_department),
     department_confidence: confidence(r.department_confidence ?? r.confidence),
     urgency: toUrgency(r.urgency ?? r.urgency_level ?? r.priority),

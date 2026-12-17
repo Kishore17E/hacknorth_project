@@ -6,7 +6,7 @@
  */
 import { MOCK_PETITIONS } from '../data/mockPetitions'
 import { SIMILARITY_THRESHOLD, simulateClassification, simulateSimilarity, simulateSummary, simulateUrgency } from '../data/demoSimulator'
-import type { DuplicateMatch, NewPetitionInput, Petition, ReviewInput } from '../types/petition'
+import type { DuplicateMatch, Evidence, NewPetitionInput, Petition, ReviewInput } from '../types/petition'
 
 const store: Petition[] = structuredClone(MOCK_PETITIONS)
 const wait = <T,>(v: T, ms = 380): Promise<T> => new Promise((r) => setTimeout(() => r(structuredClone(v)), ms + Math.random() * 180))
@@ -47,8 +47,10 @@ export const mockBackend = {
   },
   create: (input: NewPetitionInput) => {
     const fullText = input.title ? `${input.title}. ${input.text}` : input.text
-    const cls = simulateClassification(fullText, input.department)
-    const urg = simulateUrgency(fullText)
+    const english = input.language === 'en'
+    // demo rules only read English; other languages need the backend's translation/model
+    const cls = english ? simulateClassification(fullText, input.department) : { department: input.department ?? null, confidence: null }
+    const urg = english ? simulateUrgency(fullText) : { urgency: 'Medium' as const, reason: 'Not assessed: demo rules read English only and no translation is available in demo mode. An officer must set the urgency.' }
     const now = new Date().toISOString()
     nextRef++
     const p: Petition = {
@@ -56,11 +58,16 @@ export const mockBackend = {
       reference_code: `CP-${SESSION}${String(nextRef).padStart(4, '0')}`,
       title: input.title,
       text: input.text,
+      language: input.language,
+      translated_text: null,
+      address: input.address ?? null,
+      category: null,
+      evidence: [],
       department: cls.department,
       department_confidence: cls.confidence,
       urgency: urg.urgency,
       urgency_reason: urg.reason,
-      summary: simulateSummary(input.text, input.title),
+      summary: english ? simulateSummary(input.text, input.title) : input.title,
       status: 'Submitted',
       latitude: input.latitude,
       longitude: input.longitude,
@@ -82,12 +89,13 @@ export const mockBackend = {
     const now = new Date().toISOString()
     p.review = { ...p.review, reviewed_at: now }
     if (input.department) p.review.department = input.department
+    if (input.assignee) p.assignee = input.assignee
     if (input.urgency) p.review.urgency = input.urgency
     if (input.duplicate) p.review.duplicate_decisions = { ...p.review.duplicate_decisions, [input.duplicate.reference_code]: input.duplicate.decision }
     if (input.status && input.status !== p.status) {
       p.status = input.status
       p.timeline = [...(p.timeline ?? []), { status: input.status, at: now, note: input.note || `Status changed to ${input.status} by ${author}.` }]
-      if (input.status === 'Resolved') {
+      if (input.status === 'Resolved' || input.status === 'Closed') {
         p.resolved_at = now
         p.resolution_note = input.note || 'Marked resolved by the reviewing officer.'
       }
@@ -96,4 +104,24 @@ export const mockBackend = {
     p.updated_at = now
     return wait(p, 500)
   },
+}
+
+/** Demo upload: progress is simulated here in the mock layer; files stay in this browser (object URLs). */
+export function mockUploadEvidence(ref: string, files: File[], onProgress: (pct: number) => void): Promise<Evidence[]> {
+  const p = findByRef(ref)
+  if (!p) return Promise.reject(new Error('Petition not found.'))
+  return new Promise((resolve) => {
+    let pct = 0
+    const timer = setInterval(() => {
+      pct = Math.min(100, pct + 12 + Math.random() * 18)
+      onProgress(Math.round(pct))
+      if (pct >= 100) {
+        clearInterval(timer)
+        const now = new Date().toISOString()
+        const ev: Evidence[] = files.map((f, i) => ({ id: `up-${Date.now()}-${i}`, kind: f.type.startsWith('video') ? 'video' : 'image', url: URL.createObjectURL(f), file_name: f.name, size_bytes: f.size, uploaded_at: now, local_only: true }))
+        p.evidence = [...(p.evidence ?? []), ...ev]
+        resolve(structuredClone(ev).map((e, i) => ({ ...e, url: ev[i].url })))
+      }
+    }, 140)
+  })
 }

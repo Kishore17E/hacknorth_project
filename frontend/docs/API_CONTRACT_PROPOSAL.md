@@ -97,3 +97,37 @@ Optional but used if present: `title`, `department_confidence`, `latitude`/`long
 2. Will petitions include `latitude`, `longitude` and `location_name`? (Needed for the map and hotspots.)
 3. Is there a `timeline`/history per petition? Otherwise the tracking page shows only the current stage’s time.
 4. Can `PATCH /api/petitions/{id}/review` be added for officer overrides and duplicate decisions?
+
+---
+
+## v2 additions (multilingual, evidence, assignment)
+
+### Extra petition fields (all optional)
+```json
+{
+  "language": "ta",
+  "translated_text": "The drinking water pipe near the Central Bus Stand is broken…",
+  "category": "Pipeline leak",
+  "assignee": "Water field team · Zone 2",
+  "address": "Near platform 3",
+  "evidence": [ { "id": "e1", "kind": "image", "url": "https://…/e1.jpg", "thumb_url": "https://…/e1_t.jpg",
+                  "file_name": "leak.jpg", "size_bytes": 482133, "width": 1600, "height": 1200, "uploaded_at": "2026-12-17T10:02:00" } ]
+}
+```
+- `language`: ISO 639-1 code of the original text. The frontend never machine-translates; it shows `translated_text` only if the backend provides it.
+- `address` is shown only to staff, never on public pages or the map.
+- New status value: `closed` (after `resolved`).
+
+### `POST /api/petitions` request: extra fields
+`language` (e.g. `"ta"`), `address` (optional). Classification should work on non-English text (or on the backend's own translation).
+
+### `POST /api/petitions/{id}/evidence` (multipart/form-data)
+Field `files` (one or more JPG/PNG/WebP up to 8 MB; optional MP4/WebM up to 25 MB). Response: `Evidence[]` as above.
+If missing (404/405/501), the UI keeps files in the browser and warns the user.
+
+### `PATCH /api/petitions/{id}/review`: extra field
+`assignee` (string team/officer name). Assigning moves a Submitted/Under-review petition to `assigned` via the status endpoint.
+
+### Questions
+5. Will the backend translate non-English petitions and return `translated_text`?
+6. Can evidence be stored (local disk/S3-compatible) and served with access control?

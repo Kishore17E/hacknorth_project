@@ -7,7 +7,7 @@ import { DEPARTMENTS, STATUSES, URGENCIES, type Department, type Hotspot, type P
 
 export const officialDepartment = (p: Petition) => p.review?.department ?? p.department
 export const officialUrgency = (p: Petition) => p.review?.urgency ?? p.urgency
-export const isOpen = (p: Petition) => p.status !== 'Resolved'
+export const isOpen = (p: Petition) => p.status !== 'Resolved' && p.status !== 'Closed'
 
 const H = 3_600_000
 const urgencyRank: Record<Urgency, number> = { Critical: 0, High: 1, Medium: 2, Low: 3 }
@@ -30,7 +30,9 @@ export function overview(ps: Petition[], now = Date.now()) {
     total: ps.length,
     fresh: ps.filter((p) => now - new Date(p.created_at).getTime() <= 24 * H).length,
     critical: ps.filter((p) => isOpen(p) && officialUrgency(p) === 'Critical').length,
-    resolved: ps.filter((p) => p.status === 'Resolved').length,
+    resolved: ps.filter((p) => !isOpen(p)).length,
+    inProgress: ps.filter((p) => p.status === 'In Progress').length,
+    high: ps.filter((p) => isOpen(p) && officialUrgency(p) === 'High').length,
     pending: ps.filter(isOpen).length,
     duplicates: ps.filter((p) => (p.duplicate_count ?? 0) > 0).length,
   }

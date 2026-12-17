@@ -3,102 +3,107 @@
 **Turning citizen grievances into actionable intelligence.**
 Team CODENOVA · HackNorth: Polar Edition · Track 1, PS 1.3 (Petition Triage Engine for Citizen Grievances)
 
-React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · Recharts · React Leaflet (OpenStreetMap) · Framer Motion · Axios · Lucide icons
+React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · i18next · Recharts · React Leaflet + leaflet.heat (OpenStreetMap) · Framer Motion · Axios · Lucide. All free and open source.
 
 ---
 
-## 1. Run it (Windows PowerShell)
+## 1. Install and run (Windows PowerShell)
 
 ```powershell
-cd ~\hacknorth_project\frontend
+cd ~\hacknorth_project
+git pull
+cd frontend
 npm install
 copy .env.example .env
 npm run dev
 ```
+Open **http://localhost:5173**. For the command centre, click **Official login**, then **Enter command centre (demo)**.
 
-Open **http://localhost:5173**. Teammates on the same Wi-Fi can use the “Network” address Vite prints.
-
-| Command | What it does |
+| Command | Purpose |
 |---|---|
-| `npm run dev` | Development server with hot reload |
-| `npm run build` | Type-check and production build into `dist/` |
-| `npm run preview` | Serve the production build locally |
+| `npm run dev` | Development server (hot reload) |
+| `npm run build` | Type-check + production build into `dist/` |
+| `npm run preview` | Serve the production build |
 
-## 2. Demo mode vs API mode
+## 2. Demo mode vs API mode (`.env`)
 
-Set in `.env` and restart `npm run dev` after changing it.
-
-| `.env` | Behaviour |
+| Setting | Behaviour |
 |---|---|
-| `VITE_DATA_MODE=mock` (default) | 110 **synthetic** petitions (`src/data/mockPetitions.ts`). New submissions are analysed by **labelled keyword rules** (`src/data/demoSimulator.ts`), never presented as the AI model. A “Demo mode” badge shows everywhere. Data lives in memory and resets on page reload. |
-| `VITE_DATA_MODE=api` | Calls the FastAPI backend at `VITE_API_BASE_URL`. The header shows *API connected* / *API unreachable*. |
+| `VITE_DATA_MODE=mock` (default) | 218 synthetic petitions (8 written in Indian languages, with English translations), illustrative evidence placeholders. New submissions are analysed by labelled keyword rules that read English only. Data lives in memory; reloading resets demo submissions. |
+| `VITE_DATA_MODE=api` | Uses the FastAPI backend at `VITE_API_BASE_URL`. The header shows API connected / unreachable. |
 
-> Your `localhost` is **not** the backend developer’s computer. Use their LAN IP, e.g.
-> `VITE_API_BASE_URL=http://192.168.1.20:8000`, and ask them to run `uvicorn main:app --host 0.0.0.0 --port 8000` and allow your origin in CORS.
+Your `localhost` is not the backend developer’s computer: use their LAN IP (uvicorn `--host 0.0.0.0`), and ask them to allow your origin in CORS.
 
-## 3. Pages
+## 3. What’s implemented
 
-| Route | Page |
-|---|---|
-| `/` | Landing page |
-| `/submit` | Citizen petition submission (4 steps: describe → location → review → submitted) |
-| `/track`, `/track/:ref` | Citizen tracking with status timeline |
-| `/admin` | Government Intelligence Dashboard (command centre) |
-| `/admin/petitions` | Petition management: search, filters, date range, sorting, pagination, table/card views |
-| `/admin/petitions/:ref` | Petition detail: AI analysis, duplicate graph, officer review (human in the loop) |
-| `/admin/map` | Intelligence Map: clusters, hotspots, filters, location search, map/list toggle |
-| `/admin/analytics` | Analytics & generated insights |
-| `/admin/recommendations` | Rule-based action recommendations (need human approval) |
-| `/admin/settings` | Profile, notifications, dashboard, theme, department preferences, about |
+**Foundation:** light, dark and auto themes (auto gives a light citizen portal and a dark command centre) built on design tokens; 11 UI languages; responsive layouts; lazy-loaded pages; error boundary; offline banner; skip links and visible focus states.
 
-## 4. Five-minute demo script
+**Multilingual:** English, Tamil, Hindi, Telugu, Malayalam, Kannada, Bengali, Marathi, Gujarati, Punjabi, Urdu (right-to-left). Language picker in the header, on the landing page and in Settings. The choice persists. Noto fonts load per script. Partial languages show a notice. Citizens submit in any language; staff always see the original text plus a translation **only when the backend/dataset provides one** (otherwise it says “Translation unavailable”).
 
-1. Open `/`, then click **Submit a Petition**.
-2. Click the example **“Water pipe leaking near Central Bus Stand”** → Continue → Continue → tick the box → Submit.
-3. Show department, urgency, explanation and summary on the success screen.
-4. **Submit another** → example **“Broken pipeline at Gandhipuram bus stand”** → submit. The earlier petition appears under *Similar earlier petitions*.
-5. Click **Open in official view** (or **Official login** → Petitions → the new row).
-6. Show the AI analysis and the duplicate relationship graph; **Confirm duplicate**.
-7. In *Officer review* set Status → Under Review, add a note, **Save decision** → confirm.
-8. Sidebar → **Intelligence Map**: click the *Central Bus Stand* hotspot.
-9. **Recommendations**: “Joint pipeline inspection: Central Bus Stand”.
-10. Finish on **Analytics**.
+**Citizen portal (`/`, `/submit`, `/track`, `/help`):**
+- Landing: hero, live map preview, statistics (labelled demo), how it works, departments, capabilities, recently reported demo issues, illustrative quotes (labelled), FAQ, accessibility and contact.
+- 5-step report: issue type (6 departments + “Not sure”) → describe (title, text, language, browser voice-to-text where supported) → photos (drag and drop, previews, remove/replace, type/size validation, optional video) → location (demo locality search, OpenStreetMap Nominatim search, map pin, browser geolocation, manual coordinates, address, confirmation) → review → submit with upload progress and a success screen.
+- Tracking: summary, department, urgency, location, timeline (Submitted → Under review → Assigned → In progress → Resolved → Closed), latest update, the citizen’s photos in a lightbox.
 
-Don’t reload the browser during a mock-mode demo: it resets the in-memory data.
+**Command centre (`/admin/*`, demo sign-in):**
+- Dashboard: needs-attention strip (overdue, unassigned high-priority, nearing the demo SLA), 7 KPIs, map, priority queue with SLA countdown, trend/urgency/department/status/workload charts, recent petitions, activity, department performance.
+- Petitions: search, department/urgency/status/date/area/complaint-type/bookmarked/has-similar filters, sorting, pagination, table and card views, bulk selection and bulk status update, CSV export (filtered or selected; addresses and evidence excluded), saved filter views.
+- Petition detail: original text + language + translation, AI analysis with provenance (model output / rule-based demo simulation / synthetic record / unavailable), suggested next action, duplicate relationship graph with confirm / not-duplicate, officer review (department, urgency, assignment, status, internal notes; AI suggestion and official decision side by side), evidence gallery with staff upload, status history, recommendations, location, bookmark.
+- Departments: overview of all six, plus a workspace per department (priority queue with quick assign, team workload, map, trend, recurring complaint types).
+- Intelligence map: clustered markers, heatmap, hotspots, layer toggles, filters (department, urgency, status, date, area, complaint type), locality search, side panel for petitions and cluster details, density by area, department patterns, map/list view.
+- Evidence centre: editorial gallery, filters, lightbox with metadata, attach evidence to a petition with progress and retry.
+- Analytics: generated insights, trends (daily/weekly/monthly), urgency, department volume, workload, hotspots, resolution performance, area density, recurring categories, duplicate statistics; date and department filters.
+- Recommendations: transparent rules (critical electricity → safety inspection; water cluster → inspect shared pipeline; road/pothole cluster → prioritise road inspection; sanitation cluster → area-level cleaning; health cluster → public health assessment; other critical → faster human review). Each shows its rule and supporting petitions, with approve, mark-reviewed and dismiss.
+- Notification centre (derived from data), Ctrl/⌘+K search, recently viewed and bookmarks, settings (profile, language, theme, accessibility: text size, high contrast, underline links, reduced motion; notifications; dashboard; departments).
 
-## 5. Project structure
+## 4. Needs backend support
 
+| Feature | Endpoint (proposed in `docs/API_CONTRACT_PROPOSAL.md`) | Behaviour until available |
+|---|---|---|
+| AI classification, urgency, explanation, summary | `POST /api/petitions` | Demo keyword rules (labelled) |
+| Duplicate matching (semantic) | `GET /api/petitions/{id}/duplicates` | Demo keyword + distance similarity (labelled) |
+| Translation of non-English complaints | `translated_text` on petitions | “Translation unavailable” |
+| Photo/video upload | `POST /api/petitions/{id}/evidence` (multipart) | Files kept in this browser only, with a warning |
+| Officer overrides, assignment, duplicate decisions, notes | `PATCH /api/petitions/{id}/review` | Kept for the session, with a warning |
+| Status changes | `PATCH /api/petitions/{id}/status` | Works in demo mode |
+| Hotspots / per-petition recommendations | `GET /api/analytics/hotspots`, `GET /api/petitions/{id}/recommendations` | Computed in the browser (labelled) |
+| Authentication and roles | none | Demo sign-in only, clearly labelled |
+| Notifications to citizens (SMS/email) | none | Not implemented |
+
+## 5. Honest list of unfinished or limited features
+- **Translations are drafts** written for the demo. Tamil and Hindi cover the citizen portal. The other eight languages cover navigation, actions, form steps and statuses, with English for the rest. Command-centre pages are mostly English. A native-speaker review is needed.
+- **Urdu right-to-left** sets `dir="rtl"`, but some layouts use left/right spacing and are not fully mirrored.
+- **No real authentication** or role-based access. The demo sign-in only changes the UI.
+- **Image analysis is not implemented** (by design). Photos are displayed, not analysed.
+- **Demo evidence** consists of generated illustrative placeholders, not photographs.
+- **SLA targets** (Critical 24h, High 72h, Medium 7d, Low 14d) are illustrative, not an official policy.
+- **Recommendation decisions** (approve/dismiss/reviewed) last only for the session. No backend endpoint exists for them.
+- **Voice input** depends on the browser (works in Chrome/Edge; not Firefox).
+- **Nominatim place search** depends on the public OpenStreetMap service, which is rate-limited.
+- **Demo-mode data resets** on page reload, because the brief rules out using browser storage as a database.
+- **Not tested against a live backend yet.**
+
+## 6. Project structure
 ```
 src/
+  i18n/            index.ts (setup, lazy locale loading, fonts, RTL), languages.ts, locales/*.ts
   components/
-    layout/      PublicLayout, AdminLayout (sidebar, top bar, profile menu), ConnectionPill, PageHeader
-    landing/     HeroVisual (animated petition-flow illustration)
-    petitions/   PetitionTable/Cards, AIAnalysisPanel, DuplicatePanel, HumanReviewPanel, StatusTimeline, RecommendationCard
-    charts/      Recharts components with the dark theme
-    maps/        BaseMap (OSM/CARTO dark), ClusteredMarkers, LocationPicker, MapLegend
-    ui/          Badges, Modal, Panel, Segmented, Tooltip, StatCard, States (loading/error/empty)
-    common/      ErrorBoundary
-  context/       Petitions (shared list + connection), Settings, Toast, Confirm dialog
-  data/          mockPetitions (synthetic), demoSimulator (labelled rules), locations (demo gazetteer)
-  services/      config, petitionService, trackingService, analyticsService, recommendationService,
-                 healthService, mockBackend, adapters/backendAdapter
-  types/         petition.ts: the frontend data model
-  utils/         analytics (aggregations + insights), recommendations (rules), meta (colours/icons), format
-  pages/public/  Landing, SubmitPetition, TrackPetition
-  pages/admin/   Dashboard, Petitions, PetitionDetail, IntelligenceMap, Analytics, Recommendations, SettingsPage
+    layout/        PublicLayout, AdminLayout (sidebar, header tools), ConnectionPill, PageHeader
+    common/        LanguageSelector, ThemeToggle, NotificationCenter, CommandPalette, OfflineBanner, ThemeApplier, ErrorBoundary
+    evidence/      EvidenceUploader, EvidencePanel, Lightbox
+    maps/          BaseMap (theme tiles), ClusteredMarkers, HeatLayer, LocationPicker, MapLegend
+    petitions/     PetitionTable/Cards, AIAnalysisPanel, DuplicatePanel, HumanReviewPanel, StatusTimeline, RecommendationCard
+    charts/        Recharts components
+    landing/       HeroVisual
+    ui/            Badges, Modal, Panel, Segmented, Tooltip, StatCard, States, Logo, AnimatedNumber
+  context/         Petitions, Settings, Workspace (bookmarks/recent/saved views), Toast, Confirm
+  data/            mockPetitions, illustrativeEvidence, demoSimulator, locations (all synthetic / demo)
+  services/        config, petitionService, trackingService, analyticsService, recommendationService, healthService, geocodingService, mockBackend, adapters/backendAdapter
+  hooks/           useSpeechInput
+  types/           petition.ts
+  utils/           analytics, recommendations, sla, csv, meta, format
+  pages/public/    Landing, SubmitPetition, TrackPetition, DemoLogin, HelpCentre
+  pages/admin/     Dashboard, Petitions, PetitionDetail, Departments, IntelligenceMap, EvidenceCentre, Analytics, Recommendations, SettingsPage
 ```
 
-## 6. Backend integration
-
-- Components never call axios or mock data directly; everything goes through `src/services/*`.
-- **All backend responses are converted in `src/services/adapters/backendAdapter.ts`**. If the backend uses different field names, statuses (e.g. `"new"`) or shapes (`{matches: [...]}`), change only that file.
-- Optional endpoints (`/api/analytics/hotspots`, `/api/petitions/{id}/recommendations`, `PATCH /api/petitions/{id}/review`) fall back gracefully if missing: hotspots and recommendations are computed from the petition list, and review changes are kept for the session with a warning toast.
-- Full expected contract: [`docs/API_CONTRACT_PROPOSAL.md`](docs/API_CONTRACT_PROPOSAL.md).
-
-## 7. Honesty rules built in
-
-- Synthetic data, demo simulation and demo similarity are labelled in the UI.
-- AI output is always shown as a **suggestion**; official decisions are separate and require confirmation.
-- Recommendations are rule-based, list their related petitions, and require human approval.
-- Map locations in demo mode are approximate and labelled.
-- `localStorage` stores **UI preferences only**, never petitions.
+All backend responses pass through `src/services/adapters/backendAdapter.ts`. If field names differ, change only that file.

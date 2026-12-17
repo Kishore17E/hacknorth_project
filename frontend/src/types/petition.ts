@@ -9,7 +9,7 @@ export type Department = (typeof DEPARTMENTS)[number]
 export const URGENCIES = ['Critical', 'High', 'Medium', 'Low'] as const
 export type Urgency = (typeof URGENCIES)[number]
 
-export const STATUSES = ['Submitted', 'Under Review', 'Assigned', 'In Progress', 'Resolved'] as const
+export const STATUSES = ['Submitted', 'Under Review', 'Assigned', 'In Progress', 'Resolved', 'Closed'] as const
 export type Status = (typeof STATUSES)[number]
 
 export type DataSource = 'mock' | 'api'
@@ -35,11 +35,39 @@ export interface InternalNote {
   author: string
 }
 
+/** Photo / video evidence attached to a petition. */
+export interface Evidence {
+  id: string
+  kind: 'image' | 'video'
+  url: string // object URL (session upload), backend URL, or data: URL for illustrative placeholders
+  thumb_url?: string
+  file_name: string
+  size_bytes?: number | null
+  width?: number | null
+  height?: number | null
+  uploaded_at: string
+  /** true for generated illustrative placeholders in the demo dataset (never real photographs) */
+  illustrative?: boolean
+  /** session-only upload that the backend has not stored */
+  local_only?: boolean
+}
+
 export interface Petition {
   id: number | string
   reference_code: string
   title?: string | null
+  /** original citizen text, in the citizen's language */
   text: string
+  /** ISO 639-1 code of the original text ("en", "ta", "hi", ...) */
+  language?: string | null
+  /** English translation of `text`, when the backend (or dataset) provides one */
+  translated_text?: string | null
+  /** short complaint type within a department, e.g. "Pipeline leak" */
+  category?: string | null
+  /** team or officer the petition is assigned to (official decision) */
+  assignee?: string | null
+  evidence?: Evidence[]
+  address?: string | null
   /** AI-predicted department (null when the backend could not classify) */
   department: Department | null
   department_confidence?: number | null
@@ -80,6 +108,9 @@ export interface DuplicateMatch {
 export interface NewPetitionInput {
   title: string
   text: string
+  language: string
+  address?: string
+  files?: File[]
   department?: Department | null // optional citizen hint
   location_name: string
   latitude: number
@@ -92,6 +123,7 @@ export interface ReviewInput {
   urgency?: Urgency
   status?: Status
   note?: string
+  assignee?: string
   duplicate?: { reference_code: string; decision: DuplicateDecision }
 }
 
@@ -118,14 +150,26 @@ export interface Recommendation {
   requires_approval: boolean
   location_name?: string
   source: 'backend' | 'rules'
+  /** short description of the rule that produced it */
+  rule?: string
 }
+
+export type ThemeMode = 'auto' | 'light' | 'dark'
+export type DemoRole = 'admin' | 'officer'
 
 export interface Settings {
   name: string
   role: string
   email: string
-  theme: 'midnight' | 'graphite'
+  /** demo sign-in only: no real authentication */
+  demoRole: DemoRole
+  demoDepartment: Department | null
+  signedIn: boolean
+  theme: ThemeMode
   reduceMotion: boolean
+  highContrast: boolean
+  underlineLinks: boolean
+  fontScale: 100 | 112 | 125
   defaultRange: 7 | 30 | 90
   density: 'comfortable' | 'compact'
   myDepartments: Department[]

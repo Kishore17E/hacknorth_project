@@ -14,13 +14,14 @@ export const URGENCY_META: Record<Urgency, { color: string; cls: string; rank: n
   Critical: { color: '#FF5D6C', cls: 'bg-crit/12 text-crit ring-crit/35', rank: 0 },
   High: { color: '#FF9A4D', cls: 'bg-high/12 text-high ring-high/35', rank: 1 },
   Medium: { color: '#F5C84C', cls: 'bg-med/12 text-med ring-med/30', rank: 2 },
-  Low: { color: '#7F92A8', cls: 'bg-low/15 text-[#a9b8c9] ring-low/35', rank: 3 },
+  Low: { color: '#7F92A8', cls: 'bg-low/15 text-low ring-low/35', rank: 3 },
 }
 
 export const STATUS_META: Record<Status, { color: string; cls: string }> = {
-  Submitted: { color: '#92A4B8', cls: 'bg-white/[0.06] text-[#c4d0dc] ring-white/15' },
+  Submitted: { color: '#92A4B8', cls: 'bg-tint/[0.06] text-muted ring-tint/15' },
   'Under Review': { color: '#579BFF', cls: 'bg-azure/12 text-azure ring-azure/35' },
-  Assigned: { color: '#A78BFA', cls: 'bg-[#A78BFA]/12 text-[#c4b5fd] ring-[#A78BFA]/35' },
-  'In Progress': { color: '#FFC857', cls: 'bg-[#FFC857]/12 text-[#FFC857] ring-[#FFC857]/30' },
+  Assigned: { color: '#A78BFA', cls: 'bg-violet/12 text-violet ring-violet/35' },
+  'In Progress': { color: '#FFC857', cls: 'bg-gold/12 text-gold ring-gold/30' },
   Resolved: { color: '#3DDC97', cls: 'bg-ok/12 text-ok ring-ok/35' },
+  Closed: { color: '#64748B', cls: 'bg-tint/[0.08] text-dim ring-tint/20' },
 }

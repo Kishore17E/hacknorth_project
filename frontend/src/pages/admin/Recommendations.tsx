@@ -1,4 +1,4 @@
-import { CheckCircle2, Lightbulb, ShieldQuestion, XCircle } from 'lucide-react'
+import { CheckCircle2, Eye, Lightbulb, ShieldQuestion, XCircle } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { PageHeader } from '../../components/layout/PageHeader'
 import { RecommendationCard, type RecDecision } from '../../components/petitions/RecommendationCard'
@@ -24,23 +24,25 @@ export default function Recommendations() {
   const approved = Object.values(decisions).filter((d) => d === 'approved').length
   const dismissed = Object.values(decisions).filter((d) => d === 'dismissed').length
 
-  const decide = (id: string, d: 'approved' | 'dismissed') => {
+  const decide = (id: string, d: 'approved' | 'dismissed' | 'reviewed') => {
     setDecisions((x) => ({ ...x, [id]: d }))
-    toast(d === 'approved' ? 'success' : 'info', d === 'approved' ? 'Recommendation approved' : 'Recommendation dismissed', 'Recorded for this session. Dispatching work orders is outside CivicPulse.')
+    toast(d === 'approved' ? 'success' : 'info', d === 'approved' ? 'Recommendation approved' : d === 'reviewed' ? 'Marked as reviewed' : 'Recommendation dismissed', 'Recorded for this session only. No government action has been taken or dispatched by CivicPulse.')
   }
+  const reviewed = Object.values(decisions).filter((d) => d === 'reviewed').length
 
   if (error && !petitions.length) return <div className="panel"><ErrorState message={error} onRetry={reload} /></div>
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Decision support" title="AI Recommendations"
+      <PageHeader eyebrow="Decision support" title="AI Insights & Recommendations"
         description={<>Suggested actions based on related complaint patterns and critical cases. These are recommendations for officials, never automatic government actions. {IS_MOCK && <DemoTag className="ml-1 align-middle" />}</>} />
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {[
           { label: 'Active recommendations', value: all.length, icon: Lightbulb, color: 'text-med' },
           { label: 'Critical priority', value: all.filter((r) => r.priority === 'Critical').length, icon: ShieldQuestion, color: 'text-crit' },
           { label: 'Approved this session', value: approved, icon: CheckCircle2, color: 'text-ok' },
+          { label: 'Reviewed this session', value: reviewed, icon: Eye, color: 'text-azure' },
           { label: 'Dismissed this session', value: dismissed, icon: XCircle, color: 'text-muted' },
         ].map((s) => (
           <div key={s.label} className="panel flex items-center gap-3 p-4">
@@ -61,7 +63,7 @@ export default function Recommendations() {
       </div>
 
       <div className="rounded-xl border border-line bg-bg-2/50 px-4 py-3 text-xs leading-relaxed text-muted">
-        <span className="font-medium text-fg">How these are produced:</span> transparent rules over the petitions loaded here. A group of 2+ open petitions of one department in one locality gives an area-level action; an open critical petition gives an immediate response. Each card lists the petitions behind it.
+        <span className="font-medium text-fg">How these are produced:</span> transparent rules over department, urgency and petition history: critical electricity → immediate safety inspection; 2+ water complaints in one area → inspect shared pipeline; repeated road/pothole complaints → prioritise road inspection; 2+ sanitation complaints → area-level cleaning; similar health complaints → public health assessment; other critical complaints → faster human review. Backend recommendations, when available, are labelled “Backend model”.
       </div>
 
       {loading && !petitions.length ? (
@@ -70,7 +72,7 @@ export default function Recommendations() {
         <div className="panel"><EmptyState title={all.length ? 'No recommendations match these filters' : 'No recommendations right now'} hint={all.length ? undefined : 'Recommendations appear when related open petitions cluster or a critical petition is open.'} /></div>
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
-          {list.map((r) => <RecommendationCard key={r.id} r={r} decision={decisions[r.id]} onDecide={(d) => decide(r.id, d)} />)}
+          {list.map((r) => <RecommendationCard key={r.id} r={r} decision={decisions[r.id]} onDecide={(d) => decide(r.id, d)} petitions={petitions} />)}
         </div>
       )}
     </div>

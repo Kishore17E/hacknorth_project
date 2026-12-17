@@ -1,5 +1,8 @@
 import clsx from 'clsx'
-import { Bell, Building2, Info, LayoutDashboard, Palette, RotateCcw, Save, User } from 'lucide-react'
+import { Accessibility, Bell, Building2, Info, Languages, LayoutDashboard, Moon, Palette, RotateCcw, Save, Sun, SunMoon, User } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { setLanguage } from '../../i18n'
+import { LANGUAGES } from '../../i18n/languages'
 import { useState, type ReactNode } from 'react'
 import { PageHeader } from '../../components/layout/PageHeader'
 import { Panel } from '../../components/ui/Panel'
@@ -17,7 +20,7 @@ function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange
     <label className="flex cursor-pointer items-start justify-between gap-4 py-3">
       <span><span className="block text-sm font-medium">{label}</span>{hint && <span className="mt-0.5 block text-xs text-muted">{hint}</span>}</span>
       <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)}
-        className={clsx('relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors', checked ? 'bg-cyan' : 'bg-white/10')}>
+        className={clsx('relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors', checked ? 'bg-cyan' : 'bg-tint/10')}>
         <span className={clsx('absolute top-0.5 size-5 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-5.5' : 'translate-x-0.5')} />
       </button>
     </label>
@@ -30,6 +33,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 export default function SettingsPage() {
   const { settings, update, reset } = useSettings()
+  const { i18n } = useTranslation()
   const { connection } = usePetitions()
   const toast = useToast()
   const confirm = useConfirm()
@@ -77,16 +81,34 @@ export default function SettingsPage() {
         </Panel>
 
         <Panel title="Theme" icon={<Palette className="size-4 text-cyan" />} bodyClass="px-5 py-2 divide-y divide-line">
-          <Row label="Colour theme">
-            <div className="flex gap-2">
-              {(['midnight', 'graphite'] as const).map((t) => (
-                <button key={t} onClick={() => set('theme', t, 'Theme updated')} aria-pressed={settings.theme === t}
-                  className={clsx('flex items-center gap-2 rounded-xl border px-3 py-2 text-sm capitalize', settings.theme === t ? 'border-cyan/60 bg-cyan/10' : 'border-line-2 text-muted hover:text-fg')}>
-                  <span className="size-4 rounded-full ring-1 ring-white/20" style={{ background: t === 'midnight' ? '#07111F' : '#0d1014' }} />{t}
-                </button>
+          <Row label="Appearance">
+            <div className="flex flex-wrap gap-2">
+              {([['auto', 'Auto', SunMoon, 'Light portal, dark console'], ['light', 'Light', Sun, ''], ['dark', 'Dark', Moon, '']] as const).map(([v, l, Icon, hint]) => (
+                <button key={v} onClick={() => set('theme', v, 'Theme updated')} aria-pressed={settings.theme === v} title={hint}
+                  className={clsx('flex items-center gap-2 rounded-xl border px-3 py-2 text-sm', settings.theme === v ? 'border-cyan/60 bg-cyan/10' : 'border-line-2 text-muted hover:text-fg')}><Icon className="size-4" />{l}</button>
               ))}
             </div>
           </Row>
+          <p className="py-2 text-xs text-dim">Auto gives the citizen portal a light look and the command centre a dark one.</p>
+        </Panel>
+
+        <Panel title="Language" icon={<Languages className="size-4 text-cyan" />} subtitle="Interface language. Complaint text is always shown as the citizen wrote it.">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {LANGUAGES.map((l) => (
+              <button key={l.code} onClick={() => { void setLanguage(l.code); toast('success', l.native) }} aria-pressed={i18n.language === l.code}
+                className={clsx('rounded-xl border px-3 py-2 text-left text-sm', i18n.language === l.code ? 'border-cyan/60 bg-cyan/10' : 'border-line-2 hover:border-cyan/40')}>
+                <span className="block font-medium" lang={l.code}>{l.native}</span>
+                <span className="text-[11px] text-dim">{l.english}{l.coverage === 'partial' ? ' · partial' : ''}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-dim">Tamil and Hindi cover the full citizen portal; other languages cover navigation, actions, form steps and statuses, with English for the rest. Translations are drafts and should be reviewed by native speakers.</p>
+        </Panel>
+
+        <Panel title="Accessibility" icon={<Accessibility className="size-4 text-cyan" />} bodyClass="px-5 py-2 divide-y divide-line">
+          <Row label="Text size"><Segmented label="Text size" value={settings.fontScale} onChange={(v) => set('fontScale', v)} options={[{ value: 100, label: 'Default' }, { value: 112, label: 'Large' }, { value: 125, label: 'Larger' }]} /></Row>
+          <Toggle label="High contrast" hint="Stronger text and borders." checked={settings.highContrast} onChange={(v) => set('highContrast', v)} />
+          <Toggle label="Underline links" hint="Makes links easier to spot." checked={settings.underlineLinks} onChange={(v) => set('underlineLinks', v)} />
           <Toggle label="Reduce motion" hint="Turn off animations and transitions." checked={settings.reduceMotion} onChange={(v) => set('reduceMotion', v)} />
         </Panel>
 
@@ -112,8 +134,9 @@ export default function SettingsPage() {
             <dt className="text-dim">Data mode</dt><dd>{DATA_MODE === 'mock' ? 'Demo (synthetic data)' : 'Live API'}</dd>
             <dt className="text-dim">Backend URL</dt><dd className="font-mono text-xs break-all">{API_BASE_URL}</dd>
             <dt className="text-dim">Connection</dt><dd className="capitalize">{connection}</dd>
+            <dt className="text-dim">Sign-in</dt><dd>Demo only ({settings.demoRole === 'admin' ? 'Administrator' : `${settings.demoDepartment} officer`}). No real authentication.</dd>
             <dt className="text-dim">Team</dt><dd>CODENOVA</dd>
-            <dt className="text-dim">Frontend</dt><dd>React, TypeScript, Vite, Tailwind CSS, Recharts, Leaflet, Framer Motion</dd>
+            <dt className="text-dim">Frontend</dt><dd>React, TypeScript, Vite, Tailwind CSS, Recharts, Leaflet + leaflet.heat, Framer Motion, i18next</dd>
           </dl>
         </Panel>
       </div>

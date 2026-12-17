@@ -19,21 +19,24 @@
   --color-muted: var(--cp-muted);
   --color-dim: var(--cp-dim);
 
-  --color-cyan: #53e0d0;
-  --color-cyan-2: #2fc4b4;
-  --color-azure: #579bff;
+  --color-cyan: var(--cp-accent);
+  --color-on-accent: var(--cp-on-accent);
+  --color-azure: var(--cp-azure);
+  --color-violet: var(--cp-violet);
+  --color-gold: var(--cp-gold);
+  --color-tint: var(--cp-tint);
 
-  --color-crit: #ff5d6c;
-  --color-high: #ff9a4d;
-  --color-med: #f5c84c;
-  --color-low: #7f92a8;
-  --color-ok: #3ddc97;
+  --color-crit: var(--cp-crit);
+  --color-high: var(--cp-high);
+  --color-med: var(--cp-med);
+  --color-low: var(--cp-low);
+  --color-ok: var(--cp-ok);
 
   --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
 }
 
 :root,
-[data-theme="midnight"] {
+[data-theme="dark"] {
   --cp-bg: #07111f;
   --cp-bg-2: #0b1929;
   --cp-card: #102238;
@@ -42,21 +45,70 @@
   --cp-line-2: rgba(146, 164, 184, 0.24);
   --cp-fg: #f1f5fa;
   --cp-muted: #92a4b8;
-  --cp-dim: #5f748c;
+  --cp-dim: #6f84a0;
+  --cp-tint: #ffffff;
+  --cp-accent: #53e0d0;
+  --cp-on-accent: #04121c;
+  --cp-azure: #579bff;
+  --cp-violet: #b9a2ff;
+  --cp-gold: #ffc857;
+  --cp-crit: #ff5d6c;
+  --cp-high: #ff9a4d;
+  --cp-med: #f5c84c;
+  --cp-low: #9aabbf;
+  --cp-ok: #3ddc97;
+  --cp-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 
-[data-theme="graphite"] {
-  --cp-bg: #0d1014;
-  --cp-bg-2: #12161c;
-  --cp-card: #191e26;
-  --cp-card-2: #1f2630;
-  --cp-line: rgba(160, 170, 185, 0.13);
-  --cp-line-2: rgba(160, 170, 185, 0.24);
-  --cp-fg: #f2f4f7;
-  --cp-muted: #9aa5b4;
-  --cp-dim: #657080;
+[data-theme="light"] {
+  --cp-bg: #f4f6fa;
+  --cp-bg-2: #eef2f7;
+  --cp-card: #ffffff;
+  --cp-card-2: #f6f8fb;
+  --cp-line: rgba(15, 23, 42, 0.08);
+  --cp-line-2: rgba(15, 23, 42, 0.15);
+  --cp-fg: #0f172a;
+  --cp-muted: #475569;
+  --cp-dim: #5f6b7d;
+  --cp-tint: #0f172a;
+  --cp-accent: #0d8a80;
+  --cp-on-accent: #ffffff;
+  --cp-azure: #2563eb;
+  --cp-violet: #7c3aed;
+  --cp-gold: #a16207;
+  --cp-crit: #dc2626;
+  --cp-high: #c2410c;
+  --cp-med: #a16207;
+  --cp-low: #5f6b7d;
+  --cp-ok: #047857;
+  --cp-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.18);
+  color-scheme: light;
 }
+
+/* Accessibility: high contrast strengthens secondary text and borders */
+[data-contrast="high"] {
+  --cp-muted: var(--cp-fg);
+  --cp-dim: var(--cp-fg);
+  --cp-line: color-mix(in srgb, var(--cp-fg) 30%, transparent);
+  --cp-line-2: color-mix(in srgb, var(--cp-fg) 45%, transparent);
+}
+[data-underline="true"] a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Scripts: Noto families load on demand when a language is selected */
+html[lang="ta"] body { font-family: "Noto Sans Tamil", var(--font-sans); }
+html[lang="hi"] body, html[lang="mr"] body { font-family: "Noto Sans Devanagari", var(--font-sans); }
+html[lang="te"] body { font-family: "Noto Sans Telugu", var(--font-sans); }
+html[lang="ml"] body { font-family: "Noto Sans Malayalam", var(--font-sans); }
+html[lang="kn"] body { font-family: "Noto Sans Kannada", var(--font-sans); }
+html[lang="bn"] body { font-family: "Noto Sans Bengali", var(--font-sans); }
+html[lang="gu"] body { font-family: "Noto Sans Gujarati", var(--font-sans); }
+html[lang="pa"] body { font-family: "Noto Sans Gurmukhi", var(--font-sans); }
+html[lang="ur"] body { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", var(--font-sans); line-height: 1.9; }
+html:not([lang="en"]) h1, html:not([lang="en"]) h2, html:not([lang="en"]) h3 { font-family: inherit; letter-spacing: 0; }
 
 html,
 body,
@@ -79,12 +131,12 @@ h3,
 }
 
 ::selection {
-  background: rgba(83, 224, 208, 0.3);
+  background: color-mix(in srgb, var(--cp-accent) 30%, transparent);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(146, 164, 184, 0.25) transparent;
+  scrollbar-color: color-mix(in srgb, var(--cp-muted) 35%, transparent) transparent;
 }
 
 :focus-visible {
@@ -96,23 +148,24 @@ h3,
 @layer components {
   .panel {
     @apply rounded-2xl border border-line bg-card/70 backdrop-blur-sm;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.6);
+    box-shadow: var(--cp-shadow);
   }
   .panel-solid {
     @apply rounded-2xl border border-line bg-card;
+    box-shadow: var(--cp-shadow);
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-all duration-150 select-none disabled:cursor-not-allowed disabled:opacity-45;
   }
   .btn-primary {
-    @apply bg-cyan text-[#04121c] hover:bg-[#6ff0e1] active:scale-[0.98];
-    box-shadow: 0 0 0 1px rgba(83, 224, 208, 0.4), 0 8px 24px -10px rgba(83, 224, 208, 0.55);
+    @apply bg-cyan text-on-accent hover:brightness-110 active:scale-[0.98];
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--cp-accent) 45%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--cp-accent) 60%, transparent);
   }
   .btn-ghost {
-    @apply border border-line-2 bg-white/[0.03] text-fg hover:border-cyan/50 hover:bg-white/[0.06];
+    @apply border border-line-2 bg-card/60 text-fg hover:border-cyan/50 hover:bg-tint/[0.05];
   }
   .btn-quiet {
-    @apply text-muted hover:bg-white/[0.05] hover:text-fg;
+    @apply text-muted hover:bg-tint/[0.06] hover:text-fg;
   }
   .btn-danger {
     @apply border border-crit/40 bg-crit/10 text-crit hover:bg-crit/20;
@@ -121,7 +174,7 @@ h3,
     @apply rounded-lg px-3 py-1.5 text-xs;
   }
   .field {
-    @apply w-full rounded-xl border border-line-2 bg-bg-2/80 px-3.5 py-2.5 text-sm text-fg transition-colors placeholder:text-dim hover:border-white/25 focus:border-cyan/70 focus:ring-2 focus:ring-cyan/15 focus:outline-none;
+    @apply w-full rounded-xl border border-line-2 bg-bg-2/80 px-3.5 py-2.5 text-sm text-fg transition-colors placeholder:text-dim hover:border-tint/25 focus:border-cyan/70 focus:ring-2 focus:ring-cyan/15 focus:outline-none;
   }
   select.field {
     @apply appearance-none bg-no-repeat pr-9;
@@ -129,7 +182,8 @@ h3,
     background-position: right 0.8rem center;
   }
   select.field option {
-    background: #0b1929;
+    background: var(--cp-card);
+    color: var(--cp-fg);
   }
   .label {
     @apply mb-1.5 block text-[13px] font-medium text-muted;
@@ -147,7 +201,7 @@ h3,
     background-size: 44px 44px;
   }
   .text-gradient {
-    background: linear-gradient(100deg, #f1f5fa 10%, #53e0d0 55%, #579bff 95%);
+    background: linear-gradient(100deg, var(--cp-fg) 10%, var(--cp-accent) 55%, var(--cp-azure) 95%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -165,7 +219,7 @@ h3,
 .skeleton {
   position: relative;
   overflow: hidden;
-  background: rgba(146, 164, 184, 0.08);
+  background: color-mix(in srgb, var(--cp-muted) 12%, transparent);
   border-radius: 8px;
 }
 .skeleton::after {
@@ -181,27 +235,27 @@ h3,
 /* Leaflet, dark                                                       */
 /* ------------------------------------------------------------------ */
 .leaflet-container {
-  background: #08131f;
+  background: var(--cp-bg-2);
   font-family: var(--font-sans);
 }
 .leaflet-control-zoom a {
-  background: #102238 !important;
-  color: #f1f5fa !important;
+  background: var(--cp-card) !important;
+  color: var(--cp-fg) !important;
   border-color: rgba(146, 164, 184, 0.2) !important;
 }
 .leaflet-control-attribution {
-  background: rgba(7, 17, 31, 0.75) !important;
-  color: #5f748c !important;
+  background: color-mix(in srgb, var(--cp-bg) 80%, transparent) !important;
+  color: var(--cp-dim) !important;
   font-size: 10px !important;
 }
 .leaflet-control-attribution a {
-  color: #92a4b8 !important;
+  color: var(--cp-muted) !important;
 }
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #102238;
-  color: #f1f5fa;
-  border: 1px solid rgba(146, 164, 184, 0.2);
+  background: var(--cp-card);
+  color: var(--cp-fg);
+  border: 1px solid var(--cp-line-2);
   box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
 }
 .leaflet-popup-content-wrapper {
@@ -211,9 +265,20 @@ h3,
   margin: 12px 14px;
 }
 .leaflet-container a.leaflet-popup-close-button {
-  color: #92a4b8;
+  color: var(--cp-muted);
 }
 .cp-marker {
   background: transparent;
   border: 0;
+}
+
+html[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+.leaflet-container .leaflet-control-zoom a { border-color: var(--cp-line-2) !important; }
+/* Monospace, letter-spaced labels don't suit non-Latin scripts */
+html:not([lang="en"]) .eyebrow,
+html:not([lang="en"]) .kicker {
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 12px;
 }

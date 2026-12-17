@@ -38,10 +38,10 @@ export function HeroVisual() {
         {/* incoming petitions */}
         {inputs.map((y, i) => (
           <g key={i}>
-            <rect x="18" y={y - 13} width="56" height="26" rx="7" fill="#102238" stroke="rgba(146,164,184,.25)" />
-            <rect x="27" y={y - 5} width="28" height="3" rx="1.5" fill="#92A4B8" opacity=".6" />
-            <rect x="27" y={y + 2} width="38" height="3" rx="1.5" fill="#92A4B8" opacity=".3" />
-            <circle r="3" fill="#F1F5FA">
+            <rect x="18" y={y - 13} width="56" height="26" rx="7" className="fill-card stroke-line-2" />
+            <rect x="27" y={y - 5} width="28" height="3" rx="1.5" className="fill-muted" opacity=".6" />
+            <rect x="27" y={y + 2} width="38" height="3" rx="1.5" className="fill-muted" opacity=".3" />
+            <circle r="3" className="fill-fg">
               <animateMotion dur={`${2.6 + i * 0.35}s`} begin={`${i * 0.45}s`} repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.6 1">
                 <mpath href={`#in-${i}`} />
               </animateMotion>
@@ -62,22 +62,22 @@ export function HeroVisual() {
 
         {/* core */}
         <circle cx={CORE.x} cy={CORE.y} r="92" fill="url(#core-glow)" />
-        <motion.g style={{ originX: `${CORE.x}px`, originY: `${CORE.y}px` }} animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}>
+        <motion.g style={{ transformBox: 'fill-box', transformOrigin: 'center' }} animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}>
           <circle cx={CORE.x} cy={CORE.y} r="62" fill="none" stroke="#53E0D0" strokeOpacity=".35" strokeDasharray="2 7" />
         </motion.g>
-        <motion.g style={{ originX: `${CORE.x}px`, originY: `${CORE.y}px` }} animate={{ rotate: -360 }} transition={{ duration: 26, repeat: Infinity, ease: 'linear' }}>
+        <motion.g style={{ transformBox: 'fill-box', transformOrigin: 'center' }} animate={{ rotate: -360 }} transition={{ duration: 26, repeat: Infinity, ease: 'linear' }}>
           <circle cx={CORE.x} cy={CORE.y} r="48" fill="none" stroke="#579BFF" strokeOpacity=".5" strokeDasharray="40 14 6 14" />
         </motion.g>
-        <circle cx={CORE.x} cy={CORE.y} r="34" fill="#0B1929" stroke="#53E0D0" strokeOpacity=".7" />
+        <circle cx={CORE.x} cy={CORE.y} r="34" className="fill-bg-2 stroke-cyan" strokeOpacity=".7" />
         <path d={`M ${CORE.x - 18} ${CORE.y + 1} h7 l4 -9 l6 18 l4 -11 l3 2 h6`} fill="none" stroke="#53E0D0" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <text x={CORE.x} y={CORE.y + 56} textAnchor="middle" className="fill-[#92A4B8] font-mono" fontSize="9" letterSpacing="2">AI TRIAGE</text>
+        <text x={CORE.x} y={CORE.y + 56} textAnchor="middle" className="fill-muted font-mono" fontSize="9" letterSpacing="2">AI TRIAGE</text>
 
         {/* departments */}
         {depts.map(({ d, y }) => (
           <g key={d}>
-            <rect x="466" y={y - 15} width="90" height="30" rx="9" fill="#0B1929" stroke={DEPT_META[d].color} strokeOpacity=".45" />
+            <rect x="466" y={y - 15} width="90" height="30" rx="9" className="fill-card" stroke={DEPT_META[d].color} strokeOpacity=".45" />
             <circle cx="481" cy={y} r="4" fill={DEPT_META[d].color} />
-            <text x="491" y={y + 3.5} fill="#F1F5FA" fontSize="10.5" fontFamily="Inter">{d}</text>
+            <text x="491" y={y + 3.5} className="fill-fg" fontSize="10.5" fontFamily="Inter">{d}</text>
           </g>
         ))}
       </svg>

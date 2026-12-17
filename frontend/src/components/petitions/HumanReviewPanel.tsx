@@ -26,12 +26,14 @@ export function HumanReviewPanel({ p, onSave, saving }: { p: Petition; onSave: (
   const [dept, setDept] = useState<Department | ''>(p.review?.department ?? p.department ?? '')
   const [urg, setUrg] = useState<Urgency>(p.review?.urgency ?? p.urgency)
   const [status, setStatus] = useState<Status>(p.status)
+  const [assignee, setAssignee] = useState(p.assignee ?? '')
   const [note, setNote] = useState('')
 
   useEffect(() => {
     setDept(p.review?.department ?? p.department ?? '')
     setUrg(p.review?.urgency ?? p.urgency)
     setStatus(p.status)
+    setAssignee(p.assignee ?? '')
   }, [p])
 
   const officialDept = p.review?.department ?? p.department
@@ -40,6 +42,7 @@ export function HumanReviewPanel({ p, onSave, saving }: { p: Petition; onSave: (
   const input: ReviewInput = {}
   if (dept && dept !== officialDept) { input.department = dept; changes.push(`Department → ${dept}`) }
   if (urg !== officialUrg) { input.urgency = urg; changes.push(`Urgency → ${urg}`) }
+  if (assignee && assignee !== (p.assignee ?? '')) { input.assignee = assignee; changes.push(`Assign → ${assignee}`); if (status === p.status && ['Submitted', 'Under Review'].includes(p.status)) input.status = 'Assigned' }
   if (status !== p.status) { input.status = status; changes.push(`Status → ${status}`) }
   if (note.trim()) { input.note = note.trim(); changes.push('Add internal note') }
 
@@ -89,6 +92,14 @@ export function HumanReviewPanel({ p, onSave, saving }: { p: Petition; onSave: (
             {STATUSES.map((s) => <option key={s}>{s}</option>)}
           </select>
         </Row>
+
+        <div className="grid grid-cols-[88px_1fr] items-center gap-3 border-b border-line py-3 sm:grid-cols-[84px_minmax(0,1fr)]">
+          <span className="text-xs text-dim">Assign to</span>
+          <select aria-label="Assign to team" className={clsx('field py-2', assignee !== (p.assignee ?? '') && 'ring-1 ring-cyan/40')} value={assignee} onChange={(e) => setAssignee(e.target.value)}>
+            <option value="">Unassigned</option>
+            {(dept ? [dept] : DEPARTMENTS).flatMap((d) => [1, 2, 3, 4, 5].map((z) => `${d} field team · Zone ${z}`)).concat(p.assignee && !p.assignee.startsWith(dept || '#') ? [p.assignee] : []).map((a) => <option key={a}>{a}</option>)}
+          </select>
+        </div>
 
         <label htmlFor="note" className="label mt-4 flex items-center gap-1.5"><StickyNote className="size-3.5" /> Internal note <span className="font-normal text-dim">(not visible to the citizen)</span></label>
         <textarea id="note" rows={3} className="field resize-none" value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Forwarded to Zone 3 water engineer; site visit tomorrow." />

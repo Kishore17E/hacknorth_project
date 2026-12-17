@@ -5,7 +5,7 @@ export function Logo({ compact }: { compact?: boolean }) {
         <defs>
           <linearGradient id="cp-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#53E0D0" /><stop offset="1" stopColor="#579BFF" /></linearGradient>
         </defs>
-        <rect width="32" height="32" rx="9" fill="#0B1929" stroke="rgba(146,164,184,.25)" />
+        <rect width="32" height="32" rx="9" className="fill-bg-2 stroke-line-2" />
         <path d="M5 17h5l3-7 4 13 3-8 2 2h5" fill="none" stroke="url(#cp-g)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       {!compact && (

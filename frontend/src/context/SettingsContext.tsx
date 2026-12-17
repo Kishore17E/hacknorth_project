@@ -3,13 +3,19 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import type { Settings } from '../types/petition'
 
 /** UI preferences only. Stored in localStorage; petitions are never stored there. */
-const KEY = 'civicpulse.settings.v1'
+const KEY = 'civicpulse.settings.v2'
 export const DEFAULT_SETTINGS: Settings = {
   name: 'Demo Officer',
   role: 'Grievance Cell Officer',
   email: 'officer@demo.civicpulse',
-  theme: 'midnight',
+  demoRole: 'admin',
+  demoDepartment: null,
+  signedIn: false,
+  theme: 'auto',
   reduceMotion: false,
+  highContrast: false,
+  underlineLinks: false,
+  fontScale: 100,
   defaultRange: 30,
   density: 'comfortable',
   myDepartments: [],
@@ -26,12 +32,24 @@ function load(): Settings {
   }
 }
 
-const Ctx = createContext<{ settings: Settings; update: (patch: Partial<Settings>) => void; reset: () => void } | null>(null)
+interface Ctx {
+  settings: Settings
+  update: (patch: Partial<Settings>) => void
+  reset: () => void
+  /** theme actually applied right now ("auto" resolves per area: citizen portal light, console dark) */
+  resolvedTheme: 'light' | 'dark'
+  setResolvedTheme: (t: 'light' | 'dark') => void
+}
+const C = createContext<Ctx | null>(null)
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<Settings>(load)
+  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light')
   useEffect(() => {
-    document.documentElement.dataset.theme = settings.theme
+    const el = document.documentElement
+    el.dataset.contrast = settings.highContrast ? 'high' : 'normal'
+    el.dataset.underline = String(settings.underlineLinks)
+    el.style.fontSize = `${settings.fontScale}%`
     try {
       localStorage.setItem(KEY, JSON.stringify(settings))
     } catch {
@@ -39,14 +57,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     }
   }, [settings])
   return (
-    <Ctx.Provider value={{ settings, update: (p) => setSettings((s) => ({ ...s, ...p })), reset: () => setSettings(DEFAULT_SETTINGS) }}>
+    <C.Provider value={{ settings, update: (p) => setSettings((s) => ({ ...s, ...p })), reset: () => setSettings(DEFAULT_SETTINGS), resolvedTheme, setResolvedTheme }}>
       <MotionConfig reducedMotion={settings.reduceMotion ? 'always' : 'user'}>{children}</MotionConfig>
-    </Ctx.Provider>
+    </C.Provider>
   )
 }
 
 export function useSettings() {
-  const c = useContext(Ctx)
+  const c = useContext(C)
   if (!c) throw new Error('useSettings outside SettingsProvider')
   return c
 }

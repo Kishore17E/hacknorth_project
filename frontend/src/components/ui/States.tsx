@@ -18,7 +18,7 @@ export function ErrorState({ message, onRetry, compact }: { message: string; onR
 export function EmptyState({ title, hint, action, icon }: { title: string; hint?: string; action?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-2 px-6 py-12 text-center">
-      <div className="grid size-10 place-items-center rounded-full bg-white/5 text-dim">{icon ?? <Inbox className="size-5" />}</div>
+      <div className="grid size-10 place-items-center rounded-full bg-tint/5 text-dim">{icon ?? <Inbox className="size-5" />}</div>
       <p className="text-sm font-medium">{title}</p>
       {hint && <p className="max-w-sm text-sm text-muted">{hint}</p>}
       {action}

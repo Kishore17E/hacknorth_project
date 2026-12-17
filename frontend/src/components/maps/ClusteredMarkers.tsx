@@ -19,7 +19,7 @@ function dotIcon(u: Urgency, selected: boolean) {
     iconSize: [size, size],
     html: `<span style="position:relative;display:block;width:${size}px;height:${size}px">
       ${u === 'Critical' ? `<span style="position:absolute;inset:0;border-radius:50%;background:${c};opacity:.45;animation:pulse-ring 2.2s infinite"></span>` : ''}
-      <span style="position:absolute;inset:2px;border-radius:50%;background:${c};border:2px solid #07111F;box-shadow:0 0 0 1px ${c}88,0 0 12px ${c}aa"></span></span>`,
+      <span style="position:absolute;inset:2px;border-radius:50%;background:${c};border:2px solid var(--cp-card);box-shadow:0 0 0 1px ${c}88,0 0 12px ${c}aa"></span></span>`,
   })
 }
 
@@ -29,7 +29,7 @@ function clusterIcon(n: number, u: Urgency) {
   return L.divIcon({
     className: 'cp-marker',
     iconSize: [size, size],
-    html: `<span style="display:grid;place-items:center;width:${size}px;height:${size}px;border-radius:50%;background:radial-gradient(circle,#102238 55%,${c}33 56%);border:1.5px solid ${c};color:#F1F5FA;font:600 13px Inter,sans-serif;box-shadow:0 0 18px ${c}55">${n}</span>`,
+    html: `<span style="display:grid;place-items:center;width:${size}px;height:${size}px;border-radius:50%;background:radial-gradient(circle,var(--cp-card) 55%,${c}33 56%);border:1.5px solid ${c};color:var(--cp-fg);font:600 13px Inter,sans-serif;box-shadow:0 0 18px ${c}55">${n}</span>`,
   })
 }
 
@@ -50,7 +50,7 @@ export function PetitionPopup({ p }: { p: Petition }) {
   )
 }
 
-export function ClusteredMarkers({ petitions, selected, onSelect }: { petitions: Petition[]; selected?: string | null; onSelect?: (ref: string) => void }) {
+export function ClusteredMarkers({ petitions, selected, onSelect, onCluster, popups = true }: { petitions: Petition[]; selected?: string | null; onSelect?: (ref: string) => void; onCluster?: (ps: Petition[]) => void; popups?: boolean }) {
   const map = useMap()
   const [view, setView] = useState(() => ({ zoom: map.getZoom(), tick: 0 }))
   useMapEvents({ zoomend: () => setView((v) => ({ zoom: map.getZoom(), tick: v.tick + 1 })) })
@@ -73,7 +73,7 @@ export function ClusteredMarkers({ petitions, selected, onSelect }: { petitions:
         if (g.length === 1 || view.zoom >= 17) {
           return g.map((p) => (
             <Marker key={p.reference_code} position={[p.latitude!, p.longitude!]} icon={dotIcon(officialUrgency(p), selected === p.reference_code)} eventHandlers={{ click: () => onSelect?.(p.reference_code) }}>
-              <Popup><PetitionPopup p={p} /></Popup>
+              {popups && <Popup><PetitionPopup p={p} /></Popup>}
             </Marker>
           ))
         }
@@ -82,7 +82,7 @@ export function ClusteredMarkers({ petitions, selected, onSelect }: { petitions:
         const top = g.map(officialUrgency).sort((a, b) => URGENCY_META[a].rank - URGENCY_META[b].rank)[0]
         return (
           <Marker key={g.map((p) => p.reference_code).join()} position={[lat, lng]} icon={clusterIcon(g.length, top)} title={`${g.length} petitions`}
-            eventHandlers={{ click: () => map.flyToBounds(L.latLngBounds(g.map((p) => [p.latitude!, p.longitude!] as [number, number])).pad(0.4), { duration: 0.6, maxZoom: 17 }) }} />
+            eventHandlers={{ click: () => { onCluster?.(g); map.flyToBounds(L.latLngBounds(g.map((p) => [p.latitude!, p.longitude!] as [number, number])).pad(0.4), { duration: 0.6, maxZoom: 17 }) } }} />
         )
       })}
     </>
