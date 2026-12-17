@@ -1,14 +1,36 @@
-# CivicPulse
+# CivicPulse AI
 
-AI-powered grievance triage and repeat-complaint intelligence for HackNorth, Track 1.3.
+Team CODENOVA · HackNorth Polar Edition · Track 1, Problem 1.3
 
-Start with [project context](docs/PROJECT_CONTEXT.md) and the [draft API contract](docs/API_CONTRACT.md). Read both before changing either application.
+CivicPulse helps officers triage citizen grievances and investigate repeated reports of the same local issue. For example, three reports of a leaking pipe near a bus stop may describe one incident. An officer should check the location before grouping them.
 
-This initial scaffold contains design notes and synthetic JSON examples. The [React frontend](frontend/README.md) defaults to mock data. FastAPI supports health, submission and lookup by code with temporary English rules. SQLite stores synthetic records in backend/civicpulse.sqlite3.
+## Initial review
 
-- [First integration target](docs/PROJECT_PLAN.md)
+Use synthetic examples only. The frontend demo and FastAPI currently run independently.
+
+- **React demo** — Explore citizen submission, tracking and the officer dashboard with mock data. The demo does not measure model performance.
+- **FastAPI** — Submit an English complaint and retrieve it by reference code. SQLite stores the record locally. Temporary rules suggest a department and explain urgency. The API returns a one-line extract.
+- **In progress** — The v3 form sends an address and supports additional languages, while the API accepts the documented English payload. Keep mock mode enabled. Trained classification, semantic matching and repeat-incident evaluation are pending.
+
+## Run the frontend demo
+
+From the repository root in PowerShell with Node.js and npm installed, run the following commands.
+
+```powershell
+Set-Location frontend
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. See the [frontend guide](frontend/README.md) for the demo officer login.
+
+## Project documentation
+
+- [Project context](docs/PROJECT_CONTEXT.md)
+- [API contract](docs/API_CONTRACT.md) and [sample submission](docs/examples/request.json)
+- [Project plan](docs/PROJECT_PLAN.md)
 - [Architecture](docs/ARCHITECTURE.md)
-- [Proposed database schema](docs/DATABASE_SCHEMA.md)
+- [Database schema](docs/DATABASE_SCHEMA.md)
 
 ## Run the API locally
 
