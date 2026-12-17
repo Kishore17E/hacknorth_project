@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, CircleHelp, Copy, FileText, GitMerge, Globe, ImageIcon, Loader2, LocateFixed, MapPin, Mic, MicOff, PenLine, RotateCcw, Search, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, CircleHelp, Copy, FileText, GitMerge, Globe, ImageIcon, Loader2, LocateFixed, MapPin, Mic, MicOff, PenLine, RotateCcw, Search, Sparkles } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -101,7 +101,7 @@ export default function SubmitPetition() {
     dept: f.dept ? null : t('submit.typeHint'),
     title: !f.title.trim() || f.title.length > TITLE_MAX ? t('submit.errTitle') : null,
     text: len < TEXT_MIN ? t('submit.errText', { min: TEXT_MIN }) : len > TEXT_MAX ? t('submit.errTextMax', { max: TEXT_MAX }) : null,
-    location: f.latitude == null || !f.location_name.trim() ? t('submit.errLocation') : !f.locConfirmed ? t('submit.errConfirmLoc') : null,
+    location: f.latitude == null || !f.location_name.trim() ? t('submit.errLocation') : null,
     confirm: f.confirm ? null : t('submit.errConfirm'),
   }
   const valid = [!errs.dept, !errs.title && !errs.text, true, !errs.location, !errs.confirm]
@@ -117,12 +117,13 @@ export default function SubmitPetition() {
   }
 
   const pick = (name: string, lat: number, lng: number, demo: boolean) => {
-    setF((x) => ({ ...x, location_name: name, latitude: lat, longitude: lng, location_is_demo: demo, locConfirmed: false }))
+    setF((x) => ({ ...x, location_name: name, latitude: lat, longitude: lng, location_is_demo: demo, locConfirmed: true }))
+    setGeoErr(null)
   }
 
   const applyExample = (e: (typeof EXAMPLES)[number]) => {
     const loc = DEMO_LOCATIONS.find((l) => l.name === e.loc)!
-    setF((x) => ({ ...x, dept: e.d, title: e.title, text: e.text, language: 'en', location_name: loc.name, latitude: loc.lat + 0.0006, longitude: loc.lng - 0.0004, location_is_demo: true }))
+    setF((x) => ({ ...x, dept: e.d, title: e.title, text: e.text, language: 'en', location_name: loc.name, latitude: loc.lat + 0.0006, longitude: loc.lng - 0.0004, location_is_demo: true, locConfirmed: true }))
     setLocQuery(loc.name)
   }
 
@@ -140,14 +141,28 @@ export default function SubmitPetition() {
   }
 
   const geolocate = () => {
-    if (!navigator.geolocation) { setGeoErr(t('submit.geoDenied')); return }
+    if (!window.isSecureContext) { setGeoErr('Your browser only allows "Use my location" on https:// or http://localhost. Open the app at http://localhost:5173, or click the map instead.'); return }
+    if (!navigator.geolocation) { setGeoErr('This browser cannot share your location. Click the map or search for a place instead.'); return }
     setGeoBusy(true)
     setGeoErr(null)
-    navigator.geolocation.getCurrentPosition(
-      (pos) => { setGeoBusy(false); pick(`Near ${nearestLocation(pos.coords.latitude, pos.coords.longitude).name}`, pos.coords.latitude, pos.coords.longitude, false) },
-      () => { setGeoBusy(false); setGeoErr(t('submit.geoDenied')) },
-      { enableHighAccuracy: true, timeout: 10000 },
-    )
+    const ok = (pos: GeolocationPosition) => {
+      setGeoBusy(false)
+      pick(`Near ${nearestLocation(pos.coords.latitude, pos.coords.longitude).name}`, pos.coords.latitude, pos.coords.longitude, false)
+      toast('success', 'Location found', `Accurate to about ${Math.round(pos.coords.accuracy)} m. Drag the pin if it is not exact.`)
+    }
+    const fail = (e: GeolocationPositionError) => {
+      setGeoBusy(false)
+      setGeoErr(e.code === e.PERMISSION_DENIED
+        ? 'Location permission is blocked. Click the lock/site icon next to the address bar, set Location to "Allow", then try again. Or just click the map.'
+        : e.code === e.TIMEOUT
+          ? 'Finding your location took too long. Try again, or click the map to place the pin.'
+          : 'Your device could not find its location (on Windows, check Settings → Privacy & security → Location is on). You can click the map instead.')
+    }
+    // Fast, low-accuracy fix first (works on most laptops via Wi-Fi), then GPS if that fails.
+    navigator.geolocation.getCurrentPosition(ok, (e) => {
+      if (e.code === e.PERMISSION_DENIED) return fail(e)
+      navigator.geolocation.getCurrentPosition(ok, fail, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 })
+    }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 })
   }
 
   async function submit() {
@@ -330,10 +345,15 @@ export default function SubmitPetition() {
                     <div className="h-[340px] lg:h-auto lg:min-h-[420px] lg:flex-1">
                       <LocationPicker lat={f.latitude} lng={f.longitude} onPick={(lat, lng) => pick(`Near ${nearestLocation(lat, lng).name}`, lat, lng, false)} />
                     </div>
-                    <label className={clsx('flex cursor-pointer items-center gap-3 border-t border-line p-4 text-sm', f.latitude == null && 'opacity-50')}>
-                      <input type="checkbox" disabled={f.latitude == null} checked={f.locConfirmed} onChange={(e) => set('locConfirmed', e.target.checked)} className="size-4 accent-[var(--cp-accent)]" />
-                      <span><span className="font-medium">{f.location_name || '—'}</span>{f.latitude != null && <span className="ml-2 font-mono text-xs text-dim">{f.latitude.toFixed(5)}, {f.longitude!.toFixed(5)}</span>}<span className="block text-xs text-muted">{t('submit.confirmLoc')}</span></span>
-                    </label>
+                    {f.latitude != null ? (
+                      <div className="flex items-center gap-3 border-t border-ok/30 bg-ok/[0.07] p-4 text-sm">
+                        <CheckCircle2 className="size-5 shrink-0 text-ok" />
+                        <span className="min-w-0 flex-1"><span className="font-medium">Location selected: {f.location_name}</span><span className="ml-2 font-mono text-xs text-dim">{f.latitude.toFixed(5)}, {f.longitude!.toFixed(5)}</span><span className="block text-xs text-muted">Drag the pin or click elsewhere on the map to adjust it.</span></span>
+                        <button type="button" onClick={() => setF((x) => ({ ...x, latitude: null, longitude: null, location_name: '', locConfirmed: false }))} className="btn btn-quiet btn-sm">Clear</button>
+                      </div>
+                    ) : (
+                      <p className="flex items-center gap-2 border-t border-line p-4 text-sm text-muted"><MapPin className="size-4 text-cyan" />Click anywhere on the map, pick a locality on the left, or use your current location.</p>
+                    )}
                   </div>
                 </div>
                 {touched[3] && <div className="px-5 pb-4"><Err msg={errs.location} /></div>}
