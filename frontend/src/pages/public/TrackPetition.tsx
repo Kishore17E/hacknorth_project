@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, CalendarDays, CheckCircle2, Clock, ImageIcon, Loader2, MapPin, MessageSquare, Search } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Building2, CalendarDays, CheckCircle2, Clock, ImageIcon, Loader2, MapPin, MessageSquare, Search } from 'lucide-react'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -83,10 +83,23 @@ export default function TrackPetition() {
                 <UrgencyBadge urgency={officialUrgency(shown)} />
               </div>
               <h2 className="mt-3 text-xl font-semibold" dir="auto">{shown.summary}</h2>
-              <div className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
-                <div><p className="text-xs text-dim">{t('track.department')}</p><div className="mt-1"><DepartmentBadge department={officialDepartment(shown)} /></div></div>
-                <div><p className="text-xs text-dim">{t('track.submitted')}</p><p className="mt-1 flex items-center gap-1.5"><CalendarDays className="size-3.5 text-dim" />{fmtDate(shown.created_at)}</p></div>
-                <div><p className="text-xs text-dim">{t('track.location')}</p><p className="mt-1 flex items-center gap-1.5"><MapPin className="size-3.5 text-dim" />{shown.location_name ?? '—'}</p></div>
+              <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { icon: MapPin, label: t('track.location'), value: shown.location_name ?? '—' },
+                  { icon: CalendarDays, label: t('track.submitted'), value: fmtDate(shown.created_at) },
+                  { icon: MessageSquare, label: t('track.latest'), value: latest ? `${t(`status.${latest.status}`)} · ${timeAgo(latest.at)}` : t('track.received') },
+                  { icon: Building2, label: t('track.department'), value: null },
+                ].map((f) => (
+                  <div key={f.label} className="rounded-xl border border-line bg-bg-2/60 p-3">
+                    <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-dim uppercase"><f.icon className="size-3.5 text-cyan" />{f.label}</p>
+                    {f.value != null ? <p className="mt-1.5 font-medium" dir="auto">{f.value}</p> : <div className="mt-1.5"><DepartmentBadge department={officialDepartment(shown)} /></div>}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 rounded-xl border border-crit/25 bg-crit/[0.06] p-4">
+                <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-wide text-dim uppercase"><AlertTriangle className="size-3.5 text-crit" />{t('track.reason')} <UrgencyBadge urgency={officialUrgency(shown)} /></p>
+                <p className="mt-1.5 text-sm" dir="auto">{shown.urgency_reason || 'The urgency was set by the reviewing officer.'}</p>
+                {shown.simulated && <p className="mt-1 text-[11px] text-dim">Demo simulation: keyword rules in the browser, not the CivicPulse AI model.</p>}
               </div>
               <div className="mt-6 overflow-x-auto border-t border-line pt-6"><div className="min-w-[520px]"><StatusTimeline p={shown} orientation="horizontal" /></div></div>
             </div>

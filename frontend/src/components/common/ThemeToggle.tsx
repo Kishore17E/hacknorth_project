@@ -1,19 +1,25 @@
-import { Moon, Sun, SunMoon } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import clsx from 'clsx'
+import { Moon, Sun } from 'lucide-react'
 import { useSettings } from '../../context/SettingsContext'
-import type { ThemeMode } from '../../types/petition'
 
-const ORDER: ThemeMode[] = ['auto', 'light', 'dark']
-const ICON = { auto: SunMoon, light: Sun, dark: Moon }
-
+/** Two clear options: Light (white and red) or Dark (black and red). */
 export function ThemeToggle() {
-  const { settings, update } = useSettings()
-  const { t } = useTranslation()
-  const Icon = ICON[settings.theme]
-  const next = ORDER[(ORDER.indexOf(settings.theme) + 1) % ORDER.length]
+  const { update, resolvedTheme } = useSettings()
+  const opts = [
+    { v: 'light' as const, icon: Sun, label: 'Light theme' },
+    { v: 'dark' as const, icon: Moon, label: 'Dark theme' },
+  ]
   return (
-    <button onClick={() => update({ theme: next })} className="btn btn-ghost btn-sm size-9 p-0" aria-label={`${t('common.theme')}: ${t(`common.${settings.theme}`)}`} title={`${t('common.theme')}: ${t(`common.${settings.theme}`)}`}>
-      <Icon className="size-4" />
-    </button>
+    <div role="radiogroup" aria-label="Theme" className="inline-flex items-center rounded-xl border border-line bg-bg-2 p-0.5">
+      {opts.map(({ v, icon: Icon, label }) => {
+        const on = resolvedTheme === v
+        return (
+          <button key={v} role="radio" aria-checked={on} aria-label={label} title={label} onClick={() => update({ theme: v })}
+            className={clsx('grid size-8 place-items-center rounded-lg transition', on ? 'bg-cyan text-on-accent shadow-sm' : 'text-dim hover:text-fg')}>
+            <Icon className="size-4" />
+          </button>
+        )
+      })}
+    </div>
   )
 }

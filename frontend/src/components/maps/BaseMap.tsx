@@ -13,8 +13,8 @@ const TILES = {
 
 /** OpenStreetMap data with CARTO styles that follow the light/dark theme. */
 export function BaseMap({ children, center, zoom = CITY.zoom, className = '', scrollWheelZoom = true }: { children?: ReactNode; center?: LatLngExpression; zoom?: number; className?: string; scrollWheelZoom?: boolean }) {
-  const { resolvedTheme, settings } = useSettings()
-  const style = settings.mapStyle === 'auto' ? resolvedTheme : settings.mapStyle
+  const { settings } = useSettings()
+  const style = settings.mapStyle === 'auto' ? 'streets' : settings.mapStyle
   const tile = TILES[style]
   return (
     <MapContainer center={center ?? [CITY.lat, CITY.lng]} zoom={zoom} scrollWheelZoom={scrollWheelZoom} className={`size-full ${className}`} zoomControl>

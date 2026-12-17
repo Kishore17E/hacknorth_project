@@ -45,7 +45,9 @@ Your `localhost` is not the backend developer’s computer: use their LAN IP (uv
 - 5-step report: issue type (6 departments + “Not sure”) → describe (title, text, language, browser voice-to-text where supported) → photos (drag and drop, previews, remove/replace, type/size validation, optional video) → location (demo locality search, OpenStreetMap Nominatim search, map pin, browser geolocation, manual coordinates, address, confirmation) → review → submit with upload progress and a success screen.
 - Tracking: summary, department, urgency, location, timeline (Submitted → Under review → Assigned → In progress → Resolved → Closed), latest update, the citizen’s photos in a lightbox.
 
-**Design:** civic light theme by default (cream `#f6f5f0`, forest green `#0f4c3a`, amber `#c26d1f`, Space Grotesk headings) with an opt-in green-black dark theme (`#0d1210`, emerald `#34d399`). Both headers carry a Citizen Portal / Gov Command switch; the command centre uses a horizontal tab bar.
+**Design:** two themes with a clear Light/Dark switch in every header: Dark (black `#0a0a0a` with dark red `#c8102e`, default) and Light (white with dark red `#a4161a`). The command centre uses a horizontal tab bar; map tiles default to the OpenStreetMap street map.
+
+**Command centre dashboard (Municipal Triage Overview):** Total Petitions, New Submissions, Critical Priority, Pending / Assigned, Resolved / Closed, Duplicate Linked; Urgent Triage Queue (Critical & High); Department Workload vs Resolved; Resolution Pipeline; Latest Triage Activity; Petition Volume Over Time; Grievance Operations Queue with CSV download.
 
 **Command centre (`/admin/*`, demo sign-in):**
 - Sidebar: Gov command (Command Centre, Emergency, Pending queue, Petitions, History, Departments), Intelligence (Map, Analytics, AI Insights, Evidence Centre), Citizen portal, with live count badges and a data-mode card (Switch).
