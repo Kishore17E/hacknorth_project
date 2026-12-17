@@ -10,7 +10,7 @@
 import type { Department, Urgency } from '../types/petition'
 import { distanceKm } from './locations'
 
-const DEPT_KEYWORDS: Record<Department, string[]> = {
+export const DEPT_KEYWORDS: Record<Department, string[]> = {
   Water: ['water', 'pipe', 'pipeline', 'tap', 'leak', 'supply', 'tanker', 'drinking', 'borewell', 'valve', 'pressure'],
   Roads: ['road', 'pothole', 'footpath', 'pavement', 'traffic', 'signal', 'speed breaker', 'bridge', 'divider', 'asphalt', 'flyover'],
   Electricity: ['power', 'electric', 'current', 'wire', 'transformer', 'streetlight', 'street light', 'voltage', 'outage', 'meter', 'eb '],
@@ -19,7 +19,7 @@ const DEPT_KEYWORDS: Record<Department, string[]> = {
   Police: ['theft', 'police', 'harass', 'fight', 'drunk', 'chain', 'snatch', 'robbery', 'illegal', 'noise', 'stalk', 'gambling'],
 }
 
-const URGENCY_RULES: { level: Urgency; words: string[]; reason: string }[] = [
+export const URGENCY_RULES: { level: Urgency; words: string[]; reason: string }[] = [
   { level: 'Critical', words: ['live wire', 'electrocut', 'fire', 'collapsed', 'sewage entering', 'injured', 'outbreak', 'assault', 'unconscious', 'sparking'], reason: 'Describes an immediate danger to life or a public-health emergency.' },
   { level: 'High', words: ['no water', 'days', 'accident', 'unsafe', 'leak', 'overflow', 'contaminat', 'dark', 'dengue', 'children', 'elderly', 'snatch', 'theft'], reason: 'Describes a harmful or prolonged disruption of an essential service, or a safety risk to vulnerable residents.' },
   { level: 'Low', words: ['request', 'suggest', 'please add', 'minor', 'improve', 'repaint', 'beautif'], reason: 'An improvement request with no service failure or safety risk described.' },

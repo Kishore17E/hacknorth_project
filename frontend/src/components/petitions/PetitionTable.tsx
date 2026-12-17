@@ -52,7 +52,7 @@ export function PetitionTable({ items, sort, onSort, compact, showConfidence = t
             <tr key={p.reference_code} tabIndex={0} onClick={() => open(p)} onKeyDown={(e) => e.key === 'Enter' && open(p)}
               className={clsx('group cursor-pointer transition-colors hover:bg-tint/[0.03] focus:bg-tint/[0.04] focus:outline-none', selected?.has(p.reference_code) && 'bg-cyan/[0.05]')}>
               {onSelect && <td className="pl-4" onClick={(e) => e.stopPropagation()}><input type="checkbox" aria-label={`Select ${p.reference_code}`} className="size-4 accent-[var(--cp-accent)]" checked={!!selected?.has(p.reference_code)} onChange={(e) => onSelect([p.reference_code], e.target.checked)} /></td>}
-              <td className={clsx('px-4 font-mono text-xs whitespace-nowrap text-muted', py)}>{p.reference_code}</td>
+              <td className={clsx('px-4 font-mono text-xs whitespace-nowrap text-muted', py)}>{p.reference_code}{p.incident_id && <span title={`Part of incident ${p.incident_id}`} className="ml-1.5 rounded bg-violet/15 px-1 text-[10px] text-violet">INC</span>}{(p.reopened_count ?? 0) > 0 && <span title="Reopened by citizen" className="ml-1 rounded bg-crit/15 px-1 text-[10px] text-crit">REOPENED</span>}</td>
               <td className={clsx('max-w-[380px] px-4', py)}>
                 <p className="truncate font-medium" dir="auto">{p.summary}</p>
                 <p className="mt-0.5 flex items-center gap-2 text-xs text-dim">

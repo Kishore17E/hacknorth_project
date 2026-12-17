@@ -20,3 +20,21 @@ export function fmtRemaining(h: number) {
   const s = a < 1 ? `${Math.round(a * 60)}m` : a < 48 ? `${Math.round(a)}h` : `${Math.round(a / 24)}d`
   return h < 0 ? `${s} overdue` : `${s} left`
 }
+
+export type EscalationLevel = 'Department head' | 'Supervisor'
+export interface Escalation { level: EscalationLevel; reason: string; overdueH: number; acknowledged: boolean }
+
+/**
+ * DEMO escalation rule: an open petition past its demo SLA goes to a supervisor; past twice
+ * the SLA it goes to the department head. A petition reopened by the citizen also escalates.
+ */
+export function escalationOf(p: Petition, now = Date.now()): Escalation | null {
+  const s = slaInfo(p, now)
+  if (s.closed) return null
+  const acknowledged = !!p.review?.escalation_ack_at
+  const overdueH = Math.max(0, -s.remainingH)
+  if (s.overdue && overdueH >= s.hours) return { level: 'Department head', reason: `More than twice the ${s.hours}h demo target`, overdueH, acknowledged }
+  if (s.overdue) return { level: 'Supervisor', reason: `Past the ${s.hours}h demo target`, overdueH, acknowledged }
+  if ((p.reopened_count ?? 0) > 0) return { level: 'Supervisor', reason: 'Reopened by the citizen: issue not fixed', overdueH: 0, acknowledged }
+  return null
+}

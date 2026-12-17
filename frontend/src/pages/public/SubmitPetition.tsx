@@ -1,6 +1,7 @@
 import clsx from 'clsx'
+import { timeAgo } from '../../utils/format'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, CircleHelp, Copy, FileText, GitMerge, Globe, ImageIcon, Loader2, LocateFixed, MapPin, Mic, MicOff, PenLine, RotateCcw, Search, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, CircleHelp, Copy, FileText, GitMerge, Globe, ImageIcon, Loader2, LocateFixed, MapPin, Mic, MicOff, PenLine, RotateCcw, Save, Search, Sparkles } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -49,7 +50,7 @@ function Stepper({ step, onJump }: { step: number; onJump: (i: number) => void }
   const { t } = useTranslation()
   const done = step >= STEP_KEYS.length
   return (
-    <ol className="flex items-center gap-1.5 sm:gap-2" aria-label="Progress">
+    <ol data-tour="stepper" className="flex items-center gap-1.5 sm:gap-2" aria-label="Progress">
       {STEP_KEYS.map((k, i) => {
         const complete = i < step || done
         return (
@@ -70,6 +71,8 @@ function Stepper({ step, onJump }: { step: number; onJump: (i: number) => void }
 }
 
 const Err = ({ msg }: { msg?: string | null }) => (msg ? <p className="mt-1.5 text-xs text-crit" role="alert">{msg}</p> : null)
+
+const DRAFT_KEY = 'civicpulse.draft.v1'
 
 export default function SubmitPetition() {
   const { t, i18n } = useTranslation()
@@ -92,6 +95,22 @@ export default function SubmitPetition() {
   const [result, setResult] = useState<Petition | null>(null)
   const [uploadNote, setUploadNote] = useState<string | null>(null)
   const [matches, setMatches] = useState<DuplicateMatch[] | null>(null)
+
+  // Draft: the citizen's unsent text is kept on this device only, so a closed tab or lost
+  // connection doesn't lose it. Photos are not kept. Cleared when the petition is submitted.
+  const [draft, setDraft] = useState<{ f: Form; step: number; at: string } | null>(() => {
+    try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? 'null'); return d?.f && (d.f.title || d.f.text) ? d : null } catch { return null }
+  })
+  const [draftSavedAt, setDraftSavedAt] = useState<string | null>(null)
+  useEffect(() => {
+    if (draft || result || !(f.title.trim() || f.text.trim())) return
+    const id = setTimeout(() => {
+      try { const at = new Date().toISOString(); localStorage.setItem(DRAFT_KEY, JSON.stringify({ f, step: Math.min(step, STEP_KEYS.length - 1), at })); setDraftSavedAt(at) } catch { /* storage unavailable */ }
+    }, 700)
+    return () => clearTimeout(id)
+  }, [f, step, draft, result])
+  const clearDraft = () => { try { localStorage.removeItem(DRAFT_KEY) } catch { /* ignore */ } setDraftSavedAt(null) }
+  const restoreDraft = () => { if (!draft) return; setF({ ...empty, ...draft.f, confirm: false }); setLocQuery(draft.f.location_name); setStep(draft.step); setDraft(null); toast('success', t('submit.draftRestored')) }
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((x) => ({ ...x, [k]: v }))
 
   const speech = useSpeechInput(langByCode(f.language).speech, (txt) => setF((x) => ({ ...x, text: (x.text ? `${x.text} ` : '') + txt })))
@@ -141,22 +160,22 @@ export default function SubmitPetition() {
   }
 
   const geolocate = () => {
-    if (!window.isSecureContext) { setGeoErr('Your browser only allows "Use my location" on https:// or http://localhost. Open the app at http://localhost:5173, or click the map instead.'); return }
-    if (!navigator.geolocation) { setGeoErr('This browser cannot share your location. Click the map or search for a place instead.'); return }
+    if (!window.isSecureContext) { setGeoErr(t('submit.geoInsecure')); return }
+    if (!navigator.geolocation) { setGeoErr(t('submit.geoUnsupported')); return }
     setGeoBusy(true)
     setGeoErr(null)
     const ok = (pos: GeolocationPosition) => {
       setGeoBusy(false)
       pick(`Near ${nearestLocation(pos.coords.latitude, pos.coords.longitude).name}`, pos.coords.latitude, pos.coords.longitude, false)
-      toast('success', 'Location found', `Accurate to about ${Math.round(pos.coords.accuracy)} m. Drag the pin if it is not exact.`)
+      toast('success', t('submit.geoFound'), t('submit.geoAccuracy', { m: Math.round(pos.coords.accuracy) }))
     }
     const fail = (e: GeolocationPositionError) => {
       setGeoBusy(false)
       setGeoErr(e.code === e.PERMISSION_DENIED
-        ? 'Location permission is blocked. Click the lock/site icon next to the address bar, set Location to "Allow", then try again. Or just click the map.'
+        ? t('submit.geoBlocked')
         : e.code === e.TIMEOUT
-          ? 'Finding your location took too long. Try again, or click the map to place the pin.'
-          : 'Your device could not find its location (on Windows, check Settings → Privacy & security → Location is on). You can click the map instead.')
+          ? t('submit.geoTimeout')
+          : t('submit.geoUnavailable'))
     }
     // Fast, low-accuracy fix first (works on most laptops via Wi-Fi), then GPS if that fails.
     navigator.geolocation.getCurrentPosition(ok, (e) => {
@@ -189,6 +208,7 @@ export default function SubmitPetition() {
         }
       }
       setResult(final)
+      clearDraft()
       upsert(final)
       setStep(STEP_KEYS.length)
       petitionService.duplicates(final).then(setMatches).catch(() => setMatches([]))
@@ -201,6 +221,7 @@ export default function SubmitPetition() {
   }
 
   const reset = () => {
+    clearDraft()
     setF(empty)
     setPhotos([])
     setVideo(null)
@@ -219,6 +240,15 @@ export default function SubmitPetition() {
       <div className="relative mx-auto max-w-4xl px-4 pt-8 pb-20 sm:px-6">
         <p className="eyebrow">{t('submit.eyebrow')}</p>
         <h1 className="mt-1.5 text-3xl font-semibold sm:text-4xl">{t('submit.title')}</h1>
+        {draft && !result && (
+          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/35 bg-gold/[0.08] px-4 py-3 text-sm" role="status">
+            <Save className="size-4 shrink-0 text-gold" />
+            <span className="min-w-0 flex-1"><span className="font-medium">{t('submit.draftFound')}</span> <span className="text-muted">“{(draft.f.title || draft.f.text).slice(0, 60)}” · {timeAgo(draft.at)}</span><span className="block text-xs text-dim">{t('submit.draftNote')}</span></span>
+            <button type="button" onClick={restoreDraft} className="btn btn-primary btn-sm">{t('submit.draftRestore')}</button>
+            <button type="button" onClick={() => { clearDraft(); setDraft(null) }} className="btn btn-ghost btn-sm">{t('submit.draftDiscard')}</button>
+          </div>
+        )}
+        {!draft && draftSavedAt && step < STEP_KEYS.length && <p className="mt-2 flex items-center gap-1.5 text-xs text-dim"><Save className="size-3.5" />{t('submit.draftSaved')}</p>}
         <p className="mt-2 text-muted">{t('submit.lead')}</p>
 
         <div className="panel mt-8 p-4 sm:p-5"><Stepper step={step} onJump={setStep} /></div>
@@ -348,11 +378,11 @@ export default function SubmitPetition() {
                     {f.latitude != null ? (
                       <div className="flex items-center gap-3 border-t border-ok/30 bg-ok/[0.07] p-4 text-sm">
                         <CheckCircle2 className="size-5 shrink-0 text-ok" />
-                        <span className="min-w-0 flex-1"><span className="font-medium">Location selected: {f.location_name}</span><span className="ml-2 font-mono text-xs text-dim">{f.latitude.toFixed(5)}, {f.longitude!.toFixed(5)}</span><span className="block text-xs text-muted">Drag the pin or click elsewhere on the map to adjust it.</span></span>
-                        <button type="button" onClick={() => setF((x) => ({ ...x, latitude: null, longitude: null, location_name: '', locConfirmed: false }))} className="btn btn-quiet btn-sm">Clear</button>
+                        <span className="min-w-0 flex-1"><span className="font-medium">{t('submit.locSelected')}: {f.location_name}</span><span className="ml-2 font-mono text-xs text-dim">{f.latitude.toFixed(5)}, {f.longitude!.toFixed(5)}</span><span className="block text-xs text-muted">{t('submit.locAdjust')}</span></span>
+                        <button type="button" onClick={() => setF((x) => ({ ...x, latitude: null, longitude: null, location_name: '', locConfirmed: false }))} className="btn btn-quiet btn-sm">{t('submit.locClear')}</button>
                       </div>
                     ) : (
-                      <p className="flex items-center gap-2 border-t border-line p-4 text-sm text-muted"><MapPin className="size-4 text-cyan" />Click anywhere on the map, pick a locality on the left, or use your current location.</p>
+                      <p className="flex items-center gap-2 border-t border-line p-4 text-sm text-muted"><MapPin className="size-4 text-cyan" />{t('submit.locHint')}</p>
                     )}
                   </div>
                 </div>

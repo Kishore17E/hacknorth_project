@@ -27,6 +27,17 @@ export interface HumanReview {
   urgency?: Urgency
   duplicate_decisions?: Record<string, DuplicateDecision> // keyed by matching reference_code
   reviewed_at?: string
+  /** supervisor acknowledged the overdue escalation */
+  escalation_ack_at?: string
+  escalation_ack_by?: string
+}
+
+/** Citizen feedback after resolution. */
+export interface CitizenFeedback {
+  rating: 1 | 2 | 3 | 4 | 5
+  comment?: string
+  reopened: boolean
+  at: string
 }
 
 export interface InternalNote {
@@ -90,6 +101,12 @@ export interface Petition {
   resolution_note?: string | null
   /** set when the AI fields come from the in-browser demo simulator, not the backend */
   simulated?: boolean
+  /** shared incident id when an officer confirmed several petitions describe the same incident */
+  incident_id?: string | null
+  /** reference of the incident's lead petition */
+  incident_primary?: string | null
+  feedback?: CitizenFeedback | null
+  reopened_count?: number
 }
 
 export interface DuplicateMatch {
@@ -125,6 +142,8 @@ export interface ReviewInput {
   note?: string
   assignee?: string
   duplicate?: { reference_code: string; decision: DuplicateDecision }
+  /** supervisor acknowledges an overdue escalation */
+  ackEscalation?: boolean
 }
 
 export interface Hotspot {

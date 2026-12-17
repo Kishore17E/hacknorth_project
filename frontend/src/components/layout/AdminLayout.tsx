@@ -1,26 +1,31 @@
 import clsx from 'clsx'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Archive, BarChart3, Building2, ChevronDown, FileText, FlaskConical, Home, Hourglass, Images, LayoutDashboard, Lightbulb, LogOut, Map, Search, Settings, Siren } from 'lucide-react'
+import { Archive, BarChart3, Building2, Printer, ShieldAlert, ChevronDown, FileText, FlaskConical, Home, Hourglass, Images, LayoutDashboard, Lightbulb, LogOut, Map, Search, Settings, Siren } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { usePetitions } from '../../context/PetitionsContext'
 import { useSettings } from '../../context/SettingsContext'
 import { IS_MOCK } from '../../services/config'
+import { DEPARTMENTS, type Department } from '../../types/petition'
+import { DEPT_META } from '../../utils/meta'
 import { isOpen, officialUrgency } from '../../utils/analytics'
+import { escalationOf } from '../../utils/sla'
 import { CommandPalette } from '../common/CommandPalette'
 import { LanguageSelector, PartialTranslationNotice } from '../common/LanguageSelector'
 import { NotificationCenter } from '../common/NotificationCenter'
 import { OfflineBanner } from '../common/OfflineBanner'
 import { ThemeToggle } from '../common/ThemeToggle'
 import { Logo } from '../ui/Logo'
+import { TourButton } from '../tour/DemoTour'
 import { ConnectionPill } from './ConnectionPill'
 
-type Badge = 'emergency' | 'pending' | 'total' | 'history'
+type Badge = 'emergency' | 'pending' | 'total' | 'history' | 'escalations'
 const TABS: { to: string; key: string; icon: typeof FileText; end?: boolean; badge?: Badge }[] = [
   { to: '/admin', key: 'nav.dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/emergency', key: 'nav.emergency', icon: Siren, badge: 'emergency' },
   { to: '/admin/pending', key: 'nav.pending', icon: Hourglass, badge: 'pending' },
+  { to: '/admin/escalations', key: 'nav.escalations', icon: ShieldAlert, badge: 'escalations' },
   { to: '/admin/petitions', key: 'nav.petitions', icon: FileText, badge: 'total' },
   { to: '/admin/history', key: 'nav.history', icon: Archive, badge: 'history' },
   { to: '/admin/map', key: 'nav.map', icon: Map },
@@ -28,6 +33,7 @@ const TABS: { to: string; key: string; icon: typeof FileText; end?: boolean; bad
   { to: '/admin/analytics', key: 'nav.analytics', icon: BarChart3 },
   { to: '/admin/departments', key: 'nav.departments', icon: Building2 },
   { to: '/admin/evidence', key: 'nav.evidence', icon: Images },
+  { to: '/admin/brief', key: 'nav.brief', icon: Printer },
   { to: '/admin/settings', key: 'nav.settings', icon: Settings },
 ]
 
@@ -42,6 +48,7 @@ function TabBar() {
     pending: petitions.filter((p) => p.status === 'Submitted' || p.status === 'Under Review').length,
     total: petitions.length,
     history: petitions.filter((p) => !isOpen(p)).length,
+    escalations: petitions.filter((p) => { const e = escalationOf(p); return e && !e.acknowledged }).length,
   }
   useEffect(() => {
     navRef.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
@@ -58,14 +65,29 @@ function TabBar() {
                   <Icon className="size-3.5 shrink-0" />
                   <span>{t(key)}</span>
                   {badge && counts[badge] > 0 && (badge !== 'emergency' || settings.notifyCritical) && (
-                    <span className={clsx('rounded-md px-1.5 py-0.5 font-mono text-[10px]', badge === 'emergency' ? (isActive ? 'bg-white/25' : 'animate-pulse bg-crit text-white') : isActive ? 'bg-black/20' : 'bg-tint/[0.08]')}>{counts[badge]}</span>
+                    <span className={clsx('rounded-md px-1.5 py-0.5 font-mono text-[10px]', badge === 'emergency' || badge === 'escalations' ? (isActive ? 'bg-white/25' : `${badge === 'emergency' ? 'animate-pulse ' : ''}bg-crit text-white`) : isActive ? 'bg-black/20' : 'bg-tint/[0.08]')}>{counts[badge]}</span>
                   )}
                 </>
               )}
             </NavLink>
           ))}
         </nav>
-        <span className="hidden shrink-0 text-[11px] text-dim 2xl:inline">AI outputs are decision-support suggestions. Official routing requires officer review.</span>
+        <TourButton iconOnly className="btn btn-ghost btn-sm hidden shrink-0 md:inline-flex" />
+      </div>
+    </div>
+  )
+}
+
+function OfficerBanner() {
+  const { settings, update } = useSettings()
+  if (settings.demoRole !== 'officer' || !settings.demoDepartment) return null
+  const M = DEPT_META[settings.demoDepartment]
+  return (
+    <div className="border-t border-line px-4 py-1.5 text-xs sm:px-6" style={{ background: `color-mix(in srgb, ${M.color} 12%, transparent)` }}>
+      <div className="mx-auto flex max-w-[1480px] items-center gap-2">
+        <M.icon className="size-3.5 shrink-0" style={{ color: M.color }} />
+        <span className="truncate"><span className="font-semibold">{settings.demoDepartment} department officer view</span> · every page shows {settings.demoDepartment} petitions only</span>
+        <button onClick={() => update({ demoRole: 'admin', demoDepartment: null })} className="ml-auto shrink-0 font-semibold text-cyan hover:underline">Switch to administrator</button>
       </div>
     </div>
   )
@@ -107,6 +129,14 @@ function ProfileMenu() {
         {open && (
           <motion.div role="menu" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="panel-solid absolute right-0 z-50 mt-2 w-60 p-1.5 shadow-2xl">
             <div className="border-b border-line px-3 py-2 text-xs"><p className="font-medium text-fg">{settings.name}</p><p className="text-muted">{settings.email}</p><p className="mt-1 text-[11px] text-med">Demo sign-in (no real authentication)</p></div>
+            <div className="border-b border-line px-3 py-2">
+              <label htmlFor="viewas" className="text-[11px] font-semibold tracking-wide text-dim uppercase">View as (demo)</label>
+              <select id="viewas" className="field mt-1 h-8 py-0 text-xs" value={settings.demoRole === 'officer' ? settings.demoDepartment ?? 'Water' : 'admin'}
+                onChange={(e) => { const v = e.target.value; update(v === 'admin' ? { demoRole: 'admin', demoDepartment: null } : { demoRole: 'officer', demoDepartment: v as Department }); setOpen(false) }}>
+                <option value="admin">Administrator (all departments)</option>
+                {DEPARTMENTS.map((d) => <option key={d} value={d}>{d} department officer</option>)}
+              </select>
+            </div>
             <button role="menuitem" onClick={() => { setOpen(false); navigate('/admin/settings') }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted hover:bg-tint/5 hover:text-fg"><Settings className="size-4" /> Profile & settings</button>
             <button role="menuitem" onClick={() => { setOpen(false); update({ signedIn: false }); navigate('/') }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted hover:bg-tint/5 hover:text-fg"><LogOut className="size-4" /> Sign out</button>
           </motion.div>
@@ -165,6 +195,7 @@ export function AdminLayout() {
           </div>
         </div>
         <TabBar />
+        <OfficerBanner />
         <PartialTranslationNotice />
       </header>
       <CommandPalette open={palette} onClose={() => setPalette(false)} />

@@ -298,3 +298,31 @@ html:not([lang="en"]) .kicker {
   background: linear-gradient(90deg, var(--accent, var(--cp-accent)), color-mix(in srgb, var(--accent, var(--cp-accent)) 30%, transparent));
 }
 .tab-active { background: var(--cp-accent); color: var(--cp-on-accent); }
+
+/* Printing (weekly brief): plain white page, no app chrome */
+@media print {
+  :root, [data-theme] {
+    --cp-bg: #ffffff; --cp-bg-2: #f4f4f4; --cp-card: #ffffff; --cp-card-2: #f7f7f7;
+    --cp-line: rgba(0,0,0,.14); --cp-line-2: rgba(0,0,0,.22); --cp-fg: #000; --cp-muted: #333; --cp-dim: #555; --cp-tint: #000; --cp-accent: #a4161a;
+    color-scheme: light;
+  }
+  body { background: #fff !important; background-image: none !important; }
+  header, nav, .no-print, [data-tour-overlay] { display: none !important; }
+  main { padding: 0 !important; }
+  .panel, .print-sheet { box-shadow: none !important; border: 0 !important; }
+  .print-sheet section, .print-sheet tr { break-inside: avoid; }
+  @page { margin: 14mm; }
+}
+
+/* Guided demo tour spotlight */
+.tour-highlight {
+  outline: 3px solid var(--cp-accent) !important;
+  outline-offset: 6px;
+  border-radius: 18px;
+  animation: tour-pulse 1.6s ease-in-out infinite;
+  scroll-margin: 160px;
+}
+@keyframes tour-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cp-accent) 45%, transparent); }
+  50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--cp-accent) 0%, transparent); }
+}

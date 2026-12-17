@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
-import { AlertTriangle, ArrowRight, Building2, CalendarDays, CheckCircle2, Clock, ImageIcon, Loader2, MapPin, MessageSquare, Search } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Building2, CalendarDays, CheckCircle2, Clock, ImageIcon, Loader2, MapPin, MessageSquare, RotateCcw, Search, Star, ThumbsUp } from 'lucide-react'
+import { useToast } from '../../context/ToastContext'
+import { petitionService } from '../../services/petitionService'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -14,11 +16,60 @@ import type { Petition } from '../../types/petition'
 import { isOpen, officialDepartment, officialUrgency } from '../../utils/analytics'
 import { fmtDate, fmtDateTime, timeAgo } from '../../utils/format'
 
+function FeedbackCard({ p, onDone }: { p: Petition; onDone: (p: Petition) => void }) {
+  const { t } = useTranslation()
+  const toast = useToast()
+  const [rating, setRating] = useState<0 | 1 | 2 | 3 | 4 | 5>(0)
+  const [comment, setComment] = useState('')
+  const [busy, setBusy] = useState<null | 'rate' | 'reopen'>(null)
+  const send = async (reopen: boolean) => {
+    setBusy(reopen ? 'reopen' : 'rate')
+    try {
+      const res = await petitionService.feedback(p, (rating || (reopen ? 1 : 5)) as 1 | 2 | 3 | 4 | 5, comment.trim(), reopen)
+      onDone(res.petition)
+      toast(res.persisted ? 'success' : 'warn', reopen ? t('track.fbReopened') : t('track.fbThanks'), res.persisted ? undefined : t('track.fbSessionOnly'))
+    } catch (e) {
+      toast('error', getErrorMessage(e))
+    } finally {
+      setBusy(null)
+    }
+  }
+  if (p.feedback) {
+    return (
+      <div className={`panel p-5 ${p.feedback.reopened ? 'border-crit/30' : 'border-ok/30'}`}>
+        <p className="flex items-center gap-2 text-sm font-semibold">{p.feedback.reopened ? <RotateCcw className="size-4 text-crit" /> : <CheckCircle2 className="size-4 text-ok" />}{p.feedback.reopened ? t('track.fbReopened') : t('track.fbThanks')}</p>
+        <p className="mt-2 flex items-center gap-1 text-sm text-muted">{t('track.fbYour')}: {[1, 2, 3, 4, 5].map((n) => <Star key={n} className={`size-4 ${n <= p.feedback!.rating ? 'fill-current text-gold' : 'text-dim'}`} />)}</p>
+        {p.feedback.comment && <p className="mt-1 text-sm text-muted" dir="auto">“{p.feedback.comment}”</p>}
+      </div>
+    )
+  }
+  return (
+    <div className="panel p-5" data-tour="feedback">
+      <p className="flex items-center gap-2 text-sm font-semibold"><Star className="size-4 text-gold" />{t('track.fbTitle')}</p>
+      <p className="mt-1 text-sm text-muted">{t('track.fbLead')}</p>
+      <p className="label mt-4">{t('track.fbRate')}</p>
+      <div className="flex gap-1" role="radiogroup" aria-label={t('track.fbRate')}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} / 5`} onClick={() => setRating(n as 1)} className="rounded-lg p-1 transition hover:scale-110">
+            <Star className={`size-7 ${n <= rating ? 'fill-current text-gold' : 'text-dim'}`} />
+          </button>
+        ))}
+      </div>
+      <label className="label mt-3" htmlFor="fb">{t('track.fbComment')}</label>
+      <textarea id="fb" rows={2} value={comment} onChange={(e) => setComment(e.target.value)} placeholder={t('track.fbCommentPh')} className="field" dir="auto" />
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" onClick={() => send(false)} disabled={!rating || !!busy} className="btn btn-primary">{busy === 'rate' ? <Loader2 className="size-4 animate-spin" /> : <ThumbsUp className="size-4" />}{t('track.fbSubmit')}</button>
+        <button type="button" onClick={() => send(true)} disabled={!!busy} className="btn btn-danger">{busy === 'reopen' ? <Loader2 className="size-4 animate-spin" /> : <RotateCcw className="size-4" />}{t('track.fbReopen')}</button>
+      </div>
+    </div>
+  )
+}
+
 export default function TrackPetition() {
   const { t } = useTranslation()
   const { ref } = useParams()
   const navigate = useNavigate()
-  const { petitions } = usePetitions()
+  const { allPetitions: petitions, upsert } = usePetitions()
   const [input, setInput] = useState(ref ?? '')
   const [p, setP] = useState<Petition | null>(null)
   const [loading, setLoading] = useState(false)
@@ -116,6 +167,8 @@ export default function TrackPetition() {
                 ) : <p className="mt-3 text-sm text-muted">{t('track.notResolved')}</p>}
               </div>
             </div>
+
+            {(!isOpen(shown) || shown.feedback) && <FeedbackCard p={shown} onDone={(np) => { setP(np); upsert(np) }} />}
 
             <div className="panel p-5">
               <p className="flex items-center gap-2 text-sm font-semibold"><ImageIcon className="size-4 text-cyan" /> {t('track.evidence')}</p>

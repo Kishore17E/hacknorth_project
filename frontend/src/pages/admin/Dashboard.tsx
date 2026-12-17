@@ -28,7 +28,7 @@ import { DEPT_META, URGENCY_META } from '../../utils/meta'
 type Range = 7 | 30 | 90 | 0
 
 export default function Dashboard() {
-  const { petitions, loading, error, reload, loadedAt } = usePetitions()
+  const { petitions, loading, error, reload, loadedAt, scopedDepartment } = usePetitions()
   const { settings } = useSettings()
   const navigate = useNavigate()
   const [range, setRange] = useState<Range>(settings.defaultRange)
@@ -37,7 +37,7 @@ export default function Dashboard() {
   const ps = useMemo(() => applyRange(petitions, { rangeDays: range || null, departments: depts }), [petitions, range, depts])
   const o = useMemo(() => overview(ps), [ps])
   const urgent = useMemo(
-    () => ps.filter((p) => isOpen(p) && ['Critical', 'High'].includes(officialUrgency(p))).sort((a, b) => URGENCY_META[officialUrgency(a)].rank - URGENCY_META[officialUrgency(b)].rank || slaInfo(a).remainingH - slaInfo(b).remainingH).slice(0, 7),
+    () => ps.filter((p) => isOpen(p) && ['Critical', 'High'].includes(officialUrgency(p))).sort((a, b) => (b.reopened_count ?? 0) - (a.reopened_count ?? 0) || URGENCY_META[officialUrgency(a)].rank - URGENCY_META[officialUrgency(b)].rank || slaInfo(a).remainingH - slaInfo(b).remainingH).slice(0, 7),
     [ps],
   )
   const attention = useMemo(() => {
@@ -74,8 +74,8 @@ export default function Dashboard() {
     <div className="space-y-6">
       <PageHeader
         eyebrow="Civic intelligence command centre"
-        title="Municipal Triage Overview"
-        description={<>What needs attention right now, across the 6 municipal departments. {IS_MOCK && <DemoTag className="ml-1 align-middle" />}</>}
+        title={scopedDepartment ? `Municipal Triage Overview · ${scopedDepartment}` : "Municipal Triage Overview"}
+        description={<>{scopedDepartment ? `What needs attention in the ${scopedDepartment} department right now.` : 'What needs attention right now, across the 6 municipal departments.'} {IS_MOCK && <DemoTag className="ml-1 align-middle" />}</>}
         actions={
           <>
             <Segmented label="Date range" value={range} onChange={setRange} options={[{ value: 7, label: '7d' }, { value: 30, label: '30d' }, { value: 90, label: '90d' }, { value: 0, label: 'All' }]} />
@@ -104,7 +104,7 @@ export default function Dashboard() {
       </div>
 
       {/* KPIs */}
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      <div data-tour="kpis" className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {firstLoad ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-[112px] rounded-2xl" />) : (
           <>
             <StatCard i={0} label="Total Petitions" value={o.total} icon={FileText} color="var(--cp-accent)" onClick={() => go('')} hint={IS_MOCK ? 'Synthetic demo dataset' : range ? `Last ${range} days` : 'All time'} />
@@ -135,7 +135,7 @@ export default function Dashboard() {
       )}
 
       {/* urgent triage queue + department workload */}
-      <div className="grid gap-6 xl:grid-cols-[1.25fr_1fr]">
+      <div data-tour="urgent" className="grid gap-6 xl:grid-cols-[1.25fr_1fr]">
         <Panel title="Urgent Triage Queue (Critical & High)" icon={<AlertOctagon className="size-4 text-crit" />} subtitle="Click any petition to inspect AI triage and duplicate matches" bodyClass="max-h-[640px] space-y-3 overflow-auto p-4"
           actions={<Link to="/admin/emergency" className="btn btn-quiet btn-sm">View critical <ArrowUpRight className="size-3.5" /></Link>}>
           {firstLoad ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-36 rounded-2xl" />) : urgent.length ? urgent.slice(0, 5).map((p, i) => <TriageCard key={p.reference_code} p={p} i={i} actions={actions} />) : <p className="p-6 text-center text-sm text-muted">No open critical or high-urgency petitions.</p>}

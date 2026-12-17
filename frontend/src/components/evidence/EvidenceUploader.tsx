@@ -103,12 +103,12 @@ export function EvidenceUploader({ photos, setPhotos, video, setVideo }: { photo
         className={clsx('relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors hover:border-cyan/60', drag ? 'border-cyan bg-cyan/[0.06]' : 'border-line-2 bg-bg-2/40')}>
         <motion.div animate={drag ? { y: -4, scale: 1.05 } : { y: 0, scale: 1 }} className="grid size-14 place-items-center rounded-2xl bg-cyan/10 text-cyan"><UploadCloud className="size-7" /></motion.div>
         <p className="mt-3 text-sm">{t('submit.dropHere')} <button type="button" onClick={() => input.current?.click()} className="font-medium text-cyan underline-offset-2 hover:underline">{t('submit.browse')}</button></p>
-        <p className="mt-1 text-xs text-dim">Up to {MAX_PHOTOS} photos · JPG, PNG, WebP, HEIC · up to {MAX_PHOTO_MB} MB each (large photos are resized automatically)</p>
+        <p className="mt-1 text-xs text-dim">{t('submit.photosRule', { max: MAX_PHOTOS, size: MAX_PHOTO_MB })}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <button type="button" onClick={() => input.current?.click()} className="btn btn-primary btn-sm" disabled={busy || photos.length >= MAX_PHOTOS}><ImagePlus className="size-4" /> Choose photos</button>
-          <button type="button" onClick={() => cameraInput.current?.click()} className="btn btn-ghost btn-sm" disabled={busy || photos.length >= MAX_PHOTOS}><Camera className="size-4" /> Take photo</button>
+          <button type="button" onClick={() => input.current?.click()} className="btn btn-primary btn-sm" disabled={busy || photos.length >= MAX_PHOTOS}><ImagePlus className="size-4" /> {t('submit.choosePhotos')}</button>
+          <button type="button" onClick={() => cameraInput.current?.click()} className="btn btn-ghost btn-sm" disabled={busy || photos.length >= MAX_PHOTOS}><Camera className="size-4" /> {t('submit.takePhoto')}</button>
         </div>
-        {busy && <p className="mt-2 flex items-center gap-1.5 text-xs text-muted"><Loader2 className="size-3.5 animate-spin" /> Preparing photos…</p>}
+        {busy && <p className="mt-2 flex items-center gap-1.5 text-xs text-muted"><Loader2 className="size-3.5 animate-spin" /> {t('submit.preparing')}</p>}
         <input ref={cameraInput} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { if (e.target.files) void add(e.target.files); e.target.value = '' }} />
         <input ref={input} type="file" accept={PHOTO_ACCEPT} multiple hidden onChange={(e) => { if (e.target.files) void add(e.target.files); e.target.value = '' }} aria-label={t('submit.evidenceTitle')} />
         <input ref={replaceInput} type="file" accept={PHOTO_ACCEPT} hidden onChange={(e) => { void replace(e.target.files); e.target.value = '' }} />
@@ -122,7 +122,7 @@ export function EvidenceUploader({ photos, setPhotos, video, setVideo }: { photo
             {photos.map((p) => (
               <motion.li key={p.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="group relative overflow-hidden rounded-xl border border-line bg-bg-2">
                 {noPreview[p.id] ? (
-                  <div className="grid aspect-[4/3] w-full place-items-center bg-bg-2 text-center text-[11px] text-dim"><span><ImagePlus className="mx-auto mb-1 size-5" />Attached<br />(no preview for this format)</span></div>
+                  <div className="grid aspect-[4/3] w-full place-items-center bg-bg-2 text-center text-[11px] text-dim"><span><ImagePlus className="mx-auto mb-1 size-5" />{t('submit.noPreview')}</span></div>
                 ) : <img src={p.url} alt={p.file.name} onError={() => setNoPreview((x) => ({ ...x, [p.id]: true }))} className="aspect-[4/3] w-full object-cover" />}
                 <div className="px-2 py-1.5 text-[11px]"><p className="truncate">{p.file.name}</p><p className="text-dim">{fmtSize(p.file.size)}{p.width ? ` · ${p.width}×${p.height}` : ''}</p></div>
                 <div className="absolute top-1.5 right-1.5 flex gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">

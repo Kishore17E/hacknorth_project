@@ -34,7 +34,7 @@ function compare(a: Petition, b: Petition, key: SortKey) {
 }
 
 export default function Petitions() {
-  const { petitions, loading, error, reload, upsert } = usePetitions()
+  const { petitions, loading, error, reload, upsert, allPetitions } = usePetitions()
   const { settings } = useSettings()
   const { bookmarks, savedViews, saveView, deleteView } = useWorkspace()
   const toast = useToast()
@@ -115,7 +115,7 @@ export default function Petitions() {
     for (const ref of selected) {
       const p = petitions.find((x) => x.reference_code === ref)
       if (!p || p.status === bulkStatus) continue
-      try { const r = await petitionService.review(p, { status: bulkStatus, note: 'Bulk status update' }, settings.name); upsert(r.petition); done++ } catch { /* reported below */ }
+      try { const r = await petitionService.review(p, { status: bulkStatus, note: 'Bulk status update' }, settings.name, allPetitions); upsert(r.petition); r.related?.forEach(upsert); done++ } catch { /* reported below */ }
     }
     setBulkBusy(false)
     toast(done ? 'success' : 'warn', `${done} petition(s) updated`, done < selected.size ? 'Some were skipped (already in that status or failed).' : undefined)

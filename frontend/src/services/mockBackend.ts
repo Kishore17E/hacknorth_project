@@ -100,7 +100,58 @@ export const mockBackend = {
         p.resolution_note = input.note || 'Marked resolved by the reviewing officer.'
       }
     }
+    if (input.ackEscalation) p.review = { ...p.review, escalation_ack_at: now, escalation_ack_by: author }
     if (input.note) p.notes = [...(p.notes ?? []), { text: input.note, at: now, author }]
+    p.updated_at = now
+    return wait(p, 500)
+  },
+  /** Officer confirmed these petitions describe one incident: link them and align team + status with the lead petition. */
+  mergeIncident: (primaryRef: string, memberRefs: string[], author: string) => {
+    const lead = findByRef(primaryRef)
+    if (!lead) return Promise.reject(new Error('Petition not found.'))
+    const id = lead.incident_id ?? `INC-${lead.reference_code.replace(/^CP-/, '')}`
+    const now = new Date().toISOString()
+    const touched: Petition[] = []
+    for (const ref of [primaryRef, ...memberRefs]) {
+      const p = findByRef(ref)
+      if (!p) continue
+      const joining = p.incident_id !== id
+      p.incident_id = id
+      p.incident_primary = lead.reference_code
+      if (p !== lead) {
+        if (lead.assignee) p.assignee = lead.assignee
+        if (p.status !== lead.status && !['Resolved', 'Closed'].includes(p.status)) {
+          p.status = lead.status
+          p.timeline = [...(p.timeline ?? []), { status: lead.status, at: now, note: `Linked to incident ${id} (same issue as ${lead.reference_code}).` }]
+        }
+        p.review = { ...p.review, duplicate_decisions: { ...p.review?.duplicate_decisions, [lead.reference_code]: 'confirmed' }, reviewed_at: now }
+      }
+      if (joining) p.notes = [...(p.notes ?? []), { text: p === lead ? `Lead petition of incident ${id}.` : `Merged into incident ${id} led by ${lead.reference_code}.`, at: now, author }]
+      p.updated_at = now
+      touched.push(p)
+    }
+    return wait(touched, 500)
+  },
+  unlinkIncident: (ref: string, author: string) => {
+    const p = findByRef(ref)
+    if (!p) return Promise.reject(new Error('Petition not found.'))
+    const now = new Date().toISOString()
+    p.notes = [...(p.notes ?? []), { text: `Removed from incident ${p.incident_id}.`, at: now, author }]
+    p.incident_id = null
+    p.incident_primary = null
+    return wait(p, 300)
+  },
+  feedback: (ref: string, rating: 1 | 2 | 3 | 4 | 5, comment: string, reopen: boolean) => {
+    const p = findByRef(ref)
+    if (!p) return Promise.reject(new Error('Petition not found.'))
+    const now = new Date().toISOString()
+    p.feedback = { rating, comment: comment || undefined, reopened: reopen, at: now }
+    if (reopen) {
+      p.status = 'Under Review'
+      p.resolved_at = null
+      p.reopened_count = (p.reopened_count ?? 0) + 1
+      p.timeline = [...(p.timeline ?? []), { status: 'Under Review', at: now, note: `Reopened by the citizen: issue not fixed.${comment ? ` “${comment}”` : ''}` }]
+    }
     p.updated_at = now
     return wait(p, 500)
   },

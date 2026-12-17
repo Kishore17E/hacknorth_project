@@ -202,7 +202,7 @@ export default function IntelligenceMap() {
             </div>
           </div>
 
-          <aside className="panel flex h-[calc(100vh-260px)] min-h-[520px] flex-col overflow-hidden">
+          <aside data-tour="hotspots" className="panel flex h-[calc(100vh-260px)] min-h-[520px] flex-col overflow-hidden">
             {sel ? <PetitionPanel p={sel} onClose={() => setSelected(null)} /> : cluster ? (
               <div className="flex h-full flex-col">
                 <div className="flex items-center justify-between border-b border-line px-4 py-3">

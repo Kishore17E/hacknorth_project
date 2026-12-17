@@ -131,3 +131,28 @@ If missing (404/405/501), the UI keeps files in the browser and warns the user.
 ### Questions
 5. Will the backend translate non-English petitions and return `translated_text`?
 6. Can evidence be stored (local disk/S3-compatible) and served with access control?
+
+
+## v3 additions (frontend features waiting for endpoints)
+
+### `POST /api/incidents`
+Officer confirmed that several petitions describe one incident.
+```json
+{ "lead_reference": "CP-26Q2J6", "member_references": ["CP-26WS05"], "author": "Demo Officer" }
+```
+Response: the updated petitions (array, or `{ "petitions": [...] }`), each with `incident_id` and `incident_primary` (lead reference).
+Expected server behaviour: members take the lead's `assignee` and `status`; later team/status changes to any member apply to all open members.
+
+### `DELETE /api/incidents/{incident_id}/members/{reference}`
+Removes one petition from an incident. Response: the updated petition.
+
+### `POST /api/petitions/{id}/feedback`
+```json
+{ "rating": 2, "comment": "Still leaking near the gate", "reopen": true }
+```
+Response: the updated petition with `feedback: { rating, comment, reopened, at }` and, when `reopen` is true, `status: "under_review"` plus `reopened_count`.
+
+### `PATCH /api/petitions/{id}/review`: extra field
+`escalation_acknowledged: true` records that a supervisor has seen an overdue escalation (`review.escalation_ack_at`, `review.escalation_ack_by` in the response).
+
+All three are optional: until they exist, the frontend applies the change for the session only and tells the officer/citizen so.

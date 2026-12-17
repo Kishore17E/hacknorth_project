@@ -1,8 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { getErrorMessage } from '../services/config'
 import { checkConnection, type Connection } from '../services/healthService'
 import { petitionService } from '../services/petitionService'
 import type { Petition } from '../types/petition'
+import { officialDepartment } from '../utils/analytics'
+import { useSettings } from './SettingsContext'
 
 /** One shared, cached copy of the petition list for all admin pages. */
 interface Store {
@@ -60,9 +62,16 @@ export function PetitionsProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={{ petitions, loading, error, loadedAt, connection, reload, upsert, ensureLoaded }}>{children}</Ctx.Provider>
 }
 
+/**
+ * Petitions for the current view. A department officer (demo role) sees only their
+ * department's petitions; `allPetitions` is always the full list.
+ */
 export function usePetitions() {
   const c = useContext(Ctx)
   if (!c) throw new Error('usePetitions outside PetitionsProvider')
+  const { settings } = useSettings()
   useEffect(() => c.ensureLoaded(), [c])
-  return c
+  const dept = settings.signedIn && settings.demoRole === 'officer' ? settings.demoDepartment : null
+  const petitions = useMemo(() => (dept ? c.petitions.filter((p) => officialDepartment(p) === dept) : c.petitions), [c.petitions, dept])
+  return { ...c, petitions, allPetitions: c.petitions, scopedDepartment: dept }
 }
