@@ -10,7 +10,7 @@ import { officialUrgency } from '../../utils/analytics'
 import { URGENCY_META } from '../../utils/meta'
 
 const PAGES = [
-  { to: '/admin', key: 'nav.dashboard' }, { to: '/admin/petitions', key: 'nav.petitions' }, { to: '/admin/map', key: 'nav.map' },
+  { to: '/admin', key: 'nav.dashboard' }, { to: '/admin/emergency', key: 'nav.emergency' }, { to: '/admin/pending', key: 'nav.pending' }, { to: '/admin/history', key: 'nav.history' }, { to: '/admin/petitions', key: 'nav.petitions' }, { to: '/admin/map', key: 'nav.map' },
   { to: '/admin/evidence', key: 'nav.evidence' }, { to: '/admin/analytics', key: 'nav.analytics' }, { to: '/admin/recommendations', key: 'nav.recommendations' },
   { to: '/admin/departments', key: 'nav.departments' }, { to: '/admin/settings', key: 'nav.settings' }, { to: '/submit', key: 'nav.report' }, { to: '/help', key: 'nav.help' },
 ]

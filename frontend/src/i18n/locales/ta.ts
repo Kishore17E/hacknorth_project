@@ -32,6 +32,12 @@ const ta = {
     viewAll: 'அனைத்தும் காண்க',
   },
   nav: {
+    emergency: 'அவசரம்',
+    pending: 'நிலுவை வரிசை',
+    history: 'வரலாறு',
+    insights: 'AI நுண்ணறிவு',
+    submitPetition: 'மனு சமர்ப்பி',
+    trackStatus: 'நிலையைக் கண்காணி',
     home: 'முகப்பு',
     report: 'புகார் அளி',
     track: 'புகாரைக் கண்காணி',

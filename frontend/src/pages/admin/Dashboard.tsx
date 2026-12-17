@@ -6,7 +6,10 @@ import { PageHeader } from '../../components/layout/PageHeader'
 import { BaseMap } from '../../components/maps/BaseMap'
 import { ClusteredMarkers } from '../../components/maps/ClusteredMarkers'
 import { PetitionTable } from '../../components/petitions/PetitionTable'
-import { DemoTag, StatusBadge, UrgencyBadge } from '../../components/ui/Badges'
+import { TriageCard } from '../../components/petitions/TriageCard'
+import { useQuickActions } from '../../hooks/useQuickActions'
+import { STATUS_META } from '../../utils/meta'
+import { DemoTag, UrgencyBadge } from '../../components/ui/Badges'
 import { Panel } from '../../components/ui/Panel'
 import { Segmented } from '../../components/ui/Segmented'
 import { StatCard } from '../../components/ui/StatCard'
@@ -48,6 +51,9 @@ export default function Dashboard() {
     [ps],
   )
   const perf = useMemo(() => resolutionPerformance(ps), [ps])
+  const actions = useQuickActions()
+  const statusCounts = useMemo(() => byStatus(ps), [ps])
+  const deptRows = useMemo(() => byDepartment(ps), [ps])
   const days = range || 60
   const go = (q: string) => navigate(`/admin/petitions?${q}`)
   const toggleDept = (d: Department) => setDepts((x) => (x.includes(d) ? x.filter((y) => y !== d) : [...x, d]))
@@ -159,6 +165,36 @@ export default function Dashboard() {
         </Panel>
       </div>
 
+      {/* urgent triage + pipeline */}
+      <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+        <Panel title="Urgent triage queue (Critical & High)" icon={<AlertOctagon className="size-4 text-crit" />} subtitle="Verify department, urgency reason and duplicate links" bodyClass="space-y-3 p-4"
+          actions={<Link to="/admin/emergency" className="btn btn-quiet btn-sm">Emergency desk <ArrowUpRight className="size-3.5" /></Link>}>
+          {firstLoad ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-36 rounded-2xl" />) : urgent.slice(0, 4).map((p, i) => <TriageCard key={p.reference_code} p={p} i={i} actions={actions} />)}
+        </Panel>
+        <div className="space-y-6">
+          <Panel title="Resolution status pipeline">
+            <ul className="space-y-3">
+              {statusCounts.map((s) => (
+                <li key={s.status}>
+                  <button onClick={() => go(`status=${encodeURIComponent(s.status)}`)} className="w-full text-left">
+                    <div className="flex justify-between text-sm"><span className="text-muted">{s.status}</span><span className="font-mono text-xs">{s.count} <span className="text-dim">({o.total ? Math.round((s.count / o.total) * 100) : 0}%)</span></span></div>
+                    <div className="mt-1.5 h-2 rounded-full bg-tint/10"><div className="h-full rounded-full" style={{ width: `${o.total ? (s.count / o.total) * 100 : 0}%`, background: `linear-gradient(90deg, ${STATUS_META[s.status].color}, var(--cp-accent))` }} /></div>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+          <Panel title="Latest triage activity" icon={<Activity className="size-4 text-cyan" />} bodyClass="max-h-[320px] space-y-2 overflow-auto p-4">
+            {activity.slice(0, 8).map((a, i) => (
+              <Link key={i} to={`/admin/petitions/${a.p.reference_code}`} className="block rounded-xl border border-line bg-bg-2/50 px-3 py-2.5 text-sm hover:border-cyan/40">
+                <p>{a.status === 'Submitted' ? `New ${officialDepartment(a.p) ?? ''} petition in ${a.p.location_name?.split(',')[0]}` : a.status === 'Assigned' ? `${a.p.reference_code} assigned${a.p.assignee ? ` to ${a.p.assignee}` : ''}` : `${a.p.reference_code} moved to ${a.status}`}{(a.p.duplicate_count ?? 0) > 1 && a.status === 'Submitted' ? ` · ${a.p.duplicate_count} similar linked` : ''}</p>
+                <p className="mt-0.5 text-[11px] text-dim">{timeAgo(a.at)}</p>
+              </Link>
+            ))}
+          </Panel>
+        </div>
+      </div>
+
       {/* charts */}
       <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <Panel title="Petitions over time" subtitle={`Submitted vs resolved, ${range ? `last ${range} days` : 'last 60 days'}`}>
@@ -169,8 +205,8 @@ export default function Dashboard() {
         </Panel>
       </div>
       <div className="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
-        <Panel title="Petitions by department" subtitle="Click a bar to filter">
-          {firstLoad ? <Skeleton className="h-[240px]" /> : <DepartmentBars data={byDepartment(ps)} onSelect={(d) => go(`department=${d}`)} height={240} />}
+        <Panel title="Petitions & workload by department" subtitle="Total vs resolved vs open">
+          {firstLoad ? <Skeleton className="h-[240px]" /> : <DepartmentBars grouped data={deptRows} onSelect={(d) => go(`department=${d}`)} height={240} />}
         </Panel>
         <Panel title="Resolution status" subtitle="Where petitions are in the lifecycle">
           {firstLoad ? <Skeleton className="h-[240px]" /> : <StatusBars data={byStatus(ps)} onSelect={(s) => go(`status=${encodeURIComponent(s)}`)} height={240} />}
@@ -185,8 +221,17 @@ export default function Dashboard() {
           {firstLoad ? <div className="space-y-2 p-5">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-10" />)}</div> : <PetitionTable items={ps.slice(0, 7)} compact={settings.density === 'compact'} />}
       </Panel>
 
-      {/* performance + activity */}
-      <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
+        {deptRows.map((r) => { const M = DEPT_META[r.department]; return (
+          <button key={r.department} onClick={() => go(`department=${r.department}`)} className="flex items-center justify-between rounded-xl border px-3 py-2.5 text-sm transition-colors hover:brightness-110" style={{ borderColor: `color-mix(in srgb, ${M.color} 40%, transparent)`, background: `color-mix(in srgb, ${M.color} 8%, transparent)` }}>
+            <span className="flex items-center gap-2" style={{ color: `color-mix(in srgb, ${M.color} 80%, var(--cp-fg))` }}><M.icon className="size-4" />{r.department}</span>
+            <span className="font-mono text-xs text-muted" title="resolved / total">{r.resolved}/{r.total}</span>
+          </button>
+        ) })}
+      </div>
+
+      {/* performance */}
+      <div className="grid gap-6">
         <Panel title="Department performance" subtitle="Computed from petitions in the selected range" bodyClass="p-0">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
@@ -209,22 +254,6 @@ export default function Dashboard() {
               </tbody>
             </table>
           </div>
-        </Panel>
-        <Panel title="Latest activity" icon={<Activity className="size-4 text-cyan" />} bodyClass="p-0">
-          <ul className="divide-y divide-line">
-            {activity.map((a, i) => (
-              <li key={i}>
-                <Link to={`/admin/petitions/${a.p.reference_code}`} className="flex items-start gap-3 px-5 py-3 hover:bg-tint/[0.03]">
-                  <StatusBadge status={a.status} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm">{a.p.summary}</span>
-                    <span className="text-xs text-dim">{a.p.reference_code} · {timeAgo(a.at)}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-            {!activity.length && <li className="p-6 text-center text-sm text-muted">No activity in this range.</li>}
-          </ul>
         </Panel>
       </div>
     </div>

@@ -37,10 +37,10 @@
 
 :root,
 [data-theme="dark"] {
-  --cp-bg: #07111f;
-  --cp-bg-2: #0b1929;
-  --cp-card: #102238;
-  --cp-card-2: #142a44;
+  --cp-bg: #071222;
+  --cp-bg-2: #0b1a2f;
+  --cp-card: #0f223b;
+  --cp-card-2: #14304f;
   --cp-line: rgba(146, 164, 184, 0.14);
   --cp-line-2: rgba(146, 164, 184, 0.24);
   --cp-fg: #f1f5fa;
@@ -119,6 +119,11 @@ body,
 body {
   @apply bg-bg font-sans text-fg antialiased;
   overflow-x: clip;
+  background-image:
+    radial-gradient(1200px 600px at -10% -10%, color-mix(in srgb, var(--cp-accent) 9%, transparent), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, color-mix(in srgb, var(--cp-azure) 9%, transparent), transparent 60%),
+    radial-gradient(800px 600px at 50% 120%, color-mix(in srgb, var(--cp-violet) 6%, transparent), transparent 60%);
+  background-attachment: fixed;
   font-feature-settings: "cv11", "ss01";
 }
 
@@ -147,8 +152,9 @@ h3,
 
 @layer components {
   .panel {
-    @apply rounded-2xl border border-line bg-card/70 backdrop-blur-sm;
+    @apply rounded-2xl border border-line bg-card/80 backdrop-blur-sm;
     box-shadow: var(--cp-shadow);
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--cp-tint) 3%, transparent), transparent 40%);
   }
   .panel-solid {
     @apply rounded-2xl border border-line bg-card;
@@ -158,7 +164,8 @@ h3,
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-all duration-150 select-none disabled:cursor-not-allowed disabled:opacity-45;
   }
   .btn-primary {
-    @apply bg-cyan text-on-accent hover:brightness-110 active:scale-[0.98];
+    @apply text-on-accent hover:brightness-110 active:scale-[0.98];
+    background: linear-gradient(135deg, var(--cp-accent), color-mix(in srgb, var(--cp-accent) 55%, var(--cp-azure)));
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--cp-accent) 45%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--cp-accent) 60%, transparent);
   }
   .btn-ghost {
@@ -282,3 +289,11 @@ html:not([lang="en"]) .kicker {
   text-transform: none;
   font-size: 12px;
 }
+
+/* coloured top accent for cards */
+.accent-top { position: relative; }
+.accent-top::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; border-radius: 16px 16px 0 0;
+  background: linear-gradient(90deg, var(--accent, var(--cp-accent)), color-mix(in srgb, var(--accent, var(--cp-accent)) 30%, transparent));
+}
+.tab-active { background: linear-gradient(135deg, color-mix(in srgb, var(--cp-accent) 22%, transparent), color-mix(in srgb, var(--cp-azure) 14%, transparent)); }

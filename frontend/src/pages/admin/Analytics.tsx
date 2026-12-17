@@ -1,5 +1,6 @@
 import clsx from 'clsx'
-import { CheckCircle2, Flame, GitMerge, Info, Lightbulb, Timer, TriangleAlert, TrendingUp } from 'lucide-react'
+import { Building2, CheckCircle2, Flame, GitMerge, Info, Lightbulb, MapPinned, Timer, TriangleAlert, TrendingUp } from 'lucide-react'
+import { Tabs } from '../../components/ui/Tabs'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
@@ -33,6 +34,7 @@ export default function Analytics() {
   const [range, setRange] = useState<Range>(settings.defaultRange)
   const [depts, setDepts] = useState<Department[]>([])
   const [bucket, setBucket] = useState<'day' | 'week' | 'month'>('week')
+  const [tab, setTab] = useState<'overview' | 'departments' | 'geography' | 'duplicates'>('overview')
 
   const ps = useMemo(() => applyRange(petitions, { rangeDays: range || null, departments: depts }), [petitions, range, depts])
   const o = overview(ps)
@@ -51,7 +53,7 @@ export default function Analytics() {
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Analytics & insights" title="Analytics"
+      <PageHeader eyebrow="Analytics & insights" title="Analytics & triage performance"
         description={<>Patterns across petitions: volume, urgency, repeat problems and how fast they are resolved. {IS_MOCK && <DemoTag className="ml-1 align-middle" />}</>}
         actions={<Segmented label="Date range" value={range} onChange={setRange} options={[{ value: 7, label: '7 days' }, { value: 30, label: '30 days' }, { value: 90, label: '90 days' }, { value: 0, label: 'All' }]} />} />
 
@@ -94,33 +96,28 @@ export default function Analytics() {
             <StatCard label="With similar petitions (%)" value={o.total ? Math.round((dup.withMatches / o.total) * 100) : 0} icon={GitMerge} color="#A78BFA" hint={`${dup.withMatches} petitions`} />
           </div>
 
-          <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
-            <Panel title="Petition trends" subtitle="Submitted vs resolved" actions={<Segmented label="Bucket" value={bucket} onChange={setBucket} options={[{ value: 'day', label: 'Daily' }, { value: 'week', label: 'Weekly' }, { value: 'month', label: 'Monthly' }]} />}>
+          <Tabs label="Analytics sections" value={tab} onChange={setTab} tabs={[
+            { id: 'overview', label: 'Overview', icon: TrendingUp },
+            { id: 'departments', label: 'Departments & performance', icon: Building2 },
+            { id: 'geography', label: 'Geography & hotspots', icon: MapPinned },
+            { id: 'duplicates', label: 'Duplicates', icon: GitMerge },
+          ]} />
+          {tab === 'overview' && (
+            <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+              <Panel title="Petition trends" subtitle="Submitted vs resolved" actions={<Segmented label="Bucket" value={bucket} onChange={setBucket} options={[{ value: 'day', label: 'Daily' }, { value: 'week', label: 'Weekly' }, { value: 'month', label: 'Monthly' }]} />}>
               <TrendArea data={timeSeries(ps, bucket === 'month' ? Math.max(days, 90) : days, bucket)} height={280} />
             </Panel>
-            <Panel title="Urgency distribution"><UrgencyDonut data={byUrgency(ps)} onSelect={(u) => navigate(`/admin/petitions?urgency=${u}`)} height={190} /></Panel>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Panel title="Complaint volume by department" subtitle="Click a bar to open those petitions"><DepartmentBars data={byDepartment(ps)} onSelect={(d) => navigate(`/admin/petitions?department=${d}`)} /></Panel>
-            <Panel title="Department workload" subtitle="Open petitions, stacked by urgency"><WorkloadStacked data={workload(ps)} /></Panel>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Panel title="Repeated complaint hotspots" icon={<Flame className="size-4 text-crit" />} subtitle="Localities with 3+ related petitions">
-              {hs.length ? (
-                <ResponsiveContainer width="100%" height={Math.max(200, hs.length * 40)}>
-                  <BarChart data={hs.map((h) => ({ name: `${h.location_name.split(',')[0]} · ${h.department}`, count: h.count, fill: URGENCY_META[h.top_urgency].color }))} layout="vertical" margin={{ left: 8, right: 16 }}>
-                    <CartesianGrid {...GRID} horizontal={false} vertical />
-                    <XAxis type="number" {...AXIS} allowDecimals={false} />
-                    <YAxis type="category" dataKey="name" {...AXIS} width={170} tick={{ fill: '#92A4B8', fontSize: 11 }} />
-                    <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
-                    <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={[0, 6, 6, 0]} barSize={16}>{hs.map((h) => <Cell key={h.key} fill={URGENCY_META[h.top_urgency].color} />)}</Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              ) : <p className="py-10 text-center text-sm text-muted">No hotspots in this range.</p>}
-            </Panel>
-            <Panel title="Resolution performance" subtitle="Average days from submission to resolution">
+              <Panel title="Urgency distribution"><UrgencyDonut data={byUrgency(ps)} onSelect={(u) => navigate(`/admin/petitions?urgency=${u}`)} height={190} /></Panel>
+            </div>
+          )}
+          {tab === 'departments' && (
+            <>
+              <div className="grid gap-6 lg:grid-cols-2">
+                <Panel title="Complaint volume by department" subtitle="Click a bar to open those petitions"><DepartmentBars grouped data={byDepartment(ps)} onSelect={(d) => navigate(`/admin/petitions?department=${d}`)} /></Panel>
+                <Panel title="Department workload" subtitle="Open petitions, stacked by urgency"><WorkloadStacked data={workload(ps)} /></Panel>
+              </div>
+              <div className="grid gap-6 lg:grid-cols-2">
+                <Panel title="Resolution performance" subtitle="Average days from submission to resolution">
               <ResponsiveContainer width="100%" height={260}>
                 <BarChart data={perf.map((r) => ({ ...r, avg: r.avgDays ?? 0 }))} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
                   <CartesianGrid {...GRID} />
@@ -134,21 +131,7 @@ export default function Analytics() {
                 {perf.map((r) => <div key={r.department}><p className="text-dim">{r.department}</p><p className="font-medium tabular-nums">{r.rate}% resolved</p></div>)}
               </div>
             </Panel>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Panel title="Area-wise complaint density" subtitle="Petitions per locality in this range">
-              <ResponsiveContainer width="100%" height={Math.max(220, areas.length * 30)}>
-                <BarChart data={areas} layout="vertical" margin={{ left: 8, right: 16 }}>
-                  <CartesianGrid {...GRID} horizontal={false} vertical />
-                  <XAxis type="number" {...AXIS} allowDecimals={false} />
-                  <YAxis type="category" dataKey="name" {...AXIS} width={130} tick={{ fill: 'var(--cp-muted)', fontSize: 11 }} />
-                  <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.08)' }} />
-                  <Bar isAnimationActive={false} dataKey="count" name="Petitions" fill="var(--cp-accent)" radius={[0, 6, 6, 0]} barSize={14} />
-                </BarChart>
-              </ResponsiveContainer>
-            </Panel>
-            <Panel title="Recurring issue categories" subtitle="Most frequent complaint types">
+                <Panel title="Recurring issue categories" subtitle="Most frequent complaint types">
               {cats.length ? (
                 <ResponsiveContainer width="100%" height={Math.max(220, cats.length * 30)}>
                   <BarChart data={cats} layout="vertical" margin={{ left: 8, right: 16 }}>
@@ -161,9 +144,40 @@ export default function Analytics() {
                 </ResponsiveContainer>
               ) : <p className="py-10 text-center text-sm text-muted">The backend does not provide complaint categories.</p>}
             </Panel>
-          </div>
-
-          <Panel title="Duplicate complaint statistics" icon={<GitMerge className="size-4 text-[#A78BFA]" />} subtitle="Share of each department’s petitions that have at least one similar petition">
+              </div>
+            </>
+          )}
+          {tab === 'geography' && (
+            <div className="grid gap-6 lg:grid-cols-2">
+              <Panel title="Repeated complaint hotspots" icon={<Flame className="size-4 text-crit" />} subtitle="Localities with 3+ related petitions">
+              {hs.length ? (
+                <ResponsiveContainer width="100%" height={Math.max(200, hs.length * 40)}>
+                  <BarChart data={hs.map((h) => ({ name: `${h.location_name.split(',')[0]} · ${h.department}`, count: h.count, fill: URGENCY_META[h.top_urgency].color }))} layout="vertical" margin={{ left: 8, right: 16 }}>
+                    <CartesianGrid {...GRID} horizontal={false} vertical />
+                    <XAxis type="number" {...AXIS} allowDecimals={false} />
+                    <YAxis type="category" dataKey="name" {...AXIS} width={170} tick={{ fill: '#92A4B8', fontSize: 11 }} />
+                    <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
+                    <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={[0, 6, 6, 0]} barSize={16}>{hs.map((h) => <Cell key={h.key} fill={URGENCY_META[h.top_urgency].color} />)}</Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              ) : <p className="py-10 text-center text-sm text-muted">No hotspots in this range.</p>}
+            </Panel>
+              <Panel title="Area-wise complaint density" subtitle="Petitions per locality in this range">
+              <ResponsiveContainer width="100%" height={Math.max(220, areas.length * 30)}>
+                <BarChart data={areas} layout="vertical" margin={{ left: 8, right: 16 }}>
+                  <CartesianGrid {...GRID} horizontal={false} vertical />
+                  <XAxis type="number" {...AXIS} allowDecimals={false} />
+                  <YAxis type="category" dataKey="name" {...AXIS} width={130} tick={{ fill: 'var(--cp-muted)', fontSize: 11 }} />
+                  <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.08)' }} />
+                  <Bar isAnimationActive={false} dataKey="count" name="Petitions" fill="var(--cp-accent)" radius={[0, 6, 6, 0]} barSize={14} />
+                </BarChart>
+              </ResponsiveContainer>
+            </Panel>
+            </div>
+          )}
+          {tab === 'duplicates' && (
+            <>
+              <Panel title="Duplicate complaint statistics" icon={<GitMerge className="size-4 text-[#A78BFA]" />} subtitle="Share of each department’s petitions that have at least one similar petition">
             <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={dup.byDepartment} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
@@ -180,6 +194,8 @@ export default function Analytics() {
               </div>
             </div>
           </Panel>
+            </>
+          )}
         </>
       )}
     </div>

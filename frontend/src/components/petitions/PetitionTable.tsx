@@ -1,5 +1,6 @@
 import clsx from 'clsx'
-import { ArrowDown, ArrowUp, ChevronRight, GitMerge, UserCheck } from 'lucide-react'
+import { ArrowDown, ArrowUp, Bookmark, ChevronRight, GitMerge, UserCheck } from 'lucide-react'
+import { useWorkspace } from '../../context/WorkspaceContext'
 import { useNavigate } from 'react-router-dom'
 import type { Petition } from '../../types/petition'
 import { officialDepartment, officialUrgency } from '../../utils/analytics'
@@ -25,11 +26,12 @@ function Th({ label, k, sort, onSort, className = '' }: { label: string; k?: Sor
 
 export function PetitionTable({ items, sort, onSort, compact, showConfidence = true, selected, onSelect }: { items: Petition[]; sort?: Sort; onSort?: (k: SortKey) => void; compact?: boolean; showConfidence?: boolean; selected?: Set<string>; onSelect?: (refs: string[], on: boolean) => void }) {
   const navigate = useNavigate()
+  const { isBookmarked, toggleBookmark } = useWorkspace()
   const open = (p: Petition) => navigate(`/admin/petitions/${p.reference_code}`)
   const py = compact ? 'py-2' : 'py-3.5'
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[860px] text-sm">
+      <table className="w-full min-w-[980px] text-sm">
         <thead>
           <tr className="border-b border-line text-left text-[11px] tracking-wider text-dim uppercase">
             {onSelect && <th className="w-10 pl-4"><input type="checkbox" aria-label="Select all on this page" className="size-4 accent-[var(--cp-accent)]" checked={items.length > 0 && items.every((p) => selected?.has(p.reference_code))} onChange={(e) => onSelect(items.map((p) => p.reference_code), e.target.checked)} /></th>}
@@ -39,7 +41,9 @@ export function PetitionTable({ items, sort, onSort, compact, showConfidence = t
             <Th label="Urgency" k="urgency" sort={sort} onSort={onSort} />
             {showConfidence && <Th label="Confidence" k="confidence" sort={sort} onSort={onSort} />}
             <Th label="Status" k="status" sort={sort} onSort={onSort} />
+            <Th label="Duplicates" />
             <Th label="Date" k="created_at" sort={sort} onSort={onSort} />
+            <th className="px-2 py-3 font-medium">Pin</th>
             <th className="w-8" />
           </tr>
         </thead>
@@ -50,10 +54,10 @@ export function PetitionTable({ items, sort, onSort, compact, showConfidence = t
               {onSelect && <td className="pl-4" onClick={(e) => e.stopPropagation()}><input type="checkbox" aria-label={`Select ${p.reference_code}`} className="size-4 accent-[var(--cp-accent)]" checked={!!selected?.has(p.reference_code)} onChange={(e) => onSelect([p.reference_code], e.target.checked)} /></td>}
               <td className={clsx('px-4 font-mono text-xs whitespace-nowrap text-muted', py)}>{p.reference_code}</td>
               <td className={clsx('max-w-[380px] px-4', py)}>
-                <p className="truncate font-medium">{p.summary}</p>
+                <p className="truncate font-medium" dir="auto">{p.summary}</p>
                 <p className="mt-0.5 flex items-center gap-2 text-xs text-dim">
-                  <span className="truncate">{p.location_name ?? '—'}</span>
-                  {(p.duplicate_count ?? 0) > 0 && <span className="inline-flex shrink-0 items-center gap-1 text-cyan"><GitMerge className="size-3" />{p.duplicate_count} similar</span>}
+                  <span className="truncate">{p.location_name?.split(',')[0] ?? '—'} · {(p.language ?? 'en').toUpperCase()}</span>
+                  {p.category && <span className="hidden truncate xl:inline">· {p.category}</span>}
                   {p.review?.reviewed_at && <Tooltip content="Reviewed by an official"><UserCheck className="size-3 shrink-0 text-ok" /></Tooltip>}
                 </p>
               </td>
@@ -61,7 +65,9 @@ export function PetitionTable({ items, sort, onSort, compact, showConfidence = t
               <td className={clsx('px-4', py)}><UrgencyBadge urgency={officialUrgency(p)} /></td>
               {showConfidence && <td className={clsx('px-4 text-muted tabular-nums', py)}>{pct(p.department_confidence)}</td>}
               <td className={clsx('px-4', py)}><StatusBadge status={p.status} /></td>
+              <td className={clsx('px-4', py)}>{(p.duplicate_count ?? 0) > 0 ? <span className="inline-flex items-center gap-1 rounded-lg bg-violet/15 px-2 py-0.5 font-mono text-xs text-violet ring-1 ring-violet/30"><GitMerge className="size-3" />{p.duplicate_count}</span> : <span className="text-dim">—</span>}</td>
               <td className={clsx('px-4 whitespace-nowrap text-muted', py)} title={fmtDate(p.created_at)}>{timeAgo(p.created_at)}</td>
+              <td className="px-2" onClick={(e) => e.stopPropagation()}><button onClick={() => toggleBookmark(p.reference_code)} aria-pressed={isBookmarked(p.reference_code)} aria-label={`Pin ${p.reference_code}`} className={isBookmarked(p.reference_code) ? 'text-gold' : 'text-dim hover:text-fg'}><Bookmark className={clsx('size-4', isBookmarked(p.reference_code) && 'fill-current')} /></button></td>
               <td className="pr-3 text-dim group-hover:text-fg"><ChevronRight className="size-4" /></td>
             </tr>
           ))}

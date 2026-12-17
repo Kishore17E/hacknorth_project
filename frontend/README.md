@@ -46,6 +46,11 @@ Your `localhost` is not the backend developer’s computer: use their LAN IP (uv
 - Tracking: summary, department, urgency, location, timeline (Submitted → Under review → Assigned → In progress → Resolved → Closed), latest update, the citizen’s photos in a lightbox.
 
 **Command centre (`/admin/*`, demo sign-in):**
+- Sidebar: Gov command (Command Centre, Emergency, Pending queue, Petitions, History, Departments), Intelligence (Map, Analytics, AI Insights, Evidence Centre), Citizen portal, with live count badges and a data-mode card (Switch).
+- Emergency desk: critical / high / past-SLA / unassigned tabs, triage cards showing the urgency reason, SLA countdown and one-click Accept AI / Assign / Escalate / next-status actions, an emergency map, a department breakdown.
+- Pending queue: resolution status pipeline, stage tabs (Awaiting triage, Under review, Assigned, In progress), sort by urgency or age.
+- History: resolved and closed petitions with time to resolve, expandable lifecycle, resolution notes, per-department averages, CSV.
+- Settings → FastAPI connection: switch mock/live, set the backend URL, test the connection without editing `.env`.
 - Dashboard: needs-attention strip (overdue, unassigned high-priority, nearing the demo SLA), 7 KPIs, map, priority queue with SLA countdown, trend/urgency/department/status/workload charts, recent petitions, activity, department performance.
 - Petitions: search, department/urgency/status/date/area/complaint-type/bookmarked/has-similar filters, sorting, pagination, table and card views, bulk selection and bulk status update, CSV export (filtered or selected; addresses and evidence excluded), saved filter views.
 - Petition detail: original text + language + translation, AI analysis with provenance (model output / rule-based demo simulation / synthetic record / unavailable), suggested next action, duplicate relationship graph with confirm / not-duplicate, officer review (department, urgency, assignment, status, internal notes; AI suggestion and official decision side by side), evidence gallery with staff upload, status history, recommendations, location, bookmark.

@@ -32,6 +32,12 @@ const hi = {
     viewAll: 'सभी देखें',
   },
   nav: {
+    emergency: 'आपातकालीन',
+    pending: 'लंबित कतार',
+    history: 'इतिहास',
+    insights: 'AI अंतर्दृष्टि',
+    submitPetition: 'याचिका दर्ज करें',
+    trackStatus: 'स्थिति देखें',
     home: 'होम',
     report: 'शिकायत दर्ज करें',
     track: 'शिकायत ट्रैक करें',

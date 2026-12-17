@@ -1,10 +1,50 @@
 import axios, { AxiosError } from 'axios'
 import type { DataSource } from '../types/petition'
 
-export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000').replace(/\/$/, '')
+/**
+ * Connection settings: .env provides defaults; Settings → "FastAPI connection" can override
+ * them at runtime (stored in this browser). Changing them reloads the app.
+ */
+const OVERRIDE_KEY = 'civicpulse.connection.v1'
+function readOverride(): { mode?: DataSource; url?: string } {
+  try {
+    return JSON.parse(localStorage.getItem(OVERRIDE_KEY) ?? '{}')
+  } catch {
+    return {}
+  }
+}
+const ov = readOverride()
+export const ENV_API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000').replace(/\/$/, '')
+export const API_BASE_URL = (ov.url || ENV_API_BASE_URL).replace(/\/$/, '')
 
-/** "mock" unless VITE_DATA_MODE is explicitly "api". */
-export const DATA_MODE: DataSource = import.meta.env.VITE_DATA_MODE === 'api' ? 'api' : 'mock'
+/** "mock" unless set to "api" (in .env or in Settings). */
+export const DATA_MODE: DataSource = ov.mode ?? (import.meta.env.VITE_DATA_MODE === 'api' ? 'api' : 'mock')
+export const HAS_OVERRIDE = !!(ov.mode || ov.url)
+
+export function saveConnection(next: { mode?: DataSource; url?: string } | null) {
+  try {
+    if (next) localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ ...readOverride(), ...next }))
+    else localStorage.removeItem(OVERRIDE_KEY)
+  } catch {
+    /* ignore */
+  }
+  window.location.reload()
+}
+
+/** Checks a URL without switching to it. */
+export async function testConnection(url: string): Promise<{ ok: boolean; detail: string; ms: number }> {
+  const start = performance.now()
+  const base = url.replace(/\/$/, '')
+  for (const path of ['/api/health', '/api/petitions']) {
+    try {
+      const res = await axios.get(base + path, { timeout: 6000, params: path === '/api/petitions' ? { limit: 1 } : undefined })
+      return { ok: true, detail: `${path} answered ${res.status}`, ms: Math.round(performance.now() - start) }
+    } catch (e) {
+      if (e instanceof AxiosError && e.response && e.response.status !== 404) return { ok: false, detail: `${path} returned ${e.response.status}`, ms: Math.round(performance.now() - start) }
+    }
+  }
+  return { ok: false, detail: `No response from ${base}. Is the server running, reachable and allowing CORS?`, ms: Math.round(performance.now() - start) }
+}
 export const IS_MOCK = DATA_MODE === 'mock'
 
 export const http = axios.create({

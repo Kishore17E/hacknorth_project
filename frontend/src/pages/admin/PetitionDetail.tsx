@@ -1,4 +1,6 @@
-import { ArrowLeft, Bookmark, CalendarDays, Clock, FileText, Languages, Lightbulb, MapPin, Tag, UserCog } from 'lucide-react'
+import { ArrowLeft, Bookmark, CalendarDays, Clock, FileText, GitMerge, History as HistoryIcon, Images, Languages, LayoutList, Lightbulb, MapPin, Tag, UserCog } from 'lucide-react'
+import { Tabs } from '../../components/ui/Tabs'
+import { Link as RLink } from 'react-router-dom'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { EvidencePanel } from '../../components/evidence/EvidencePanel'
@@ -40,6 +42,7 @@ export default function PetitionDetail() {
   const [recs, setRecs] = useState<Recommendation[] | null>(null)
   const [saving, setSaving] = useState(false)
   const [busyDup, setBusyDup] = useState<string | null>(null)
+  const [tab, setTab] = useState<'overview' | 'duplicates' | 'evidence' | 'history' | 'location'>('overview')
   const { isBookmarked, toggleBookmark, markViewed } = useWorkspace()
   useEffect(() => { if (ref) markViewed(ref) }, [ref, markViewed])
 
@@ -135,8 +138,19 @@ export default function PetitionDetail() {
         </div>
       )}
 
+      {p && (
+        <Tabs label="Petition sections" value={tab} onChange={setTab} tabs={[
+          { id: 'overview', label: 'Overview & AI', icon: LayoutList },
+          { id: 'duplicates', label: 'Duplicates', icon: GitMerge, count: matches?.length, tone: 'var(--cp-violet)' },
+          { id: 'evidence', label: 'Evidence', icon: Images, count: p.evidence?.length ?? 0 },
+          { id: 'history', label: 'History & previous', icon: HistoryIcon, count: (p.timeline?.length ?? 0) + (p.notes?.length ?? 0) },
+          { id: 'location', label: 'Location', icon: MapPin },
+        ]} />
+      )}
       <div className="grid gap-6 xl:grid-cols-[1.55fr_1fr]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
+          {tab === 'overview' && (
+            <>
           <Panel title="Original petition" icon={<FileText className="size-4 text-muted" />} subtitle="As submitted by the citizen"
             actions={p && <span className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2 py-1 text-xs text-muted"><Languages className="size-3.5" />{langByCode(p.language ?? 'en').native} · {langByCode(p.language ?? 'en').english}</span>}>
             {loading || !p ? <div className="space-y-2"><Skeleton className="h-4" /><Skeleton className="h-4 w-5/6" /><Skeleton className="h-4 w-2/3" /></div> : (
@@ -155,24 +169,49 @@ export default function PetitionDetail() {
             )}
           </Panel>
           <AIAnalysisPanel p={p} loading={loading} nextAction={recs?.[0] ? { text: recs[0].action, source: recs[0].source === 'backend' ? 'backend recommendation' : `rule: ${recs[0].rule}` } : p ? { text: p.status === 'Submitted' ? 'Review the AI suggestion and confirm the department and urgency.' : p.status === 'Under Review' || !p.assignee ? 'Assign the petition to a field team.' : 'Follow up with the assigned team and update the status.', source: 'workflow default' } : null} />
+            </>
+          )}
+          {tab === 'duplicates' && (
+            <>
           {p && <DuplicatePanel p={p} matches={matches} loading={dupLoading} error={dupError} onRetry={() => loadDuplicates(p)} onDecide={decideDuplicate} busy={busyDup} showBanner={settings.notifyDuplicates} />}
+            </>
+          )}
+          {tab === 'evidence' && (
+            <>
+          {p && <EvidencePanel p={p} onAdded={(ev) => { const np = { ...p, evidence: [...(p.evidence ?? []), ...ev] }; setP(np); upsert(np) }} />}
+            </>
+          )}
+          {tab === 'history' && p && (
+            <>
+          {p && <Panel title="Status history" icon={<Tag className="size-4 text-muted" />}><StatusTimeline p={p} /></Panel>}
+              <Panel title="Internal notes" icon={<FileText className="size-4 text-muted" />}>
+                {p.notes?.length ? <ul className="space-y-2">{[...p.notes].reverse().map((n, i) => <li key={i} className="rounded-xl bg-bg-2/60 p-3 text-sm"><p>{n.text}</p><p className="mt-1 text-[11px] text-dim">{n.author} · {fmtDateTime(n.at)}</p></li>)}</ul> : <p className="text-sm text-muted">No notes yet. Add one from Officer review.</p>}
+              </Panel>
+              <Panel title="Previous petitions from this area" subtitle={`${p.location_name?.split(',')[0]} · ${officialDepartment(p) ?? 'all departments'}`} bodyClass="p-0">
+                <ul className="divide-y divide-line">
+                  {petitions.filter((x) => x.reference_code !== p.reference_code && x.location_name === p.location_name && officialDepartment(x) === officialDepartment(p) && x.created_at < p.created_at).slice(0, 8).map((x) => (
+                    <li key={x.reference_code}><RLink to={`/admin/petitions/${x.reference_code}`} className="flex items-center gap-3 px-5 py-3 text-sm hover:bg-tint/[0.03]"><span className="font-mono text-xs text-cyan">{x.reference_code}</span><span className="min-w-0 flex-1 truncate">{x.summary}</span><StatusBadge status={x.status} /><span className="text-xs text-dim">{timeAgo(x.created_at)}</span></RLink></li>
+                  ))}
+                  {!petitions.some((x) => x.reference_code !== p.reference_code && x.location_name === p.location_name && officialDepartment(x) === officialDepartment(p) && x.created_at < p.created_at) && <li className="px-5 py-6 text-center text-sm text-muted">No earlier petitions of this department from this area.</li>}
+                </ul>
+              </Panel>
+            </>
+          )}
+          {tab === 'location' && p && (
+            <Panel title="Location" icon={<MapPin className="size-4 text-muted" />} subtitle={`${p.location_name ?? ''}${p.location_is_demo ? ' · approximate demo location' : ''}`} bodyClass="p-0">
+              {p.latitude != null && p.longitude != null ? <div className="h-[420px]"><BaseMap center={[p.latitude, p.longitude]} zoom={15}><ClusteredMarkers petitions={petitions.filter((x) => x.location_name === p.location_name)} selected={p.reference_code} /></BaseMap></div> : <p className="p-6 text-sm text-muted">No coordinates provided.</p>}
+            </Panel>
+          )}
         </div>
 
         <div className="space-y-6 xl:sticky xl:top-24 xl:self-start">
           {p ? <HumanReviewPanel p={p} onSave={applyReview} saving={saving} /> : <Skeleton className="h-96 rounded-2xl" />}
-          {p && <EvidencePanel p={p} onAdded={(ev) => { const np = { ...p, evidence: [...(p.evidence ?? []), ...ev] }; setP(np); upsert(np) }} />}
-          {p && <Panel title="Status history" icon={<Tag className="size-4 text-muted" />}><StatusTimeline p={p} /></Panel>}
           <Panel title="Recommended actions" icon={<Lightbulb className="size-4 text-med" />} bodyClass="p-4">
             {recs == null ? <Skeleton className="h-28" /> : recs.length ? (
               <div className="space-y-3">{recs.map((r) => <RecommendationCard key={r.id} r={r} compact />)}</div>
             ) : <p className="p-2 text-sm text-muted">No pattern-based recommendation for this petition.</p>}
             <Link to="/admin/recommendations" className="mt-3 inline-block text-xs text-cyan hover:underline">All recommendations →</Link>
           </Panel>
-          {p?.latitude != null && p.longitude != null && (
-            <Panel title="Location" icon={<MapPin className="size-4 text-muted" />} bodyClass="p-0">
-              <div className="h-56"><BaseMap center={[p.latitude, p.longitude]} zoom={15} scrollWheelZoom={false}><ClusteredMarkers petitions={[p]} selected={p.reference_code} /></BaseMap></div>
-            </Panel>
-          )}
         </div>
       </div>
     </div>

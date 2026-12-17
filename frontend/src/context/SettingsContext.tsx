@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS: Settings = {
   demoDepartment: null,
   signedIn: false,
   theme: 'auto',
+  mapStyle: 'streets',
   reduceMotion: false,
   highContrast: false,
   underlineLinks: false,

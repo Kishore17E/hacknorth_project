@@ -1,13 +1,13 @@
 import clsx from 'clsx'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BarChart3, Bookmark, Building2, ChevronDown, Clock, FileText, Globe, Images, LayoutDashboard, Lightbulb, LogOut, Map, Menu, Search, Settings, X } from 'lucide-react'
+import { Archive, BarChart3, Bookmark, Building2, ChevronDown, Clock, FilePlus2, FileText, FlaskConical, Hourglass, Images, LayoutDashboard, Lightbulb, LogOut, Map, Menu, Search, Settings, Siren, Wifi, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { usePetitions } from '../../context/PetitionsContext'
 import { useSettings } from '../../context/SettingsContext'
 import { useWorkspace } from '../../context/WorkspaceContext'
-import { IS_MOCK } from '../../services/config'
+import { API_BASE_URL, IS_MOCK } from '../../services/config'
 import { isOpen, officialUrgency } from '../../utils/analytics'
 import { CommandPalette } from '../common/CommandPalette'
 import { LanguageSelector, PartialTranslationNotice } from '../common/LanguageSelector'
@@ -17,17 +17,25 @@ import { ThemeToggle } from '../common/ThemeToggle'
 import { Logo } from '../ui/Logo'
 import { ConnectionPill } from './ConnectionPill'
 
-const NAV = [
-  { group: 'Workspace', items: [
+type Badge = 'emergency' | 'pending' | 'total' | 'history'
+const NAV: { group: string; items: { to: string; key: string; icon: typeof FileText; end?: boolean; badge?: Badge }[] }[] = [
+  { group: 'Gov command', items: [
     { to: '/admin', key: 'nav.dashboard', icon: LayoutDashboard, end: true },
-    { to: '/admin/petitions', key: 'nav.petitions', icon: FileText },
+    { to: '/admin/emergency', key: 'nav.emergency', icon: Siren, badge: 'emergency' },
+    { to: '/admin/pending', key: 'nav.pending', icon: Hourglass, badge: 'pending' },
+    { to: '/admin/petitions', key: 'nav.petitions', icon: FileText, badge: 'total' },
+    { to: '/admin/history', key: 'nav.history', icon: Archive, badge: 'history' },
     { to: '/admin/departments', key: 'nav.departments', icon: Building2 },
   ] },
   { group: 'Intelligence', items: [
     { to: '/admin/map', key: 'nav.map', icon: Map },
-    { to: '/admin/evidence', key: 'nav.evidence', icon: Images },
     { to: '/admin/analytics', key: 'nav.analytics', icon: BarChart3 },
-    { to: '/admin/recommendations', key: 'nav.recommendations', icon: Lightbulb },
+    { to: '/admin/recommendations', key: 'nav.insights', icon: Lightbulb },
+    { to: '/admin/evidence', key: 'nav.evidence', icon: Images },
+  ] },
+  { group: 'Citizen portal', items: [
+    { to: '/submit', key: 'nav.submitPetition', icon: FilePlus2 },
+    { to: '/track', key: 'nav.trackStatus', icon: Search },
   ] },
 ]
 
@@ -37,15 +45,21 @@ function Sidebar({ onNav }: { onNav?: () => void }) {
   const { settings } = useSettings()
   const { bookmarks, recent } = useWorkspace()
   const openCritical = petitions.filter((p) => isOpen(p) && officialUrgency(p) === 'Critical').length
+  const counts: Record<Badge, number> = {
+    emergency: openCritical,
+    pending: petitions.filter((p) => p.status === 'Submitted' || p.status === 'Under Review').length,
+    total: petitions.length,
+    history: petitions.filter((p) => !isOpen(p)).length,
+  }
   const shortcuts = [...new Set([...bookmarks.slice(0, 3), ...recent.slice(0, 3)])].slice(0, 5)
   return (
     <div className="flex h-full flex-col overflow-y-auto border-r border-line bg-card/80 px-3 py-4 backdrop-blur-xl">
-      <Link to="/" className="px-2" onClick={onNav}><Logo /></Link>
+      <Link to="/" className="px-2" onClick={onNav}><Logo /><span className="mt-1 block pl-[42px] text-[10px] tracking-wide text-dim">CODENOVA · HackNorth PS 1.3</span></Link>
       {NAV.map((g) => (
         <div key={g.group}>
           <p className="kicker mt-7 mb-2 px-3">{g.group}</p>
           <nav className="flex flex-col gap-0.5" aria-label={g.group}>
-            {g.items.map(({ to, key, icon: Icon, end }) => (
+            {g.items.map(({ to, key, icon: Icon, end, badge }) => (
               <NavLink key={to} to={to} end={end} onClick={onNav}
                 className={({ isActive }) => clsx('relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors', isActive ? 'bg-cyan/10 font-medium text-fg' : 'text-muted hover:bg-tint/[0.05] hover:text-fg')}>
                 {({ isActive }) => (
@@ -53,7 +67,9 @@ function Sidebar({ onNav }: { onNav?: () => void }) {
                     {isActive && <motion.span layoutId="nav-active" className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-cyan" />}
                     <Icon className={clsx('size-4 shrink-0', isActive && 'text-cyan')} />
                     <span className="truncate">{t(key)}</span>
-                    {key === 'nav.petitions' && settings.notifyCritical && openCritical > 0 && <span className="ml-auto rounded-full bg-crit/15 px-1.5 py-0.5 text-[10px] font-semibold text-crit">{openCritical}</span>}
+                    {badge && counts[badge] > 0 && (badge !== 'emergency' || settings.notifyCritical) && (
+                      <span className={clsx('ml-auto rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold', badge === 'emergency' ? 'animate-pulse bg-crit text-white' : badge === 'pending' ? 'bg-med/20 text-med' : 'bg-tint/10 text-muted')}>{counts[badge]}</span>
+                    )}
                   </>
                 )}
               </NavLink>
@@ -77,9 +93,13 @@ function Sidebar({ onNav }: { onNav?: () => void }) {
       )}
       <div className="mt-auto space-y-1 pt-6">
         <NavLink to="/admin/settings" onClick={onNav} className={({ isActive }) => clsx('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm', isActive ? 'bg-cyan/10 text-fg' : 'text-muted hover:bg-tint/[0.05] hover:text-fg')}><Settings className="size-4" /> {t('nav.settings')}</NavLink>
-        <Link to="/" onClick={onNav} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted hover:bg-tint/[0.05] hover:text-fg"><Globe className="size-4" /> {t('nav.citizenPortal')}</Link>
-        <div className="mt-2 rounded-xl border border-line bg-bg-2/60 p-3 text-[11px] leading-relaxed text-muted">
-          <span className="font-medium text-fg">Human in the loop.</span> AI suggests; officers decide.
+        <div className={clsx('mt-2 rounded-xl border p-3 text-[11px] leading-relaxed', IS_MOCK ? 'border-med/30 bg-med/[0.08]' : 'border-ok/30 bg-ok/[0.08]')}>
+          <div className="flex items-center gap-2">
+            {IS_MOCK ? <FlaskConical className="size-3.5 text-med" /> : <Wifi className="size-3.5 text-ok" />}
+            <span className="font-semibold text-fg">{IS_MOCK ? 'Demo mode' : 'Live API'}</span>
+            <Link to="/admin/settings#connection" onClick={onNav} className="ml-auto font-medium text-cyan hover:underline">Switch</Link>
+          </div>
+          <p className="mt-1 text-muted">{IS_MOCK ? `Synthetic dataset (${petitions.length} petitions). No real personal data.` : API_BASE_URL}</p>
         </div>
       </div>
     </div>
@@ -175,7 +195,7 @@ export function AdminLayout() {
         </div>
         {IS_MOCK && (
           <div className="border-t border-med/15 bg-med/[0.06] px-4 py-1.5 text-[11px] text-med sm:px-6 lg:px-8">
-            Demo mode: synthetic petitions and illustrative evidence. New submissions are analysed by labelled keyword rules, not the CivicPulse AI model.
+            <span className="font-semibold">DEMO MODE</span> · Synthetic dataset and illustrative evidence · Not connected to municipal servers <span className="hidden xl:inline">· AI outputs are decision-support suggestions; official routing requires officer review.</span>
           </div>
         )}
         <PartialTranslationNotice />

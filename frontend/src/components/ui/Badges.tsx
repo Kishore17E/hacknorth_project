@@ -27,14 +27,13 @@ export function StatusBadge({ status }: { status: Status }) {
 
 export function DepartmentBadge({ department, muted }: { department: Department | null; muted?: boolean }) {
   const { t } = useTranslation()
-  if (!department) return <span className={clsx(pill, 'bg-tint/5 text-dim ring-tint/10')}>Unclassified</span>
+  if (!department) return <span className={clsx(pill, 'bg-tint/5 text-dim ring-tint/10')}>{t('dept.unknown')}</span>
   const m = DEPT_META[department]
   const Icon = m.icon
   return (
-    <span className={clsx('inline-flex items-center gap-1.5 text-sm whitespace-nowrap', muted ? 'text-muted' : 'text-fg')}>
-      <span className="grid size-5 place-items-center rounded-md" style={{ background: `${m.color}1f`, color: m.color }}>
-        <Icon className="size-3" />
-      </span>
+    <span className={clsx(pill, 'gap-1.5 py-1', muted && 'opacity-90')}
+      style={{ background: `color-mix(in srgb, ${m.color} 14%, transparent)`, color: `color-mix(in srgb, ${m.color} 78%, var(--cp-fg))`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${m.color} 40%, transparent)` }}>
+      <Icon className="size-3.5" />
       {t(`dept.${department}`)}
     </span>
   )
