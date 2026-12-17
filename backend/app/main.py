@@ -22,7 +22,7 @@ def create_app(db_path=DEFAULT_DB):
         finally:
             application.state.db.dispose()
 
-    api = FastAPI(title="CivicPulse API", version="0.2.0", lifespan=lifespan)
+    api = FastAPI(title="CivicPulse API", version="0.3.0", lifespan=lifespan)
     api.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
