@@ -1,12 +1,12 @@
 # CivicPulse API draft v0.1
 
-Proposed for frontend review. No routes have been implemented or verified. All examples are synthetic. IDs, predictions and scores are illustrative.
+Proposed for frontend review. Only GET /api/health is implemented. All examples are synthetic. IDs, predictions and scores are illustrative.
 
 Use JSON and a configurable server origin. Paths below include /api.
 
 ## GET /api/health
 
-Proposed success is HTTP 200 with `{"status":"ok"}`. This checks that the API responds.
+Returns HTTP 200 with `{"status":"ok"}`. This checks that the API responds.
 
 ## POST /api/petitions
 
