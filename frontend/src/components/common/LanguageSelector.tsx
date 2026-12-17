@@ -54,5 +54,5 @@ export function LanguageSelector({ compact, align = 'right' }: { compact?: boole
 export function PartialTranslationNotice() {
   const { i18n, t } = useTranslation()
   if (langByCode(i18n.language).coverage === 'full') return null
-  return <div className="border-b border-azure/20 bg-azure/[0.07] px-4 py-1.5 text-center text-xs text-azure">{t('common.partialTranslation')}</div>
+  return <div className="border-b border-info/20 bg-info/[0.07] px-4 py-1.5 text-center text-xs text-info">{t('common.partialTranslation')}</div>
 }

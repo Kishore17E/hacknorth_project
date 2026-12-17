@@ -22,7 +22,7 @@ import { DEPT_META, URGENCY_META } from '../../utils/meta'
 type Range = 7 | 30 | 90 | 0
 
 const TONE = {
-  info: { icon: Info, cls: 'border-azure/25 bg-azure/[0.06]', ic: 'text-azure' },
+  info: { icon: Info, cls: 'border-info/25 bg-info/[0.06]', ic: 'text-info' },
   warn: { icon: TriangleAlert, cls: 'border-med/25 bg-med/[0.06]', ic: 'text-med' },
   good: { icon: CheckCircle2, cls: 'border-ok/25 bg-ok/[0.06]', ic: 'text-ok' },
 }
@@ -64,7 +64,7 @@ export default function Analytics() {
           const m = DEPT_META[d]
           return (
             <button key={d} onClick={() => setDepts((x) => (on ? x.filter((y) => y !== d) : [...x, d]))} aria-pressed={on}
-              className={clsx('inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs', on ? 'border-transparent text-[#04121c]' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}>
+              className={clsx('inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs', on ? 'border-transparent text-white' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}>
               <m.icon className="size-3" />{d}
             </button>
           )
@@ -90,7 +90,7 @@ export default function Analytics() {
           </section>
 
           <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-            <StatCard label="Petitions in range" value={o.total} icon={TrendingUp} color="#579BFF" />
+            <StatCard label="Petitions in range" value={o.total} icon={TrendingUp} color="#D08A2C" />
             <StatCard label="Resolution rate (%)" value={o.total ? Math.round((o.resolved / o.total) * 100) : 0} icon={CheckCircle2} color="#3DDC97" hint={`${o.resolved} resolved`} />
             <StatCard label="Avg. days to resolve" value={avgDays ?? 0} icon={Timer} color="#F5C84C" hint={avgDays == null ? 'No resolved petitions' : 'Submission → resolution'} />
             <StatCard label="With similar petitions (%)" value={o.total ? Math.round((dup.withMatches / o.total) * 100) : 0} icon={GitMerge} color="#A78BFA" hint={`${dup.withMatches} petitions`} />

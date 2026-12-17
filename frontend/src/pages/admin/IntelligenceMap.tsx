@@ -143,7 +143,7 @@ export default function IntelligenceMap() {
               {DEPARTMENTS.map((d) => {
                 const on = depts.includes(d)
                 const m = DEPT_META[d]
-                return <button key={d} onClick={() => toggle(depts, d, setDepts)} aria-pressed={on} className={clsx('inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs', on ? 'border-transparent text-[#06101c]' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}><m.icon className="size-3" />{d}</button>
+                return <button key={d} onClick={() => toggle(depts, d, setDepts)} aria-pressed={on} className={clsx('inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs', on ? 'border-transparent text-white' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}><m.icon className="size-3" />{d}</button>
               })}
             </div>
             <div className="flex flex-wrap items-center gap-1.5 lg:ml-auto">
@@ -210,7 +210,7 @@ export default function IntelligenceMap() {
                   <button onClick={() => setCluster(null)} className="text-dim hover:text-fg" aria-label="Close"><X className="size-4" /></button>
                 </div>
                 <div className="flex flex-wrap gap-1.5 border-b border-line px-4 py-2">
-                  {DEPARTMENTS.map((d) => { const n = cluster.filter((p) => officialDepartment(p) === d).length; return n ? <span key={d} className="rounded-full px-2 py-0.5 text-[11px] text-[#06101c]" style={{ background: DEPT_META[d].color }}>{d} {n}</span> : null })}
+                  {DEPARTMENTS.map((d) => { const n = cluster.filter((p) => officialDepartment(p) === d).length; return n ? <span key={d} className="rounded-full px-2 py-0.5 text-[11px] text-white" style={{ background: DEPT_META[d].color }}>{d} {n}</span> : null })}
                 </div>
                 <ul className="flex-1 divide-y divide-line overflow-auto">
                   {cluster.map((p) => (
@@ -234,7 +234,7 @@ export default function IntelligenceMap() {
                       <li key={h.key}><button onClick={() => { fly(h.latitude, h.longitude, 16); setCluster(filtered.filter((p) => h.petition_refs.includes(p.reference_code))) }} className="flex w-full items-center gap-2.5 px-4 py-3 text-left hover:bg-tint/[0.03]">
                         <span className="grid size-7 place-items-center rounded-lg" style={{ background: `${m.color}1c`, color: m.color }}><m.icon className="size-3.5" /></span>
                         <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{h.location_name}</span><span className="text-xs text-dim">{h.department} · {h.open_count} open</span></span>
-                        <span className="rounded-full px-2 py-0.5 text-xs font-semibold text-[#06101c]" style={{ background: URGENCY_META[h.top_urgency].color }}>{h.count}×</span>
+                        <span className="rounded-full px-2 py-0.5 text-xs font-semibold text-white" style={{ background: URGENCY_META[h.top_urgency].color }}>{h.count}×</span>
                       </button></li>
                     )
                   }) : <li className="p-6 text-center text-sm text-muted">No hotspots with the current filters.</li>}

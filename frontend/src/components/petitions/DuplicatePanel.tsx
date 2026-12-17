@@ -49,7 +49,7 @@ function RelationGraph({ p, matches, decisions }: { p: Petition; matches: Duplic
         )
       })}
       <circle cx={cx} cy={cy} r="34" fill="url(#dup-glow)" />
-      <defs><radialGradient id="dup-glow"><stop offset="0" stopColor="#53E0D0" stopOpacity=".35" /><stop offset="1" stopColor="#53E0D0" stopOpacity="0" /></radialGradient></defs>
+      <defs><radialGradient id="dup-glow"><stop offset="0" stopColor="#2E9E75" stopOpacity=".35" /><stop offset="1" stopColor="#2E9E75" stopOpacity="0" /></radialGradient></defs>
       <circle cx={cx} cy={cy} r="24" className="fill-bg-2 stroke-cyan" strokeWidth="2" />
       <text x={cx} y={cy + 4} textAnchor="middle" className="fill-cyan" fontSize="10" fontWeight="600">THIS</text>
     </svg>

@@ -128,7 +128,7 @@ export default function Departments() {
           <h1 className="text-2xl font-semibold sm:text-[28px]">{d}</h1>
         </div>
         <div className="ml-auto flex flex-wrap gap-1.5">
-          {DEPARTMENTS.map((x) => <button key={x} onClick={() => navigate(`/admin/departments/${x}`)} aria-pressed={x === d} className={clsx('rounded-full border px-3 py-1 text-xs', x === d ? 'border-transparent text-[#06101c]' : 'border-line-2 text-muted hover:text-fg')} style={x === d ? { background: DEPT_META[x].color } : undefined}>{x}</button>)}
+          {DEPARTMENTS.map((x) => <button key={x} onClick={() => navigate(`/admin/departments/${x}`)} aria-pressed={x === d} className={clsx('rounded-full border px-3 py-1 text-xs', x === d ? 'border-transparent text-white' : 'border-line-2 text-muted hover:text-fg')} style={x === d ? { background: DEPT_META[x].color } : undefined}>{x}</button>)}
         </div>
       </div>
 

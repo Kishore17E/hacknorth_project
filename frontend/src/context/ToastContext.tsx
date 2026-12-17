@@ -9,7 +9,7 @@ const Ctx = createContext<((tone: Tone, title: string, body?: string) => void) |
 let n = 0
 
 const ICON = { success: CheckCircle2, error: AlertTriangle, warn: AlertTriangle, info: Info }
-const TONE = { success: 'text-ok', error: 'text-crit', warn: 'text-med', info: 'text-azure' }
+const TONE = { success: 'text-ok', error: 'text-crit', warn: 'text-med', info: 'text-info' }
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([])
