@@ -1,0 +1,90 @@
+import L from 'leaflet'
+import { ArrowUpRight } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { Marker, Popup, useMap, useMapEvents } from 'react-leaflet'
+import { Link } from 'react-router-dom'
+import type { Petition, Urgency } from '../../types/petition'
+import { officialDepartment, officialUrgency } from '../../utils/analytics'
+import { fmtDate } from '../../utils/format'
+import { URGENCY_META } from '../../utils/meta'
+import { StatusBadge, UrgencyBadge } from '../ui/Badges'
+
+const CELL = 58 // px grid for clustering
+
+function dotIcon(u: Urgency, selected: boolean) {
+  const c = URGENCY_META[u].color
+  const size = selected ? 22 : 16
+  return L.divIcon({
+    className: 'cp-marker',
+    iconSize: [size, size],
+    html: `<span style="position:relative;display:block;width:${size}px;height:${size}px">
+      ${u === 'Critical' ? `<span style="position:absolute;inset:0;border-radius:50%;background:${c};opacity:.45;animation:pulse-ring 2.2s infinite"></span>` : ''}
+      <span style="position:absolute;inset:2px;border-radius:50%;background:${c};border:2px solid #07111F;box-shadow:0 0 0 1px ${c}88,0 0 12px ${c}aa"></span></span>`,
+  })
+}
+
+function clusterIcon(n: number, u: Urgency) {
+  const c = URGENCY_META[u].color
+  const size = n >= 10 ? 46 : n >= 5 ? 40 : 34
+  return L.divIcon({
+    className: 'cp-marker',
+    iconSize: [size, size],
+    html: `<span style="display:grid;place-items:center;width:${size}px;height:${size}px;border-radius:50%;background:radial-gradient(circle,#102238 55%,${c}33 56%);border:1.5px solid ${c};color:#F1F5FA;font:600 13px Inter,sans-serif;box-shadow:0 0 18px ${c}55">${n}</span>`,
+  })
+}
+
+export function PetitionPopup({ p }: { p: Petition }) {
+  return (
+    <div className="w-60 text-fg">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[11px] text-muted">{p.reference_code}</span>
+        <UrgencyBadge urgency={officialUrgency(p)} />
+      </div>
+      <p className="mt-2 text-sm leading-snug font-medium">{p.summary}</p>
+      <p className="mt-1 text-xs text-muted">{officialDepartment(p) ?? 'Unclassified'} · {p.location_name} · {fmtDate(p.created_at)}</p>
+      <div className="mt-2.5 flex items-center justify-between">
+        <StatusBadge status={p.status} />
+        <Link to={`/admin/petitions/${p.reference_code}`} className="inline-flex items-center gap-1 text-xs font-medium !text-cyan">Open <ArrowUpRight className="size-3" /></Link>
+      </div>
+    </div>
+  )
+}
+
+export function ClusteredMarkers({ petitions, selected, onSelect }: { petitions: Petition[]; selected?: string | null; onSelect?: (ref: string) => void }) {
+  const map = useMap()
+  const [view, setView] = useState(() => ({ zoom: map.getZoom(), tick: 0 }))
+  useMapEvents({ zoomend: () => setView((v) => ({ zoom: map.getZoom(), tick: v.tick + 1 })) })
+
+  const groups = useMemo(() => {
+    const cells = new Map<string, Petition[]>()
+    for (const p of petitions) {
+      if (p.latitude == null || p.longitude == null) continue
+      const pt = map.project([p.latitude, p.longitude], view.zoom)
+      const k = `${Math.floor(pt.x / CELL)}:${Math.floor(pt.y / CELL)}`
+      cells.set(k, [...(cells.get(k) ?? []), p])
+    }
+    return [...cells.values()]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [petitions, view.zoom, map])
+
+  return (
+    <>
+      {groups.map((g) => {
+        if (g.length === 1 || view.zoom >= 17) {
+          return g.map((p) => (
+            <Marker key={p.reference_code} position={[p.latitude!, p.longitude!]} icon={dotIcon(officialUrgency(p), selected === p.reference_code)} eventHandlers={{ click: () => onSelect?.(p.reference_code) }}>
+              <Popup><PetitionPopup p={p} /></Popup>
+            </Marker>
+          ))
+        }
+        const lat = g.reduce((s, p) => s + p.latitude!, 0) / g.length
+        const lng = g.reduce((s, p) => s + p.longitude!, 0) / g.length
+        const top = g.map(officialUrgency).sort((a, b) => URGENCY_META[a].rank - URGENCY_META[b].rank)[0]
+        return (
+          <Marker key={g.map((p) => p.reference_code).join()} position={[lat, lng]} icon={clusterIcon(g.length, top)} title={`${g.length} petitions`}
+            eventHandlers={{ click: () => map.flyToBounds(L.latLngBounds(g.map((p) => [p.latitude!, p.longitude!] as [number, number])).pad(0.4), { duration: 0.6, maxZoom: 17 }) }} />
+        )
+      })}
+    </>
+  )
+}

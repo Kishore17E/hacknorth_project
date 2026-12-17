@@ -1,0 +1,101 @@
+/**
+ * Petitions API service. Components call these functions only, never axios or mock data directly.
+ * Mode is chosen by VITE_DATA_MODE (see services/config.ts).
+ */
+import { AxiosError } from 'axios'
+import type { DuplicateMatch, NewPetitionInput, Petition, ReviewInput } from '../types/petition'
+import { adaptDuplicates, adaptPetition, adaptPetitionList, toBackendStatus } from './adapters/backendAdapter'
+import { http, IS_MOCK, isMissingEndpoint } from './config'
+import { mockBackend } from './mockBackend'
+
+export interface ReviewResult {
+  petition: Petition
+  /** false when the backend has no endpoint for part of this change (kept for this session only) */
+  persisted: boolean
+}
+
+const enc = encodeURIComponent
+
+/** Resolves a reference code to the backend's id (the backend may key petitions by numeric id). */
+async function apiGetByRef(ref: string): Promise<Petition> {
+  try {
+    return adaptPetition((await http.get(`/api/petitions/${enc(ref)}`)).data)
+  } catch (e) {
+    const code = e instanceof AxiosError ? e.response?.status : undefined
+    if (code !== 404 && code !== 422) throw e
+    const all = adaptPetitionList((await http.get('/api/petitions')).data)
+    const hit = all.find((p) => p.reference_code.toUpperCase() === ref.trim().toUpperCase())
+    if (!hit) throw new Error(`No petition found with reference ${ref}.`)
+    return String(hit.id) === ref ? hit : adaptPetition((await http.get(`/api/petitions/${enc(String(hit.id))}`)).data)
+  }
+}
+
+export const petitionService = {
+  async list(): Promise<Petition[]> {
+    if (IS_MOCK) return mockBackend.list()
+    return adaptPetitionList((await http.get('/api/petitions')).data)
+  },
+
+  async get(ref: string): Promise<Petition> {
+    if (IS_MOCK) return mockBackend.get(ref)
+    return apiGetByRef(ref)
+  },
+
+  async duplicates(p: Pick<Petition, 'id' | 'reference_code'>): Promise<DuplicateMatch[]> {
+    if (IS_MOCK) return mockBackend.duplicates(p.reference_code)
+    return adaptDuplicates((await http.get(`/api/petitions/${enc(String(p.id))}/duplicates`)).data)
+  },
+
+  async create(input: NewPetitionInput): Promise<Petition> {
+    if (IS_MOCK) return mockBackend.create(input)
+    const body = {
+      text: input.title ? `${input.title}. ${input.text}` : input.text,
+      title: input.title,
+      department_hint: input.department ?? null,
+      location_name: input.location_name,
+      latitude: input.latitude,
+      longitude: input.longitude,
+      language: 'en',
+    }
+    return adaptPetition((await http.post('/api/petitions', body)).data)
+  },
+
+  /**
+   * Officer decisions. Status uses PATCH /api/petitions/{id}/status (initial contract).
+   * Department / urgency overrides, duplicate decisions and notes use the proposed
+   * PATCH /api/petitions/{id}/review; if the backend lacks it, the change is applied
+   * for this session only and `persisted` is false so the UI can say so.
+   */
+  async review(p: Petition, input: ReviewInput, author: string): Promise<ReviewResult> {
+    if (IS_MOCK) return { petition: await mockBackend.review(p.reference_code, input, author), persisted: true }
+
+    let current = p
+    if (input.status && input.status !== p.status) {
+      const res = await http.patch(`/api/petitions/${enc(String(p.id))}/status`, { status: toBackendStatus(input.status), note: input.note })
+      current = { ...adaptPetition(res.data), review: p.review, notes: p.notes }
+    }
+    const extra = input.department || input.urgency || input.duplicate || (input.note && !input.status)
+    if (!extra) return { petition: current, persisted: true }
+
+    try {
+      const res = await http.patch(`/api/petitions/${enc(String(p.id))}/review`, {
+        department: input.department,
+        urgency: input.urgency?.toLowerCase(),
+        note: input.note,
+        duplicate_reference: input.duplicate?.reference_code,
+        duplicate_decision: input.duplicate?.decision,
+        author,
+      })
+      return { petition: adaptPetition(res.data), persisted: true }
+    } catch (e) {
+      if (!isMissingEndpoint(e)) throw e
+      const now = new Date().toISOString()
+      const review = { ...current.review, reviewed_at: now }
+      if (input.department) review.department = input.department
+      if (input.urgency) review.urgency = input.urgency
+      if (input.duplicate) review.duplicate_decisions = { ...review.duplicate_decisions, [input.duplicate.reference_code]: input.duplicate.decision }
+      const notes = input.note ? [...(current.notes ?? []), { text: input.note, at: now, author }] : current.notes
+      return { petition: { ...current, review, notes }, persisted: false }
+    }
+  },
+}

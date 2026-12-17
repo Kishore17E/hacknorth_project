@@ -1,67 +1,99 @@
-# CivicPulse API – frontend proposal (for backend review)
+# CivicPulse AI: API contract expected by the frontend
 
-**Status: PROPOSAL.** There was no `docs/API_CONTRACT.md` when the frontend was started.
-This is what the frontend currently expects (`src/types/complaint.ts`). Backend dev: please
-confirm, or tell us what differs — we adapt in `src/services/complaintService.ts`, not in the UI.
+**Status: proposal for the backend developer to confirm.**
+The frontend works with variations (see “Flexible parsing” below). Anything that differs is fixed in
+`frontend/src/services/adapters/backendAdapter.ts`, not in the UI.
 
-Base URL comes from `VITE_API_BASE_URL`. All bodies JSON. Errors: FastAPI default `{"detail": ...}`.
-**CORS:** please allow the frontend origin (dev: `http://localhost:5173` and the LAN IP of the frontend machine).
+Base URL: `VITE_API_BASE_URL` (e.g. `http://192.168.1.20:8000`). JSON everywhere. Errors: FastAPI default `{"detail": ...}`.
+**CORS:** allow the frontend origin (`http://localhost:5173` and the frontend machine’s LAN IP on port 5173).
 
-## Complaint object
+## Initial contract (needed for the demo)
+
+### `POST /api/petitions`
+Request:
 ```json
 {
-  "id": "CP-1048",
-  "text": "There has been no water supply in our street for three days...",
-  "summary": "No water supply on 3rd Main Road for three days.",
-  "department": "Water Supply",
-  "department_confidence": 0.94,
-  "urgency": "critical",
-  "urgency_reason": "Essential service outage for more than 48 hours.",
-  "locality": "Velachery",
-  "status": "pending",
-  "language": "en",
-  "reference": null,
-  "created_at": "2026-12-17T09:39:00Z",
-  "updated_at": null,
-  "similar_count": 3
+  "text": "Water pipe leaking near Central Bus Stand. A water pipe is leaking near Central Bus Stand.",
+  "title": "Water pipe leaking near Central Bus Stand",
+  "department_hint": null,
+  "location_name": "Central Bus Stand, Gandhipuram",
+  "latitude": 11.0183,
+  "longitude": 76.9682,
+  "language": "en"
 }
 ```
-- `urgency`: `critical | high | medium | low`
-- `status`: `pending | in_review | in_progress | resolved | rejected`
-- Optional (nullable/omittable): `department_confidence`, `reference`, `updated_at`, `similar_count`
+`text` already contains the title as its first sentence. `department_hint` is the citizen’s optional choice (one of the six departments, or null).
 
-## Endpoints
+Response: a **Petition** (below), including the generated `reference_code`.
 
-| Method | Path | Request | Response |
-|---|---|---|---|
-| GET | `/api/health` | – | `{"status":"ok"}` |
-| POST | `/api/petitions` | `{"text","locality","language":"en","reference"?}` | Complaint + `"similar": SimilarComplaint[]` |
-| GET | `/api/petitions` | query `department`, `urgency`, `status`, `search` (all optional) | `Complaint[]` (newest first) |
-| GET | `/api/petitions/{id}` | – | Complaint (404 if missing) |
-| GET | `/api/petitions/{id}/duplicates` | – | `SimilarComplaint[]` sorted by similarity desc |
-| PATCH | `/api/petitions/{id}/status` | `{"status","note"?}` | updated Complaint |
-| GET | `/api/dashboard/stats` | – | DashboardStats |
+### `GET /api/petitions` → `Petition[]` (newest first)
+Optional query params the frontend may send later: `department`, `urgency`, `status`, `search`, `limit`.
 
-### SimilarComplaint
+### `GET /api/petitions/{id}` → `Petition`
+The frontend routes by `reference_code`. It first tries `/api/petitions/CP-XXXX`; on 404/422 it looks the code up in the list and retries with the numeric `id`. Accepting the reference code directly is simplest.
+
+### `GET /api/petitions/{id}/duplicates`
 ```json
-{ "id": "CP-1044", "summary": "...", "locality": "Velachery", "similarity": 0.86, "status": "pending", "created_at": "..." }
+{ "matches": [ { "id": 2, "reference_code": "CP-EXAMPLE02", "similarity": 0.87, "department": "Water",
+  "summary": "Pipeline leakage near the bus stand", "status": "assigned", "location_name": "Gandhipuram",
+  "created_at": "2026-12-16T09:00:00" } ] }
 ```
-`similarity` = cosine score 0–1 from Sentence Transformers. The UI labels ≥0.80 "Likely duplicate", ≥0.65 "Closely related".
+`similarity` is the Sentence-Transformers cosine score (0–1). Sorted high → low. The UI labels ≥0.80 “Likely same incident” and ≥0.60 “Closely related”.
 
-### DashboardStats
+### `PATCH /api/petitions/{id}/status`
+Request: `{ "status": "under_review", "note": "optional officer note" }`. Response: the updated Petition.
+Status values sent: `submitted`, `under_review`, `assigned`, `in_progress`, `resolved`.
+
+## Petition object
 ```json
 {
-  "total": 18, "pending": 8, "high_priority": 8, "resolved": 7,
-  "by_department": [{"key": "Water Supply", "count": 4}],
-  "by_urgency": [{"key": "critical", "count": 3}, {"key": "high", "count": 5}, {"key": "medium", "count": 8}, {"key": "low", "count": 2}],
-  "repeat_hotspots": [{"locality": "Velachery", "department": "Water Supply", "count": 4, "latest_summary": "..."}]
+  "id": 1,
+  "reference_code": "CP-EXAMPLE01",
+  "title": "Water pipe leaking near Central Bus Stand",
+  "text": "Water pipe leaking near Central Bus Stand",
+  "department": "Water",
+  "department_confidence": 0.91,
+  "urgency": "High",
+  "urgency_reason": "The petition describes a potentially harmful service issue.",
+  "summary": "Water pipe leaking near Central Bus Stand",
+  "status": "New",
+  "latitude": 11.0168,
+  "longitude": 76.9558,
+  "location_name": "Gandhipuram",
+  "created_at": "2026-12-17T10:00:00",
+  "updated_at": "2026-12-17T10:05:00",
+  "resolved_at": null,
+  "duplicate_count": 2,
+  "timeline": [ { "status": "submitted", "at": "2026-12-17T10:00:00", "note": "Received" } ],
+  "resolution_note": null
 }
 ```
-- `pending` = pending + in_review; `high_priority` = critical + high.
-- `repeat_hotspots` = locality+department groups with ≥3 related complaints (the repeat-grievance feature).
+Required: `id`, `reference_code`, `text`, `department`, `urgency`, `urgency_reason`, `summary`, `status`, `created_at`.
+Optional but used if present: `title`, `department_confidence`, `latitude`/`longitude`/`location_name` (map),
+`updated_at`, `resolved_at` (resolution analytics), `duplicate_count` (lists and stats), `timeline` (tracking page),
+`resolution_note`.
 
-## Open questions for backend
-1. Is the ID a string like `CP-1048` or an integer? (Frontend treats it as a string; either works.)
-2. Is `locality` a field the backend stores? It is needed for repeat-grievance hotspots.
-3. Is the officer `note` stored? If not, the frontend can drop it.
-4. Which department names will the classifier output? (Filters are built from the data, so any set works.)
+- Departments: `Water`, `Roads`, `Electricity`, `Sanitation`, `Health`, `Police`
+- Urgency: `Critical`, `High`, `Medium`, `Low`
+
+## Later / optional endpoints (frontend falls back if missing)
+
+| Endpoint | Used for | Fallback when missing |
+|---|---|---|
+| `GET /api/health` | Connection badge | Tries `GET /api/petitions` |
+| `GET /api/analytics/overview` | Not required | Computed from the petition list |
+| `GET /api/analytics/hotspots` → `[{location_name, department, count, open_count, latitude, longitude, top_urgency, petition_refs[]}]` | Map hotspots | Computed from the petition list |
+| `GET /api/petitions/{id}/recommendations` → `[{title, department, priority, reason, action, related[], requires_approval}]` | Detail page | Rule-based suggestions in the browser |
+| `PATCH /api/petitions/{id}/review` with `{department?, urgency?, note?, duplicate_reference?, duplicate_decision?: "confirmed"\|"rejected", author}` | Officer overrides, duplicate decisions, notes | Applied for the session only; UI warns “Saved for this session only” |
+
+## Flexible parsing already handled by the adapter
+- Lists as a bare array or `{items|petitions|results: [...]}`; duplicates as an array or `{matches|duplicates: [...]}`.
+- Case-insensitive enums; `"new"/"open"/"pending"` → Submitted, `"closed"/"done"` → Resolved, `"urgent"` → Critical.
+- Department aliases such as `"Water Supply"`, `"Public Health"`, `"Law and Order"`, `"Street Lighting"`, `"Drainage"`.
+- Confidence as `0.91` or `91`; `lat`/`lng`; `description` instead of `text`; `one_line_summary` instead of `summary`.
+
+## Questions for the backend developer
+1. Does `GET /api/petitions/{id}` accept the reference code, or only the numeric id?
+2. Will petitions include `latitude`, `longitude` and `location_name`? (Needed for the map and hotspots.)
+3. Is there a `timeline`/history per petition? Otherwise the tracking page shows only the current stage’s time.
+4. Can `PATCH /api/petitions/{id}/review` be added for officer overrides and duplicate decisions?

@@ -1,20 +1,20 @@
-export function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-}
+export const fmtDate = (iso?: string | null) =>
+  iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'
 
-export function formatDateTime(iso: string) {
-  return new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
-}
+export const fmtDateTime = (iso?: string | null) =>
+  iso ? new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '—'
 
-export function timeAgo(iso: string) {
+export function timeAgo(iso?: string | null) {
+  if (!iso) return '—'
   const s = Math.round((Date.now() - new Date(iso).getTime()) / 1000)
-  if (s < 60) return 'just now'
+  if (s < 45) return 'just now'
   const m = Math.round(s / 60)
-  if (m < 60) return `${m} min ago`
+  if (m < 60) return `${m}m ago`
   const h = Math.round(m / 60)
-  if (h < 24) return `${h} h ago`
+  if (h < 24) return `${h}h ago`
   const d = Math.round(h / 24)
-  return `${d} d ago`
+  if (d < 30) return `${d}d ago`
+  return fmtDate(iso)
 }
 
-export const pct = (v: number) => `${Math.round(v * 100)}%`
+export const pct = (v?: number | null) => (v == null ? '—' : `${Math.round(v * 100)}%`)

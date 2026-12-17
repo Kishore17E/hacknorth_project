@@ -1,0 +1,101 @@
+import clsx from 'clsx'
+import { ArrowDown, ArrowUp, ChevronRight, GitMerge, UserCheck } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import type { Petition } from '../../types/petition'
+import { officialDepartment, officialUrgency } from '../../utils/analytics'
+import { fmtDate, pct, timeAgo } from '../../utils/format'
+import { DepartmentBadge, StatusBadge, UrgencyBadge } from '../ui/Badges'
+import { Tooltip } from '../ui/Tooltip'
+
+export type SortKey = 'created_at' | 'urgency' | 'department' | 'status' | 'confidence'
+export interface Sort { key: SortKey; dir: 'asc' | 'desc' }
+
+function Th({ label, k, sort, onSort, className = '' }: { label: string; k?: SortKey; sort?: Sort; onSort?: (k: SortKey) => void; className?: string }) {
+  const active = k && sort?.key === k
+  return (
+    <th className={clsx('px-4 py-3 font-medium', className)} aria-sort={active ? (sort!.dir === 'asc' ? 'ascending' : 'descending') : undefined}>
+      {k && onSort ? (
+        <button onClick={() => onSort(k)} className={clsx('inline-flex items-center gap-1 hover:text-fg', active && 'text-fg')}>
+          {label}{active && (sort!.dir === 'asc' ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" />)}
+        </button>
+      ) : label}
+    </th>
+  )
+}
+
+export function PetitionTable({ items, sort, onSort, compact, showConfidence = true }: { items: Petition[]; sort?: Sort; onSort?: (k: SortKey) => void; compact?: boolean; showConfidence?: boolean }) {
+  const navigate = useNavigate()
+  const open = (p: Petition) => navigate(`/admin/petitions/${p.reference_code}`)
+  const py = compact ? 'py-2' : 'py-3.5'
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[860px] text-sm">
+        <thead>
+          <tr className="border-b border-line text-left text-[11px] tracking-wider text-dim uppercase">
+            <Th label="Reference" />
+            <Th label="Summary" />
+            <Th label="Department" k="department" sort={sort} onSort={onSort} />
+            <Th label="Urgency" k="urgency" sort={sort} onSort={onSort} />
+            {showConfidence && <Th label="Confidence" k="confidence" sort={sort} onSort={onSort} />}
+            <Th label="Status" k="status" sort={sort} onSort={onSort} />
+            <Th label="Date" k="created_at" sort={sort} onSort={onSort} />
+            <th className="w-8" />
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-line">
+          {items.map((p) => (
+            <tr key={p.reference_code} tabIndex={0} onClick={() => open(p)} onKeyDown={(e) => e.key === 'Enter' && open(p)}
+              className="group cursor-pointer transition-colors hover:bg-white/[0.03] focus:bg-white/[0.04] focus:outline-none">
+              <td className={clsx('px-4 font-mono text-xs whitespace-nowrap text-muted', py)}>{p.reference_code}</td>
+              <td className={clsx('max-w-[380px] px-4', py)}>
+                <p className="truncate font-medium">{p.summary}</p>
+                <p className="mt-0.5 flex items-center gap-2 text-xs text-dim">
+                  <span className="truncate">{p.location_name ?? '—'}</span>
+                  {(p.duplicate_count ?? 0) > 0 && <span className="inline-flex shrink-0 items-center gap-1 text-cyan"><GitMerge className="size-3" />{p.duplicate_count} similar</span>}
+                  {p.review?.reviewed_at && <Tooltip content="Reviewed by an official"><UserCheck className="size-3 shrink-0 text-ok" /></Tooltip>}
+                </p>
+              </td>
+              <td className={clsx('px-4', py)}><DepartmentBadge department={officialDepartment(p)} /></td>
+              <td className={clsx('px-4', py)}><UrgencyBadge urgency={officialUrgency(p)} /></td>
+              {showConfidence && <td className={clsx('px-4 text-muted tabular-nums', py)}>{pct(p.department_confidence)}</td>}
+              <td className={clsx('px-4', py)}><StatusBadge status={p.status} /></td>
+              <td className={clsx('px-4 whitespace-nowrap text-muted', py)} title={fmtDate(p.created_at)}>{timeAgo(p.created_at)}</td>
+              <td className="pr-3 text-dim group-hover:text-fg"><ChevronRight className="size-4" /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+export function PetitionCards({ items }: { items: Petition[] }) {
+  const navigate = useNavigate()
+  return (
+    <div className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
+      {items.map((p) => (
+        <button key={p.reference_code} onClick={() => navigate(`/admin/petitions/${p.reference_code}`)} className="panel-solid group flex flex-col p-4 text-left transition-colors hover:border-cyan/35">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-xs text-muted">{p.reference_code}</span>
+            <UrgencyBadge urgency={officialUrgency(p)} />
+          </div>
+          <p className="mt-2.5 line-clamp-2 font-medium">{p.summary}</p>
+          <p className="mt-1 text-xs text-dim">{p.location_name} · {timeAgo(p.created_at)}</p>
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
+            <DepartmentBadge department={officialDepartment(p)} muted />
+            <div className="flex items-center gap-2">
+              {(p.duplicate_count ?? 0) > 0 && <span className="inline-flex items-center gap-1 text-xs text-cyan"><GitMerge className="size-3" />{p.duplicate_count}</span>}
+              <StatusBadge status={p.status} />
+            </div>
+          </div>
+          {p.department_confidence != null && (
+            <div className="mt-3 flex items-center gap-2 text-[11px] text-dim">
+              <span className="h-1 flex-1 rounded-full bg-white/5"><span className="block h-full rounded-full bg-cyan/70" style={{ width: pct(p.department_confidence) }} /></span>
+              {pct(p.department_confidence)} confidence
+            </div>
+          )}
+        </button>
+      ))}
+    </div>
+  )
+}

@@ -1,0 +1,99 @@
+/**
+ * In-memory stand-in for the FastAPI backend, used when VITE_DATA_MODE=mock.
+ * Data comes from data/mockPetitions.ts (synthetic). New petitions are analysed by the
+ * labelled demo simulator (data/demoSimulator.ts), never presented as the real AI model.
+ * State lives in memory only and resets when the page reloads (no localStorage database).
+ */
+import { MOCK_PETITIONS } from '../data/mockPetitions'
+import { SIMILARITY_THRESHOLD, simulateClassification, simulateSimilarity, simulateSummary, simulateUrgency } from '../data/demoSimulator'
+import type { DuplicateMatch, NewPetitionInput, Petition, ReviewInput } from '../types/petition'
+
+const store: Petition[] = structuredClone(MOCK_PETITIONS)
+const wait = <T,>(v: T, ms = 380): Promise<T> => new Promise((r) => setTimeout(() => r(structuredClone(v)), ms + Math.random() * 180))
+
+function findByRef(ref: string) {
+  const r = ref.trim().toUpperCase()
+  return store.find((p) => p.reference_code.toUpperCase() === r || String(p.id) === ref)
+}
+
+function matchesFor(p: Petition): DuplicateMatch[] {
+  return store
+    .filter((o) => o.reference_code !== p.reference_code)
+    .map((o) => ({ o, s: simulateSimilarity(p, o) }))
+    .filter((x) => x.s >= SIMILARITY_THRESHOLD)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 6)
+    .map(({ o, s }) => ({
+      id: o.id, reference_code: o.reference_code, similarity: s, department: o.department, summary: o.summary,
+      status: o.status, location_name: o.location_name, latitude: o.latitude, longitude: o.longitude, created_at: o.created_at,
+    }))
+}
+
+// precompute duplicate counts for the seed data
+store.forEach((p) => (p.duplicate_count = matchesFor(p).length))
+
+let nextRef = 0
+// unique per page load, so references never collide even if the demo is reloaded
+const SESSION = Math.random().toString(36).slice(2, 4).toUpperCase()
+export const mockBackend = {
+  list: () => wait(store, 450),
+  get: (ref: string) => {
+    const p = findByRef(ref)
+    return p ? wait(p) : Promise.reject(new Error(`No petition found with reference ${ref}.`))
+  },
+  duplicates: (ref: string) => {
+    const p = findByRef(ref)
+    return p ? wait(matchesFor(p), 650) : Promise.reject(new Error('Petition not found.'))
+  },
+  create: (input: NewPetitionInput) => {
+    const fullText = input.title ? `${input.title}. ${input.text}` : input.text
+    const cls = simulateClassification(fullText, input.department)
+    const urg = simulateUrgency(fullText)
+    const now = new Date().toISOString()
+    nextRef++
+    const p: Petition = {
+      id: 10_000 + nextRef,
+      reference_code: `CP-${SESSION}${String(nextRef).padStart(4, '0')}`,
+      title: input.title,
+      text: input.text,
+      department: cls.department,
+      department_confidence: cls.confidence,
+      urgency: urg.urgency,
+      urgency_reason: urg.reason,
+      summary: simulateSummary(input.text, input.title),
+      status: 'Submitted',
+      latitude: input.latitude,
+      longitude: input.longitude,
+      location_name: input.location_name,
+      location_is_demo: input.location_is_demo,
+      created_at: now,
+      updated_at: now,
+      timeline: [{ status: 'Submitted', at: now, note: 'Petition received and analysed (demo simulation).' }],
+      notes: [],
+      simulated: true,
+    }
+    p.duplicate_count = matchesFor(p).length
+    store.unshift(p)
+    return wait(p, 1400)
+  },
+  review: (ref: string, input: ReviewInput, author: string) => {
+    const p = findByRef(ref)
+    if (!p) return Promise.reject(new Error('Petition not found.'))
+    const now = new Date().toISOString()
+    p.review = { ...p.review, reviewed_at: now }
+    if (input.department) p.review.department = input.department
+    if (input.urgency) p.review.urgency = input.urgency
+    if (input.duplicate) p.review.duplicate_decisions = { ...p.review.duplicate_decisions, [input.duplicate.reference_code]: input.duplicate.decision }
+    if (input.status && input.status !== p.status) {
+      p.status = input.status
+      p.timeline = [...(p.timeline ?? []), { status: input.status, at: now, note: input.note || `Status changed to ${input.status} by ${author}.` }]
+      if (input.status === 'Resolved') {
+        p.resolved_at = now
+        p.resolution_note = input.note || 'Marked resolved by the reviewing officer.'
+      }
+    }
+    if (input.note) p.notes = [...(p.notes ?? []), { text: input.note, at: now, author }]
+    p.updated_at = now
+    return wait(p, 500)
+  },
+}

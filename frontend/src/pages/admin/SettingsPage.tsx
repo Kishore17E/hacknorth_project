@@ -1,0 +1,122 @@
+import clsx from 'clsx'
+import { Bell, Building2, Info, LayoutDashboard, Palette, RotateCcw, Save, User } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { PageHeader } from '../../components/layout/PageHeader'
+import { Panel } from '../../components/ui/Panel'
+import { Segmented } from '../../components/ui/Segmented'
+import { useConfirm } from '../../context/ConfirmContext'
+import { usePetitions } from '../../context/PetitionsContext'
+import { useSettings } from '../../context/SettingsContext'
+import { useToast } from '../../context/ToastContext'
+import { API_BASE_URL, DATA_MODE } from '../../services/config'
+import { DEPARTMENTS } from '../../types/petition'
+import { DEPT_META } from '../../utils/meta'
+
+function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string }) {
+  return (
+    <label className="flex cursor-pointer items-start justify-between gap-4 py-3">
+      <span><span className="block text-sm font-medium">{label}</span>{hint && <span className="mt-0.5 block text-xs text-muted">{hint}</span>}</span>
+      <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)}
+        className={clsx('relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors', checked ? 'bg-cyan' : 'bg-white/10')}>
+        <span className={clsx('absolute top-0.5 size-5 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-5.5' : 'translate-x-0.5')} />
+      </button>
+    </label>
+  )
+}
+
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return <div className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"><span className="text-sm font-medium">{label}</span>{children}</div>
+}
+
+export default function SettingsPage() {
+  const { settings, update, reset } = useSettings()
+  const { connection } = usePetitions()
+  const toast = useToast()
+  const confirm = useConfirm()
+  const [profile, setProfile] = useState({ name: settings.name, role: settings.role, email: settings.email })
+  const dirty = profile.name !== settings.name || profile.role !== settings.role || profile.email !== settings.email
+  const profileValid = profile.name.trim().length > 1 && /\S+@\S+\.\S+/.test(profile.email)
+
+  const saveProfile = () => {
+    update({ name: profile.name.trim(), role: profile.role.trim(), email: profile.email.trim() })
+    toast('success', 'Profile saved')
+  }
+  const set = <K extends keyof typeof settings>(k: K, v: (typeof settings)[K], msg = 'Preference saved') => {
+    update({ [k]: v } as Partial<typeof settings>)
+    toast('success', msg)
+  }
+
+  return (
+    <div>
+      <PageHeader eyebrow="Preferences" title="Settings" description="Preferences are saved in this browser. They never change petition data."
+        actions={<button className="btn btn-ghost btn-sm" onClick={async () => { if (await confirm({ title: 'Reset all preferences?', body: 'Profile, theme, notifications and dashboard preferences return to their defaults.', confirmLabel: 'Reset', danger: true })) { reset(); setProfile({ name: 'Demo Officer', role: 'Grievance Cell Officer', email: 'officer@demo.civicpulse' }); toast('info', 'Preferences reset') } }}><RotateCcw className="size-3.5" /> Reset to defaults</button>} />
+
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Panel title="User profile" icon={<User className="size-4 text-cyan" />}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div><label className="label" htmlFor="name">Name</label><input id="name" className="field" value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} /></div>
+            <div><label className="label" htmlFor="role">Role</label><input id="role" className="field" value={profile.role} onChange={(e) => setProfile({ ...profile, role: e.target.value })} /></div>
+            <div className="sm:col-span-2"><label className="label" htmlFor="email">Email</label><input id="email" type="email" className="field" value={profile.email} onChange={(e) => setProfile({ ...profile, email: e.target.value })} />
+              {!profileValid && <p className="mt-1.5 text-xs text-crit">Enter a name and a valid email.</p>}</div>
+          </div>
+          <div className="mt-4 flex items-center justify-between">
+            <p className="text-xs text-dim">Your name is recorded as the author of review decisions and notes.</p>
+            <button className="btn btn-primary btn-sm" disabled={!dirty || !profileValid} onClick={saveProfile}><Save className="size-3.5" /> Save profile</button>
+          </div>
+        </Panel>
+
+        <Panel title="Notification preferences" icon={<Bell className="size-4 text-cyan" />} bodyClass="px-5 py-2 divide-y divide-line">
+          <Toggle label="Status update confirmations" hint="Show a confirmation toast when you change a petition’s status." checked={settings.notifyStatus} onChange={(v) => set('notifyStatus', v)} />
+          <Toggle label="Critical petition alerts" hint="Highlight open critical petitions in the sidebar." checked={settings.notifyCritical} onChange={(v) => set('notifyCritical', v)} />
+          <Toggle label="Duplicate detection notices" hint="Show the ‘may describe the same incident’ banner on petitions." checked={settings.notifyDuplicates} onChange={(v) => set('notifyDuplicates', v)} />
+        </Panel>
+
+        <Panel title="Dashboard preferences" icon={<LayoutDashboard className="size-4 text-cyan" />} bodyClass="px-5 py-2 divide-y divide-line">
+          <Row label="Default date range"><Segmented label="Default date range" value={settings.defaultRange} onChange={(v) => set('defaultRange', v)} options={[{ value: 7, label: '7 days' }, { value: 30, label: '30 days' }, { value: 90, label: '90 days' }]} /></Row>
+          <Row label="Table density"><Segmented label="Table density" value={settings.density} onChange={(v) => set('density', v)} options={[{ value: 'comfortable', label: 'Comfortable' }, { value: 'compact', label: 'Compact' }]} /></Row>
+        </Panel>
+
+        <Panel title="Theme" icon={<Palette className="size-4 text-cyan" />} bodyClass="px-5 py-2 divide-y divide-line">
+          <Row label="Colour theme">
+            <div className="flex gap-2">
+              {(['midnight', 'graphite'] as const).map((t) => (
+                <button key={t} onClick={() => set('theme', t, 'Theme updated')} aria-pressed={settings.theme === t}
+                  className={clsx('flex items-center gap-2 rounded-xl border px-3 py-2 text-sm capitalize', settings.theme === t ? 'border-cyan/60 bg-cyan/10' : 'border-line-2 text-muted hover:text-fg')}>
+                  <span className="size-4 rounded-full ring-1 ring-white/20" style={{ background: t === 'midnight' ? '#07111F' : '#0d1014' }} />{t}
+                </button>
+              ))}
+            </div>
+          </Row>
+          <Toggle label="Reduce motion" hint="Turn off animations and transitions." checked={settings.reduceMotion} onChange={(v) => set('reduceMotion', v)} />
+        </Panel>
+
+        <Panel title="Department preferences" icon={<Building2 className="size-4 text-cyan" />} subtitle="Your departments pre-filter the dashboard and enable the ‘My departments’ filter on Petitions.">
+          <div className="flex flex-wrap gap-2">
+            {DEPARTMENTS.map((d) => {
+              const on = settings.myDepartments.includes(d)
+              const m = DEPT_META[d]
+              return (
+                <button key={d} aria-pressed={on} onClick={() => set('myDepartments', on ? settings.myDepartments.filter((x) => x !== d) : [...settings.myDepartments, d], 'Departments updated')}
+                  className={clsx('inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm', on ? 'border-transparent text-[#04121c]' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}>
+                  <m.icon className="size-4" />{d}
+                </button>
+              )
+            })}
+          </div>
+          <p className="mt-3 text-xs text-dim">{settings.myDepartments.length ? `${settings.myDepartments.length} selected.` : 'None selected: you see all departments.'}</p>
+        </Panel>
+
+        <Panel title="About CivicPulse AI" icon={<Info className="size-4 text-cyan" />}>
+          <p className="text-sm leading-relaxed text-muted">CivicPulse AI is a petition triage engine for citizen grievances (HackNorth: Polar Edition, Track 1, PS 1.3). It classifies petitions into six departments, assigns and explains urgency, writes one-line summaries and detects duplicates, with every decision left to officials.</p>
+          <dl className="mt-4 grid grid-cols-[130px_1fr] gap-y-2 text-sm">
+            <dt className="text-dim">Data mode</dt><dd>{DATA_MODE === 'mock' ? 'Demo (synthetic data)' : 'Live API'}</dd>
+            <dt className="text-dim">Backend URL</dt><dd className="font-mono text-xs break-all">{API_BASE_URL}</dd>
+            <dt className="text-dim">Connection</dt><dd className="capitalize">{connection}</dd>
+            <dt className="text-dim">Team</dt><dd>CODENOVA</dd>
+            <dt className="text-dim">Frontend</dt><dd>React, TypeScript, Vite, Tailwind CSS, Recharts, Leaflet, Framer Motion</dd>
+          </dl>
+        </Panel>
+      </div>
+    </div>
+  )
+}

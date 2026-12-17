@@ -1,19 +1,26 @@
-import type { ComplaintStatus, Urgency } from '../types/complaint'
+import { Construction, Droplets, HeartPulse, ShieldAlert, Trash2, Zap, type LucideIcon } from 'lucide-react'
+import type { Department, Status, Urgency } from '../types/petition'
 
-export const URGENCY_META: Record<Urgency, { label: string; badge: string; dot: string; chart: string; rank: number }> = {
-  critical: { label: 'Critical', badge: 'bg-red-50 text-red-700 ring-red-200', dot: 'bg-red-600', chart: '#dc2626', rank: 0 },
-  high: { label: 'High', badge: 'bg-orange-50 text-orange-700 ring-orange-200', dot: 'bg-orange-500', chart: '#f97316', rank: 1 },
-  medium: { label: 'Medium', badge: 'bg-amber-50 text-amber-800 ring-amber-200', dot: 'bg-amber-400', chart: '#f59e0b', rank: 2 },
-  low: { label: 'Low', badge: 'bg-slate-100 text-slate-600 ring-slate-200', dot: 'bg-slate-400', chart: '#94a3b8', rank: 3 },
+export const DEPT_META: Record<Department, { icon: LucideIcon; color: string; blurb: string }> = {
+  Water: { icon: Droplets, color: '#4FA3FF', blurb: 'Supply outages, leaks, contamination, pressure.' },
+  Roads: { icon: Construction, color: '#A78BFA', blurb: 'Potholes, signals, footpaths, unfinished works.' },
+  Electricity: { icon: Zap, color: '#FFC857', blurb: 'Outages, live wires, transformers, streetlights.' },
+  Sanitation: { icon: Trash2, color: '#3DDC97', blurb: 'Garbage collection, drains, sewage, dumping.' },
+  Health: { icon: HeartPulse, color: '#FF7AA2', blurb: 'Disease outbreaks, clinics, vector control.' },
+  Police: { icon: ShieldAlert, color: '#53E0D0', blurb: 'Theft, harassment, nuisance, public safety.' },
 }
 
-export const STATUS_META: Record<ComplaintStatus, { label: string; badge: string }> = {
-  pending: { label: 'Pending', badge: 'bg-slate-100 text-slate-700 ring-slate-200' },
-  in_review: { label: 'In review', badge: 'bg-sky-50 text-sky-700 ring-sky-200' },
-  in_progress: { label: 'In progress', badge: 'bg-indigo-50 text-indigo-700 ring-indigo-200' },
-  resolved: { label: 'Resolved', badge: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
-  rejected: { label: 'Rejected', badge: 'bg-zinc-100 text-zinc-500 ring-zinc-200' },
+export const URGENCY_META: Record<Urgency, { color: string; cls: string; rank: number }> = {
+  Critical: { color: '#FF5D6C', cls: 'bg-crit/12 text-crit ring-crit/35', rank: 0 },
+  High: { color: '#FF9A4D', cls: 'bg-high/12 text-high ring-high/35', rank: 1 },
+  Medium: { color: '#F5C84C', cls: 'bg-med/12 text-med ring-med/30', rank: 2 },
+  Low: { color: '#7F92A8', cls: 'bg-low/15 text-[#a9b8c9] ring-low/35', rank: 3 },
 }
 
-export const URGENCIES = Object.keys(URGENCY_META) as Urgency[]
-export const STATUSES = Object.keys(STATUS_META) as ComplaintStatus[]
+export const STATUS_META: Record<Status, { color: string; cls: string }> = {
+  Submitted: { color: '#92A4B8', cls: 'bg-white/[0.06] text-[#c4d0dc] ring-white/15' },
+  'Under Review': { color: '#579BFF', cls: 'bg-azure/12 text-azure ring-azure/35' },
+  Assigned: { color: '#A78BFA', cls: 'bg-[#A78BFA]/12 text-[#c4b5fd] ring-[#A78BFA]/35' },
+  'In Progress': { color: '#FFC857', cls: 'bg-[#FFC857]/12 text-[#FFC857] ring-[#FFC857]/30' },
+  Resolved: { color: '#3DDC97', cls: 'bg-ok/12 text-ok ring-ok/35' },
+}
