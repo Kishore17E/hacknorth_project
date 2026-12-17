@@ -1,23 +1,41 @@
+from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="CivicPulse API", version="0.1.0")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_methods=["GET", "POST", "PATCH"],
-    allow_headers=["Content-Type"],
-)
+from app.database.store import DEFAULT_DB, open_store
+from app.routes.petitions import router
 
 
 class HealthResponse(BaseModel):
     status: Literal["ok"]
 
 
-@app.get("/api/health", tags=["Health"])
-async def health() -> HealthResponse:
-    """Check API availability without loading models or querying the database."""
-    return HealthResponse(status="ok")
+def create_app(db_path=DEFAULT_DB):
+    @asynccontextmanager
+    async def lifespan(application):
+        application.state.db = open_store(db_path)
+        try:
+            yield
+        finally:
+            application.state.db.dispose()
+
+    api = FastAPI(title="CivicPulse API", version="0.2.0", lifespan=lifespan)
+    api.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+        allow_methods=["GET", "POST", "PATCH"],
+        allow_headers=["Content-Type"],
+    )
+
+    @api.get("/api/health", tags=["Health"])
+    async def health() -> HealthResponse:
+        return HealthResponse(status="ok")
+
+    api.include_router(router)
+    return api
+
+
+app = create_app()

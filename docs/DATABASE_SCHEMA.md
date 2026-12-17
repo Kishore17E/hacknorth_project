@@ -1,4 +1,4 @@
-# Proposed SQLite schema
+# SQLite schema
 
 One petitions table for the first submission flow.
 
@@ -9,11 +9,11 @@ One petitions table for the first submission flow.
 | reference | TEXT | Optional synthetic landmark |
 | language | TEXT | Required |
 | locality | TEXT | Required, trimmed |
-| department | TEXT | Required, contract enum |
+| department | TEXT | Nullable for officer review |
 | urgency | TEXT | Required, contract enum |
 | urgency_reason | TEXT | Required |
 | summary | TEXT | Required |
 | status | TEXT | Required, defaults to pending |
-| created_at | DATETIME | Required, UTC |
+| created_at | TEXT | Required, ISO 8601 UTC |
 
-Generate IDs on the server. Keep analysis and original submission in the same transaction. Compute similar from earlier records when matching is available. Exclude the current ID.
+Additional fields include optional title and department_hint (TEXT), optional latitude and longitude (REAL), and required analysis_method (TEXT). Generate IDs on the server. Keep analysis and original submission in the same transaction. Compute similar from earlier records when matching is available. Exclude the current ID.

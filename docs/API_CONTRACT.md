@@ -1,42 +1,34 @@
-# CivicPulse API draft v0.1
+# CivicPulse API v0.2
 
-Proposed for frontend review. Only GET /api/health is implemented. All examples are synthetic. IDs, predictions and scores are illustrative.
-
-Use JSON and a configurable server origin. Paths below include /api.
+Local, unauthenticated demo. Use synthetic petitions and fictional locations only. Send JSON to http://127.0.0.1:8000. Swagger is at /docs.
 
 ## GET /api/health
 
-Returns HTTP 200 with `{"status":"ok"}`. This checks that the API responds.
+Returns HTTP 200 with `{"status":"ok"}`.
 
 ## POST /api/petitions
 
-Send [request.json](examples/request.json). text, locality and language are required strings. An optional reference string may identify a synthetic landmark. Trim whitespace and reject blank values. Use en for the first demo. Other language support is unverified. The client supplies no analysis or status fields.
+Send [request.json](examples/request.json) or the React v2 body in [request-v2.json](examples/request-v2.json).
 
-Return HTTP 201 after saving. See [created.json](examples/created.json) for the first flow and [matched.json](examples/matched.json) for a future matching example.
+- Required text (1–5000 characters), language (en), and either locality or location_name (1–200 characters).
+- Optional title and reference (1–200 characters), department_hint (up to 80 characters), latitude and longitude (both numeric degrees or both absent/null).
+- Strings are trimmed. Unknown fields, blank required values and invalid coordinates return HTTP 422 with a FastAPI detail array. The backend ignores department_hint when routing.
 
-| Response field | Proposed meaning |
-| --- | --- |
-| id | Public string such as CP-0101, derived from the database ID |
-| text, locality | Trimmed input strings |
-| department | Water, Roads, Electricity, Sanitation, Health or Police |
-| urgency | low, medium, high or critical |
-| urgency_reason | Explanation grounded in the complaint |
-| summary | One line of text |
-| status | pending on creation, then in_review, in_progress, resolved or rejected |
-| language | en for the first demo, ta support pending evaluation |
-| created_at | UTC timestamp in ISO 8601 format |
-| similar | Array of earlier matches ordered by descending cosine similarity |
+HTTP 201 returns the [saved record](examples/created.json). The API normalises location_name to locality. Both id and reference_code use the same CP-0001 format. The server sets created_at in UTC and status to pending.
 
-Each match contains id, summary, locality, similarity and status. Return only nonnegative cosine matches in [0, 1]. A score is not a probability. Never include the new petition itself. For the first milestone return an empty array and hide the matching panel until search is implemented. Do not interpret an empty placeholder as evidence of no duplicates.
+The temporary rules_v1 baseline selects Water, Roads, Electricity, Sanitation, Health or Police. A null department requires officer review when no department or multiple departments match. urgency is low, medium, high or critical. urgency_reason explains the rule. summary is a one-line extract of up to 140 characters. These rules have no trained confidence score.
 
-Return HTTP 422 for invalid input. See [invalid.json](examples/invalid.json). Read detail as an array of errors. Use loc to identify the field and msg for the explanation. Exact wording can vary.
+When matching_available is false, similar is an empty placeholder. Hide duplicate conclusions. [matched.json](examples/matched.json) is a future illustration only.
 
-## Later routes
+## GET /api/petitions/{code}
 
-See the [frontend proposal](../frontend/docs/API_CONTRACT_PROPOSAL.md) for candidate payloads. Officer note persistence remains undecided. These paths are proposals only. Agree on payloads before integration.
+Use reference_code. HTTP 200 returns the same record shape. Unknown codes return HTTP 404.
+
+## Planned routes
 
 - GET /api/petitions
-- GET /api/petitions/{id}
 - GET /api/petitions/{id}/duplicates
 - PATCH /api/petitions/{id}/status
 - GET /api/dashboard/stats
+
+Keep full frontend mock mode enabled until the remaining dependencies are ready.
