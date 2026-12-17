@@ -16,6 +16,18 @@
   "status": "pending",
   "created_at": "2026-12-17T09:14:42.103787Z",
   "analysis_method": "rules_v1",
-  "matching_available": false,
-  "similar": []
+  "matching_available": true,
+  "similar": [],
+  "address": null,
+  "updated_at": null,
+  "resolved_at": null,
+  "resolution_note": null,
+  "timeline": [
+    {
+      "status": "pending",
+      "at": "2026-12-17T09:14:42.103787Z",
+      "note": null
+    }
+  ],
+  "duplicate_count": 0
 }

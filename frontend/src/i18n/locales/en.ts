@@ -67,7 +67,7 @@ const en = {
     Police: 'Theft, harassment, nuisance, public safety.',
     unknown: 'Describe the problem and CivicPulse will suggest a department.',
   },
-  urgency: { Critical: 'Critical', High: 'High', Medium: 'Medium', Low: 'Low' },
+  urgency: { Unassessed: 'Unassessed', Critical: 'Critical', High: 'High', Medium: 'Medium', Low: 'Low' },
   status: { Submitted: 'Submitted', 'Under Review': 'Under review', Assigned: 'Assigned', 'In Progress': 'In progress', Resolved: 'Resolved', Closed: 'Closed' },
   landing: {
     eyebrow: 'Petition triage for citizen grievances',

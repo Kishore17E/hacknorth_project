@@ -14,7 +14,7 @@
 import type { Department, Petition, Recommendation, Urgency } from '../types/petition'
 import { isOpen, officialDepartment, officialUrgency } from './analytics'
 
-const rank: Record<Urgency, number> = { Critical: 0, High: 1, Medium: 2, Low: 3 }
+const rank: Record<Urgency, number> = { Critical: 0, High: 1, Medium: 2, Low: 3, Unassessed: 4 }
 const top = (ps: Petition[]) => ps.map(officialUrgency).sort((a, b) => rank[a] - rank[b])[0]
 
 const CLUSTER: Partial<Record<Department, { title: string; action: string; rule: string; min: number }>> = {

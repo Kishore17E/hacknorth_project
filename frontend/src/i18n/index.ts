@@ -9,7 +9,7 @@ import en from './locales/en'
  * says so when they are unavailable. English is always the fallback.
  */
 const KEY = 'civicpulse.lang'
-const loaders = import.meta.glob('./locales/*.ts')
+const loaders = import.meta.glob(['./locales/*.ts', '!./locales/en.ts'])
 
 function initial() {
   try {

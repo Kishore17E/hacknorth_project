@@ -21,7 +21,7 @@ export function useSpeechInput(locale: string, onText: (text: string) => void) {
   const [error, setError] = useState<string | null>(null)
   const rec = useRef<SpeechRecognitionLike | null>(null)
   const cb = useRef(onText)
-  cb.current = onText
+  useEffect(() => { cb.current = onText }, [onText])
 
   const stop = useCallback(() => rec.current?.stop(), [])
   const start = useCallback(() => {

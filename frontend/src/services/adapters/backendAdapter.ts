@@ -30,7 +30,8 @@ export function toUrgency(v: unknown): Urgency {
   if (s === 'critical' || s === 'urgent' || s === 'p0') return 'Critical'
   if (s === 'high' || s === 'p1') return 'High'
   if (s === 'low' || s === 'p3') return 'Low'
-  return 'Medium'
+  if (s === 'medium' || s === 'p2') return 'Medium'
+  return 'Unassessed'
 }
 
 export function toStatus(v: unknown): Status {

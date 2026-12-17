@@ -1,6 +1,6 @@
 # SQLite schema
 
-One petitions table for the first submission flow.
+The petitions table holds the latest state. Startup adds nullable address (TEXT) to older databases. The status_events table stores an integer primary key, petition_id referencing petitions.id, status, UTC timestamp at and optional note. Status and history writes share a transaction. The initial pending event derives from created_at.
 
 | Column | Type | Constraint |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ One petitions table for the first submission flow.
 | language | TEXT | Required |
 | locality | TEXT | Required, trimmed |
 | department | TEXT | Nullable for officer review |
-| urgency | TEXT | Required, contract enum |
+| urgency | TEXT | Required, including unassessed for manual review |
 | urgency_reason | TEXT | Required |
 | summary | TEXT | Required |
 | status | TEXT | Required, defaults to pending |

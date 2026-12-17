@@ -65,7 +65,7 @@ const hi = {
     Police: 'चोरी, उत्पीड़न, उपद्रव, सार्वजनिक सुरक्षा।',
     unknown: 'समस्या बताइए, CivicPulse विभाग सुझाएगा।',
   },
-  urgency: { Critical: 'अति गंभीर', High: 'उच्च', Medium: 'मध्यम', Low: 'निम्न' },
+  urgency: { Unassessed: 'मूल्यांकन बाकी', Critical: 'अति गंभीर', High: 'उच्च', Medium: 'मध्यम', Low: 'निम्न' },
   status: { Submitted: 'दर्ज', 'Under Review': 'समीक्षा में', Assigned: 'सौंपी गई', 'In Progress': 'कार्य जारी', Resolved: 'हल हो गई', Closed: 'बंद' },
   landing: {
     eyebrow: 'नागरिक शिकायतों के लिए याचिका ट्राइएज',

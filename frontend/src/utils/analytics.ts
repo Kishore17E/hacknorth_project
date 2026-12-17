@@ -10,7 +10,7 @@ export const officialUrgency = (p: Petition) => p.review?.urgency ?? p.urgency
 export const isOpen = (p: Petition) => p.status !== 'Resolved' && p.status !== 'Closed'
 
 const H = 3_600_000
-const urgencyRank: Record<Urgency, number> = { Critical: 0, High: 1, Medium: 2, Low: 3 }
+const urgencyRank: Record<Urgency, number> = { Critical: 0, High: 1, Medium: 2, Low: 3, Unassessed: 4 }
 
 export interface Filters {
   rangeDays?: number | null

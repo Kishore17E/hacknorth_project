@@ -1,3 +1,4 @@
+import { useMinuteClock } from '../../hooks/useMinuteClock'
 import clsx from 'clsx'
 import { AnimatePresence, motion } from 'framer-motion'
 import { AlarmClock, Bell, GitMerge, Siren } from 'lucide-react'
@@ -13,18 +14,19 @@ import { fmtRemaining, slaInfo } from '../../utils/sla'
 /** In-app alerts derived from the petitions currently loaded. Nothing here is invented. */
 export function useNotifications() {
   const { petitions } = usePetitions()
+  const now = useMinuteClock()
   return useMemo(() => {
     const out: { id: string; kind: 'critical' | 'overdue' | 'duplicate'; title: string; body: string; ref: string; at: string }[] = []
     for (const p of petitions) {
       if (!isOpen(p)) continue
-      const sla = slaInfo(p)
+      const sla = slaInfo(p, now)
       if (officialUrgency(p) === 'Critical') out.push({ id: `crit-${p.reference_code}`, kind: 'critical', title: 'Critical petition open', body: p.summary, ref: p.reference_code, at: p.created_at })
       if (sla.overdue) out.push({ id: `sla-${p.reference_code}`, kind: 'overdue', title: `Past demo SLA (${fmtRemaining(sla.remainingH)})`, body: p.summary, ref: p.reference_code, at: new Date(sla.due).toISOString() })
-      if ((p.duplicate_count ?? 0) >= 2 && Date.now() - new Date(p.created_at).getTime() < 72 * 3_600_000)
+      if ((p.duplicate_count ?? 0) >= 2 && now - new Date(p.created_at).getTime() < 72 * 3_600_000)
         out.push({ id: `dup-${p.reference_code}`, kind: 'duplicate', title: `${p.duplicate_count} similar petitions found`, body: p.summary, ref: p.reference_code, at: p.created_at })
     }
     return out.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40)
-  }, [petitions])
+  }, [petitions, now])
 }
 
 const ICON = { critical: Siren, overdue: AlarmClock, duplicate: GitMerge }

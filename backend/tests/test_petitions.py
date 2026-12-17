@@ -29,7 +29,7 @@ def test_persist_and_reload(tmp_path):
     assert p["text"] == sample["text"].strip() and p["locality"] == "Anna Nagar"
     assert p["department"] == "Water" and p["urgency"] == "high"
     assert p["status"] == "pending" and p["id"] == p["reference_code"] == "CP-0001"
-    assert not p["matching_available"] and p["similar"] == []
+    assert p["matching_available"] and p["similar"] == []
     assert call(db, "GET", "/" + p["id"]).json() == p
     assert call(db, "GET", "/CP-9999").status_code == 404
 
@@ -45,7 +45,7 @@ def test_react_v2(tmp_path):
     assert p["locality"] == "Demo Street" and p["longitude"] == 80.27
 
 
-@pytest.mark.parametrize("extra", [dict(text="  "), dict(locality=" "), dict(language="ta"),
+@pytest.mark.parametrize("extra", [dict(text="  "), dict(locality=" "), dict(language="invalid"),
     dict(status="resolved"), dict(department="Police"), dict(latitude=12),
     dict(latitude=92, longitude=0), dict(text="x"*5001)])
 def test_invalid_does_not_insert(tmp_path, extra):
@@ -59,3 +59,88 @@ def test_invalid_does_not_insert(tmp_path, extra):
     ("Garbage near a pothole", None)])
 def test_routing(text, expected):
     assert analyse(text)["department"] == expected
+
+
+def test_v3_list_and_status_history(tmp_path):
+    db = tmp_path / "demo.db"
+    assert call(db, "GET").json() == []
+    first = call(db, json=sample).json()
+    form = dict(text="Overflowing garbage bins", title="Waste collection",
+                language="en", department_hint=None, location_name="Test Town",
+                address="Demo street", latitude=13.0, longitude=80.0)
+    second = call(db, json=form).json()
+    assert second["address"] == form["address"]
+    assert call(db, "GET").json() == [second, first]
+    assert call(db, "GET", "?limit=1").json() == [second]
+    assert call(db, "GET", "?limit=0").status_code == 422
+    url = "/" + first["id"] + "/status"
+    for status in ("under_review", "assigned", "in_progress", "resolved"):
+        data = dict(status=status, note="  Demo update  ")
+        response = call(db, "PATCH", url, json=data)
+        assert response.status_code == 200
+        assert response.json()["status"] == status
+    saved = call(db, "GET", "/" + first["id"]).json()
+    assert saved["resolved_at"] == saved["updated_at"]
+    assert saved["resolution_note"] == "Demo update"
+    assert len(saved["timeline"]) == 5
+    assert call(db, "PATCH", url, json=data).json() == saved
+    reopened = call(db, "PATCH", url, json={"status": "submitted"}).json()
+    assert reopened["status"] == "pending" and reopened["resolved_at"] is None
+    assert call(db, "GET").json() == [second, reopened]
+
+
+def test_bad_update(tmp_path):
+    db = tmp_path / "demo.db"
+    original = call(db, json=sample).json()
+    for invalid in ({"status": "fake"}, {"status": "resolved", "urgency": "low"}):
+        assert call(db, "PATCH", "/CP-0001/status", json=invalid).status_code == 422
+    for code in ("CP-9999", "bad", "CP-00001"):
+        assert call(db, "PATCH", f"/{code}/status", json={"status": "resolved"}).status_code == 404
+    assert call(db, "GET").json() == [original]
+
+
+def test_manual_review(tmp_path):
+    data = dict(sample, language="ta", text="தண்ணீர் வரவில்லை", address=None)
+    result = call(tmp_path / "demo.db", json=data).json()
+    assert result["text"] == data["text"]
+    assert result["department"] is None and result["urgency"] == "unassessed"
+    assert result["analysis_method"] == "manual_review"
+
+
+def test_upgrade_existing_database(tmp_path):
+    import sqlite3
+
+    db = tmp_path / "demo.db"
+    original = call(db, json=sample).json()
+    with sqlite3.connect(db) as conn:
+        conn.execute("ALTER TABLE petitions DROP COLUMN address")
+        conn.execute("DROP TABLE status_events")
+    conn.close()
+    assert call(db, "GET").json() == [original]
+
+
+def test_local_duplicate_candidates(tmp_path):
+    db = tmp_path / "test.db"
+    first = call(db, json=sample).json()
+    call(db, json=sample | {"locality": "Other Town"})
+    call(db, json=sample | {"text": "A streetlight is flickering"})
+    second = call(db, json=sample | {"locality": "ANNA   NAGAR", "text": "No water supply for three days!"}).json()
+    matches = call(db, "GET", "/" + second["id"] + "/duplicates").json()
+    assert matches == second["similar"]
+    assert second["duplicate_count"] == len(matches) == 1
+    assert matches[0]["id"] == first["id"]
+    assert 0.55 <= matches[0]["similarity"] <= 1
+    assert call(db, "GET", "/CP-0001/duplicates").json() == []
+    assert call(db, "GET", "/CP-9999/duplicates").status_code == 404
+    assert call(db, "GET", "?limit=1").json()[0]["similar"] == matches
+
+
+def test_closed_preserves_resolution(tmp_path):
+    db = tmp_path / "demo.db"
+    call(db, json=sample)
+    url = "/CP-0001/status"
+    resolved = call(db, "PATCH", url, json={"status": "resolved", "note": "Fixed"}).json()
+    closed = call(db, "PATCH", url, json={"status": "closed"}).json()
+    assert closed["status"] == "closed"
+    assert closed["resolution_note"] == "Fixed"
+    assert closed["resolved_at"] == resolved["resolved_at"]

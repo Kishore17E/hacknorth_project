@@ -119,7 +119,7 @@ export function WorkloadStacked({ data, height = 260 }: { data: ({ department: D
         <YAxis {...AXIS} allowDecimals={false} />
         <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
         <Legend wrapperStyle={legendStyle} iconType="circle" iconSize={8} />
-        {(['Critical', 'High', 'Medium', 'Low'] as Urgency[]).map((u, i, arr) => (
+        {(['Critical', 'High', 'Medium', 'Low', 'Unassessed'] as Urgency[]).map((u, i, arr) => (
           <Bar isAnimationActive={false} key={u} dataKey={u} stackId="w" fill={URGENCY_META[u].color} maxBarSize={44} radius={i === arr.length - 1 ? [6, 6, 0, 0] : 0} />
         ))}
       </BarChart>

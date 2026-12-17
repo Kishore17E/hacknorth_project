@@ -1,3 +1,4 @@
+import { useMinuteClock } from '../../hooks/useMinuteClock'
 import clsx from 'clsx'
 import { ArrowUpRight, Flame, Layers, List, MapPin, Search, SlidersHorizontal, Thermometer, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
@@ -24,7 +25,7 @@ import { fmtDate, timeAgo } from '../../utils/format'
 import { DEPT_META, URGENCY_META } from '../../utils/meta'
 
 type Fly = { lat: number; lng: number; zoom: number; n: number }
-const WEIGHT: Record<Urgency, number> = { Critical: 1, High: 0.75, Medium: 0.5, Low: 0.3 }
+const WEIGHT: Record<Urgency, number> = { Critical: 1, High: 0.75, Medium: 0.5, Low: 0.3, Unassessed: 0 }
 
 function FlyTo({ target }: { target: Fly | null }) {
   const map = useMap()
@@ -87,8 +88,8 @@ export default function IntelligenceMap() {
   const [cluster, setCluster] = useState<Petition[] | null>(null)
   const [showFilters, setShowFilters] = useState(true)
 
+  const now = useMinuteClock()
   const filtered = useMemo(() => {
-    const now = Date.now()
     return petitions.filter((p) =>
       p.latitude != null &&
       (status === 'all' || (status === 'open' ? isOpen(p) : p.status === status)) &&
@@ -97,7 +98,7 @@ export default function IntelligenceMap() {
       (!range || now - new Date(p.created_at).getTime() <= range * 86_400_000) &&
       (!area || (p.location_name ?? '').startsWith(area)) &&
       (!category || p.category === category))
-  }, [petitions, depts, urgs, status, range, area, category])
+  }, [petitions, depts, urgs, status, range, area, category, now])
   const categories = useMemo(() => [...new Set(petitions.filter((p) => !depts.length || depts.includes(officialDepartment(p)!)).map((p) => p.category).filter((c): c is string => !!c))].sort(), [petitions, depts])
   const heat = useMemo(() => filtered.map((p) => [p.latitude!, p.longitude!, WEIGHT[officialUrgency(p)]] as [number, number, number]), [filtered])
   const byDept = useMemo(() => DEPARTMENTS.map((d) => ({ d, n: filtered.filter((p) => officialDepartment(p) === d).length })), [filtered])

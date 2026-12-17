@@ -13,6 +13,7 @@ export const DEPT_META: Record<Department, { icon: LucideIcon; color: string; bl
 export const URGENCY_META: Record<Urgency, { color: string; cls: string; rank: number }> = {
   Critical: { color: '#DC2626', cls: 'bg-crit/18 text-crit ring-crit/45', rank: 0 },
   High: { color: '#EA6A0C', cls: 'bg-high/18 text-high ring-high/45', rank: 1 },
+  Unassessed: { color: '#64748B', cls: 'bg-muted/10 text-muted ring-line', rank: 4 },
   Medium: { color: '#CA8A04', cls: 'bg-med/18 text-med ring-med/30', rank: 2 },
   Low: { color: '#6B7C74', cls: 'bg-low/15 text-low ring-low/45', rank: 3 },
 }

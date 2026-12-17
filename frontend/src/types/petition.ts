@@ -6,7 +6,7 @@
 export const DEPARTMENTS = ['Water', 'Roads', 'Electricity', 'Sanitation', 'Health', 'Police'] as const
 export type Department = (typeof DEPARTMENTS)[number]
 
-export const URGENCIES = ['Critical', 'High', 'Medium', 'Low'] as const
+export const URGENCIES = ['Critical', 'High', 'Medium', 'Low', 'Unassessed'] as const
 export type Urgency = (typeof URGENCIES)[number]
 
 export const STATUSES = ['Submitted', 'Under Review', 'Assigned', 'In Progress', 'Resolved', 'Closed'] as const

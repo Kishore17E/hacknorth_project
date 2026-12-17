@@ -6,11 +6,11 @@ CivicPulse helps officers triage citizen grievances and investigate repeated rep
 
 ## Initial review
 
-Use synthetic examples only. The frontend demo and FastAPI currently run independently.
+Use synthetic examples only. The app starts in **mock mode** with sample data so reviewers can explore the dashboard without a server. Changes in this mode reset on reload.
 
-- **React demo** — Explore citizen submission, tracking and the officer dashboard with mock data. The demo does not measure model performance.
-- **FastAPI** — Submit an English complaint and retrieve it by reference code. SQLite stores the record locally. Temporary rules suggest a department and explain urgency. The API returns a one-line extract.
-- **In progress** — The v3 form sends an address and supports additional languages, while the API accepts the documented English payload. Keep mock mode enabled. Trained classification, semantic matching and repeat-incident evaluation are pending.
+In **API mode**, FastAPI accepts complaints and SQLite stores them locally. Officers can list cases, look up a reference code and update status with a note. English keyword rules suggest one of six departments and explain the priority. Other supported languages go to manual review with urgency marked unassessed.
+
+The API compares each report with earlier reports in the same locality and language using character TF-IDF and cosine similarity. Similar wording can flag a candidate for review. Different wording can hide a real match. Trained classification, semantic embeddings and validated repeat-incident detection are still pending.
 
 ## Run the frontend demo
 
@@ -44,4 +44,14 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open [Swagger UI](http://127.0.0.1:8000/docs) or [check API health](http://127.0.0.1:8000/api/health). Expect HTTP 200 and `{"status":"ok"}`. Press Ctrl+C to stop. Keep the frontend in mock mode until the list and review routes are available.
+Open [Swagger UI](http://127.0.0.1:8000/docs) or [check API health](http://127.0.0.1:8000/api/health). Expect HTTP 200 and `{"status":"ok"}`. Press Ctrl+C to stop.
+
+## Try the live API from React
+
+Keep the API running. In a second terminal, run the frontend on http://localhost:5173. Under Settings, select FastAPI connection and use http://127.0.0.1:8000 in API mode. Alternatively, set VITE_DATA_MODE=api in frontend/.env before starting Vite. A saved browser setting takes precedence.
+
+1. Submit a synthetic English report such as “No water supply for three days” in Anna Nagar. Save its reference code.
+2. Submit the same complaint again with a punctuation change in the same locality. Check the second report for the earlier match.
+3. Set the status to In Progress. Reload the case and check the timeline.
+
+The API is an unauthenticated local prototype. Use only fictional addresses and notes. Officer overrides beyond status updates may be session-only. The mock dashboard is for demonstration and does not represent measured model performance.

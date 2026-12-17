@@ -84,7 +84,7 @@ export function HumanReviewPanel({ p, onSave, saving }: { p: Petition; onSave: (
         </Row>
         <Row label="Urgency" ai={<UrgencyBadge urgency={p.urgency} />} changed={urg !== officialUrg}>
           <select aria-label="Official urgency" className="field py-2" value={urg} onChange={(e) => setUrg(e.target.value as Urgency)}>
-            {URGENCIES.map((u) => <option key={u}>{u}</option>)}
+            {URGENCIES.map((u) => <option key={u} disabled={u === 'Unassessed'}>{u}</option>)}
           </select>
         </Row>
         <Row label="Status" ai={<StatusBadge status={p.status} />} changed={status !== p.status}>
