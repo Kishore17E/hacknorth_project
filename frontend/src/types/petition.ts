@@ -166,6 +166,7 @@ export interface Settings {
   demoDepartment: Department | null
   signedIn: boolean
   theme: ThemeMode
+  mapStyle: 'auto' | 'streets' | 'dark' | 'light'
   reduceMotion: boolean
   highContrast: boolean
   underlineLinks: boolean

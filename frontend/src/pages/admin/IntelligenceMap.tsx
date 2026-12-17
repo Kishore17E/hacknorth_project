@@ -9,6 +9,7 @@ import { BaseMap } from '../../components/maps/BaseMap'
 import { ClusteredMarkers } from '../../components/maps/ClusteredMarkers'
 import { HeatLayer } from '../../components/maps/HeatLayer'
 import { MapLegend } from '../../components/maps/MapLegend'
+import { MapStyleSwitch } from '../../components/maps/MapStyleSwitch'
 import { PetitionTable } from '../../components/petitions/PetitionTable'
 import { DemoTag, DepartmentBadge, StatusBadge, UrgencyBadge } from '../../components/ui/Badges'
 import { Segmented } from '../../components/ui/Segmented'
@@ -196,6 +197,7 @@ export default function IntelligenceMap() {
                   <button key={k} onClick={() => setLayers((s) => ({ ...s, [k]: !s[k] }))} aria-pressed={layers[k]} className={clsx('inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs', layers[k] ? 'bg-cyan/15 text-cyan' : 'text-muted hover:text-fg')}><Icon className="size-3.5" />{l}</button>
                 ))}
               </div>
+              <MapStyleSwitch />
               <button onClick={() => fly(CITY.lat, CITY.lng, CITY.zoom)} className="btn btn-ghost btn-sm bg-card shadow-lg"><Layers className="size-3.5" /> Reset view</button>
             </div>
           </div>

@@ -1,11 +1,12 @@
 import clsx from 'clsx'
-import { Bookmark, BookmarkPlus, ChevronLeft, ChevronRight, Download, Filter, GitMerge, LayoutGrid, List, Plus, RotateCw, Search, Trash2, X } from 'lucide-react'
+import { AlertOctagon, CheckCircle2, Hourglass, Inbox, Bookmark, BookmarkPlus, ChevronLeft, ChevronRight, Download, Filter, GitMerge, LayoutGrid, List, Plus, RotateCw, Search, Trash2, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '../../components/layout/PageHeader'
 import { PetitionCards, PetitionTable, type Sort, type SortKey } from '../../components/petitions/PetitionTable'
 import { DemoTag } from '../../components/ui/Badges'
 import { Segmented } from '../../components/ui/Segmented'
+import { Tabs } from '../../components/ui/Tabs'
 import { EmptyState, ErrorState, Skeleton } from '../../components/ui/States'
 import { usePetitions } from '../../context/PetitionsContext'
 import { useConfirm } from '../../context/ConfirmContext'
@@ -92,6 +93,17 @@ export default function Petitions() {
 
   const onSort = (k: SortKey) => set({ sort: k, dir: sort.key === k ? (sort.dir === 'asc' ? 'desc' : 'asc') : k === 'urgency' ? 'asc' : 'desc' })
   const activeFilters = ['search', 'department', 'urgency', 'status', 'from', 'to', 'duplicates', 'mine', 'area', 'category', 'bookmarked'].filter((k) => get(k))
+  type Quick = 'all' | 'critical' | 'pending' | 'dups' | 'resolved' | 'bookmarked'
+  const quickTab: Quick = get('bookmarked') ? 'bookmarked' : get('duplicates') ? 'dups' : get('urgency') === 'Critical' && !get('status') ? 'critical' : get('status') === 'open' && !get('urgency') ? 'pending' : get('status') === 'Resolved' ? 'resolved' : activeFilters.length ? ('custom' as Quick) : 'all'
+  const applyQuick = (q: Quick) => {
+    const keep = new URLSearchParams(view !== 'table' ? { view } : {})
+    if (q === 'critical') keep.set('urgency', 'Critical')
+    if (q === 'pending') keep.set('status', 'open')
+    if (q === 'dups') keep.set('duplicates', '1')
+    if (q === 'resolved') keep.set('status', 'Resolved')
+    if (q === 'bookmarked') keep.set('bookmarked', '1')
+    setParams(keep, { replace: true })
+  }
   const currentQuery = (() => { const q = new URLSearchParams(params); q.delete('page'); return q.toString() })()
 
   async function applyBulk() {
@@ -113,7 +125,7 @@ export default function Petitions() {
 
   return (
     <div>
-      <PageHeader eyebrow="Petition management" title="Petitions"
+      <PageHeader eyebrow="Grievance operations queue" title={`Petition management (${petitions.length})`}
         description={<>Search, filter and open any petition to review the AI analysis. {IS_MOCK && <DemoTag className="ml-1 align-middle" />}</>}
         actions={
           <>
@@ -122,6 +134,16 @@ export default function Petitions() {
           </>
         } />
 
+      <div className="mb-4">
+        <Tabs label="Quick views" value={quickTab} onChange={applyQuick} tabs={[
+          { id: 'all', label: 'All petitions', icon: Inbox, count: petitions.length },
+          { id: 'critical', label: 'Critical urgency', icon: AlertOctagon, count: petitions.filter((p) => officialUrgency(p) === 'Critical').length, tone: 'var(--cp-crit)' },
+          { id: 'pending', label: 'Pending', icon: Hourglass, count: petitions.filter(isOpen).length, tone: 'var(--cp-med)' },
+          { id: 'dups', label: 'With duplicate matches', icon: GitMerge, count: petitions.filter((p) => (p.duplicate_count ?? 0) > 0).length, tone: 'var(--cp-violet)' },
+          { id: 'resolved', label: 'Resolved', icon: CheckCircle2, count: petitions.filter((p) => p.status === 'Resolved').length, tone: 'var(--cp-ok)' },
+          { id: 'bookmarked', label: 'Bookmarked', icon: Bookmark, count: bookmarks.length, tone: 'var(--cp-gold)' },
+        ]} />
+      </div>
       <div className="panel overflow-hidden">
         {/* filter bar */}
         <div className="space-y-3 border-b border-line p-4">

@@ -11,17 +11,17 @@ export const DEPT_META: Record<Department, { icon: LucideIcon; color: string; bl
 }
 
 export const URGENCY_META: Record<Urgency, { color: string; cls: string; rank: number }> = {
-  Critical: { color: '#FF5D6C', cls: 'bg-crit/12 text-crit ring-crit/35', rank: 0 },
-  High: { color: '#FF9A4D', cls: 'bg-high/12 text-high ring-high/35', rank: 1 },
-  Medium: { color: '#F5C84C', cls: 'bg-med/12 text-med ring-med/30', rank: 2 },
-  Low: { color: '#7F92A8', cls: 'bg-low/15 text-low ring-low/35', rank: 3 },
+  Critical: { color: '#FF5D6C', cls: 'bg-crit/18 text-crit ring-crit/45', rank: 0 },
+  High: { color: '#FF9A4D', cls: 'bg-high/18 text-high ring-high/45', rank: 1 },
+  Medium: { color: '#F5C84C', cls: 'bg-med/18 text-med ring-med/30', rank: 2 },
+  Low: { color: '#7F92A8', cls: 'bg-low/15 text-low ring-low/45', rank: 3 },
 }
 
 export const STATUS_META: Record<Status, { color: string; cls: string }> = {
   Submitted: { color: '#92A4B8', cls: 'bg-tint/[0.06] text-muted ring-tint/15' },
-  'Under Review': { color: '#579BFF', cls: 'bg-azure/12 text-azure ring-azure/35' },
-  Assigned: { color: '#A78BFA', cls: 'bg-violet/12 text-violet ring-violet/35' },
-  'In Progress': { color: '#FFC857', cls: 'bg-gold/12 text-gold ring-gold/30' },
-  Resolved: { color: '#3DDC97', cls: 'bg-ok/12 text-ok ring-ok/35' },
+  'Under Review': { color: '#579BFF', cls: 'bg-azure/18 text-azure ring-azure/45' },
+  Assigned: { color: '#A78BFA', cls: 'bg-violet/18 text-violet ring-violet/45' },
+  'In Progress': { color: '#FFC857', cls: 'bg-gold/18 text-gold ring-gold/30' },
+  Resolved: { color: '#3DDC97', cls: 'bg-ok/18 text-ok ring-ok/45' },
   Closed: { color: '#64748B', cls: 'bg-tint/[0.08] text-dim ring-tint/20' },
 }

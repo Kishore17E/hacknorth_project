@@ -7,7 +7,23 @@ const legendStyle = { fontSize: 12, color: '#92A4B8' }
 const SHORT: Record<string, string> = { Electricity: 'Elec.', Sanitation: 'Sanit.' }
 const shortDept = (v: string) => SHORT[v] ?? v
 
-export function DepartmentBars({ data, onSelect, height = 260 }: { data: { department: Department; total: number; open: number }[]; onSelect?: (d: Department) => void; height?: number }) {
+export function DepartmentBars({ data, onSelect, height = 260, grouped }: { data: { department: Department; total: number; open: number; resolved?: number }[]; onSelect?: (d: Department) => void; height?: number; grouped?: boolean }) {
+  if (grouped) {
+    return (
+      <ResponsiveContainer width="100%" height={height}>
+        <BarChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }} barGap={3}>
+          <CartesianGrid {...GRID} />
+          <XAxis dataKey="department" {...AXIS} interval={0} tickFormatter={shortDept} />
+          <YAxis {...AXIS} allowDecimals={false} />
+          <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
+          <Legend wrapperStyle={legendStyle} iconType="circle" iconSize={8} />
+          <Bar isAnimationActive={false} dataKey="total" name="Total" fill="#579BFF" radius={[5, 5, 0, 0]} maxBarSize={22} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { department: Department }).department)} />
+          <Bar isAnimationActive={false} dataKey="resolved" name="Resolved" fill="#53E0D0" radius={[5, 5, 0, 0]} maxBarSize={22} />
+          <Bar isAnimationActive={false} dataKey="open" name="Open" fill="#FF7A59" radius={[5, 5, 0, 0]} maxBarSize={22} />
+        </BarChart>
+      </ResponsiveContainer>
+    )
+  }
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>

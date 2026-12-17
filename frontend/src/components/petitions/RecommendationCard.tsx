@@ -21,7 +21,10 @@ export function RecommendationCard({ r, decision, onDecide, compact, petitions }
           <Lightbulb className="size-3" />{r.source === 'backend' ? 'Backend model' : 'Rule-based'}
         </span>
       </div>
-      <h3 className="mt-3 font-semibold">{r.title}</h3>
+      <div className="mt-3 flex items-start justify-between gap-3">
+        <h3 className="font-semibold">{r.title}</h3>
+        {onDecide && <span className={clsx('shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase', !decision ? 'border-line-2 text-muted' : decision === 'approved' ? 'border-ok/40 text-ok' : decision === 'reviewed' ? 'border-azure/40 text-azure' : 'border-line text-dim')}>Status: {decision ?? 'pending'}</span>}
+      </div>
       {r.location_name && <p className="mt-0.5 flex items-center gap-1 text-xs text-muted"><MapPin className="size-3" />{r.location_name}</p>}
       <dl className="mt-3 space-y-2.5 text-sm">
         <div><dt className="kicker">Why</dt><dd className="mt-0.5 text-muted">{r.reason}</dd></div>
@@ -64,7 +67,7 @@ export function RecommendationCard({ r, decision, onDecide, compact, petitions }
               <>
                 <button onClick={() => onDecide('dismissed')} className="btn btn-quiet btn-sm">Dismiss</button>
                 <button onClick={() => onDecide('reviewed')} className="btn btn-ghost btn-sm"><Eye className="size-3.5" /> Mark reviewed</button>
-                <button onClick={() => onDecide('approved')} className="btn btn-ghost btn-sm hover:!border-ok/50 hover:!text-ok"><Check className="size-3.5" /> Approve</button>
+                <button onClick={() => onDecide('approved')} className="btn btn-ghost btn-sm hover:!border-ok/50 hover:!text-ok"><Check className="size-3.5" /> Approve plan</button>
               </>
             )}
           </div>

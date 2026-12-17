@@ -11,7 +11,9 @@ import { useConfirm } from '../../context/ConfirmContext'
 import { usePetitions } from '../../context/PetitionsContext'
 import { useSettings } from '../../context/SettingsContext'
 import { useToast } from '../../context/ToastContext'
-import { API_BASE_URL, DATA_MODE } from '../../services/config'
+import { API_BASE_URL, DATA_MODE, ENV_API_BASE_URL, HAS_OVERRIDE, saveConnection, testConnection } from '../../services/config'
+import { Database, FlaskConical, Loader2, RefreshCw, Wifi } from 'lucide-react'
+import { useEffect } from 'react'
 import { DEPARTMENTS } from '../../types/petition'
 import { DEPT_META } from '../../utils/meta'
 
@@ -34,6 +36,11 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 export default function SettingsPage() {
   const { settings, update, reset } = useSettings()
   const { i18n } = useTranslation()
+  const [url, setUrl] = useState(API_BASE_URL)
+  const [test, setTest] = useState<{ ok: boolean; detail: string; ms: number } | null>(null)
+  const [testing, setTesting] = useState(false)
+  useEffect(() => { if (window.location.hash === '#connection') document.getElementById('connection')?.scrollIntoView({ behavior: 'smooth' }) }, [])
+  const runTest = async () => { setTesting(true); setTest(await testConnection(url)); setTesting(false) }
   const { connection } = usePetitions()
   const toast = useToast()
   const confirm = useConfirm()
@@ -52,8 +59,34 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Preferences" title="Settings" description="Preferences are saved in this browser. They never change petition data."
+      <PageHeader eyebrow="Platform preferences & integration" title="Settings & FastAPI connection" description="Preferences are saved in this browser. They never change petition data."
         actions={<button className="btn btn-ghost btn-sm" onClick={async () => { if (await confirm({ title: 'Reset all preferences?', body: 'Profile, theme, notifications and dashboard preferences return to their defaults.', confirmLabel: 'Reset', danger: true })) { reset(); setProfile({ name: 'Demo Officer', role: 'Grievance Cell Officer', email: 'officer@demo.civicpulse' }); toast('info', 'Preferences reset') } }}><RotateCcw className="size-3.5" /> Reset to defaults</button>} />
+
+      <section id="connection" className="panel mb-6 scroll-mt-24 p-5 sm:p-6">
+        <div className="flex flex-wrap items-start gap-4">
+          <div className="grid size-11 place-items-center rounded-xl bg-cyan/10 text-cyan"><Database className="size-5" /></div>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-lg font-semibold">Data mode & FastAPI backend</h2>
+            <p className="text-sm text-muted">Switch between standalone demo mode and your teammate’s Python FastAPI server. Saved in this browser; the app reloads.</p>
+          </div>
+          <div className="flex gap-2">
+            <button onClick={() => DATA_MODE !== 'mock' && saveConnection({ mode: 'mock' })} aria-pressed={DATA_MODE === 'mock'} className={clsx('btn btn-sm', DATA_MODE === 'mock' ? 'border border-med/50 bg-med/15 text-med' : 'btn-ghost')}><FlaskConical className="size-3.5" /> Mock mode (demo)</button>
+            <button onClick={() => DATA_MODE !== 'api' && saveConnection({ mode: 'api', url })} aria-pressed={DATA_MODE === 'api'} className={clsx('btn btn-sm', DATA_MODE === 'api' ? 'border border-ok/50 bg-ok/15 text-ok' : 'btn-ghost')}><Wifi className="size-3.5" /> Live API mode</button>
+          </div>
+        </div>
+        <label htmlFor="apiurl" className="label mt-5">FastAPI base URL (VITE_API_BASE_URL)</label>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <input id="apiurl" className="field font-mono" value={url} onChange={(e) => { setUrl(e.target.value); setTest(null) }} placeholder="http://192.168.1.20:8000" />
+          <button onClick={() => saveConnection({ url: url.trim() })} disabled={!url.trim() || url.trim() === API_BASE_URL} className="btn btn-ghost">Save URL</button>
+          <button onClick={runTest} disabled={!url.trim() || testing} className="btn btn-primary">{testing ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}Test connection</button>
+        </div>
+        <div className="mt-3 rounded-xl border border-line bg-bg-2/60 px-4 py-3 text-sm">
+          <span className="text-muted">Status: </span>
+          <span className="font-medium">{DATA_MODE === 'mock' ? 'Running in standalone demo mode' : `Live API mode → ${API_BASE_URL} (${connection})`}</span>
+          {test && <p className={clsx('mt-1 text-xs', test.ok ? 'text-ok' : 'text-crit')}>{test.ok ? '✓ Reachable' : '✕ Not reachable'}: {test.detail} · {test.ms} ms</p>}
+          {HAS_OVERRIDE && <p className="mt-1 text-xs text-dim">Overriding .env (default {ENV_API_BASE_URL}). <button onClick={() => saveConnection(null)} className="text-cyan hover:underline">Reset to .env</button></p>}
+        </div>
+      </section>
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Panel title="User profile" icon={<User className="size-4 text-cyan" />}>
@@ -90,6 +123,7 @@ export default function SettingsPage() {
             </div>
           </Row>
           <p className="py-2 text-xs text-dim">Auto gives the citizen portal a light look and the command centre a dark one.</p>
+          <Row label="Map style"><Segmented label="Map style" value={settings.mapStyle} onChange={(v) => set('mapStyle', v, 'Map style updated')} options={[{ value: 'streets', label: 'Streets' }, { value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }, { value: 'auto', label: 'Auto' }]} /></Row>
         </Panel>
 
         <Panel title="Language" icon={<Languages className="size-4 text-cyan" />} subtitle="Interface language. Complaint text is always shown as the citizen wrote it.">

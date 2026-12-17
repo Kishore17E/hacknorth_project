@@ -26,6 +26,9 @@ const DemoLogin = lazy(() => import('./pages/public/DemoLogin'))
 const HelpCentre = lazy(() => import('./pages/public/HelpCentre'))
 const EvidenceCentre = lazy(() => import('./pages/admin/EvidenceCentre'))
 const Departments = lazy(() => import('./pages/admin/Departments'))
+const Emergency = lazy(() => import('./pages/admin/Emergency'))
+const PendingQueue = lazy(() => import('./pages/admin/PendingQueue'))
+const History = lazy(() => import('./pages/admin/History'))
 
 const Fallback = () => (
   <div className="mx-auto max-w-6xl space-y-4 p-6">
@@ -57,6 +60,9 @@ export default function App() {
                   </Route>
                   <Route path="admin" element={<AdminLayout />}>
                     <Route index element={<S><Dashboard /></S>} />
+                    <Route path="emergency" element={<S><Emergency /></S>} />
+                    <Route path="pending" element={<S><PendingQueue /></S>} />
+                    <Route path="history" element={<S><History /></S>} />
                     <Route path="petitions" element={<S><Petitions /></S>} />
                     <Route path="petitions/:ref" element={<S><PetitionDetail /></S>} />
                     <Route path="map" element={<S><IntelligenceMap /></S>} />
