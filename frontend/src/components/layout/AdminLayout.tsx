@@ -1,13 +1,12 @@
 import clsx from 'clsx'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Archive, BarChart3, Bookmark, Building2, ChevronDown, Clock, FilePlus2, FileText, FlaskConical, Hourglass, Images, LayoutDashboard, Lightbulb, LogOut, Map, Menu, Search, Settings, Siren, Wifi, X } from 'lucide-react'
+import { Archive, BarChart3, Building2, ChevronDown, FileText, FlaskConical, Home, Hourglass, Images, LayoutDashboard, Lightbulb, LogOut, Map, Search, Settings, Siren } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { usePetitions } from '../../context/PetitionsContext'
 import { useSettings } from '../../context/SettingsContext'
-import { useWorkspace } from '../../context/WorkspaceContext'
-import { API_BASE_URL, IS_MOCK } from '../../services/config'
+import { IS_MOCK } from '../../services/config'
 import { isOpen, officialUrgency } from '../../utils/analytics'
 import { CommandPalette } from '../common/CommandPalette'
 import { LanguageSelector, PartialTranslationNotice } from '../common/LanguageSelector'
@@ -18,90 +17,66 @@ import { Logo } from '../ui/Logo'
 import { ConnectionPill } from './ConnectionPill'
 
 type Badge = 'emergency' | 'pending' | 'total' | 'history'
-const NAV: { group: string; items: { to: string; key: string; icon: typeof FileText; end?: boolean; badge?: Badge }[] }[] = [
-  { group: 'Gov command', items: [
-    { to: '/admin', key: 'nav.dashboard', icon: LayoutDashboard, end: true },
-    { to: '/admin/emergency', key: 'nav.emergency', icon: Siren, badge: 'emergency' },
-    { to: '/admin/pending', key: 'nav.pending', icon: Hourglass, badge: 'pending' },
-    { to: '/admin/petitions', key: 'nav.petitions', icon: FileText, badge: 'total' },
-    { to: '/admin/history', key: 'nav.history', icon: Archive, badge: 'history' },
-    { to: '/admin/departments', key: 'nav.departments', icon: Building2 },
-  ] },
-  { group: 'Intelligence', items: [
-    { to: '/admin/map', key: 'nav.map', icon: Map },
-    { to: '/admin/analytics', key: 'nav.analytics', icon: BarChart3 },
-    { to: '/admin/recommendations', key: 'nav.insights', icon: Lightbulb },
-    { to: '/admin/evidence', key: 'nav.evidence', icon: Images },
-  ] },
-  { group: 'Citizen portal', items: [
-    { to: '/submit', key: 'nav.submitPetition', icon: FilePlus2 },
-    { to: '/track', key: 'nav.trackStatus', icon: Search },
-  ] },
+const TABS: { to: string; key: string; icon: typeof FileText; end?: boolean; badge?: Badge }[] = [
+  { to: '/admin', key: 'nav.dashboard', icon: LayoutDashboard, end: true },
+  { to: '/admin/emergency', key: 'nav.emergency', icon: Siren, badge: 'emergency' },
+  { to: '/admin/pending', key: 'nav.pending', icon: Hourglass, badge: 'pending' },
+  { to: '/admin/petitions', key: 'nav.petitions', icon: FileText, badge: 'total' },
+  { to: '/admin/history', key: 'nav.history', icon: Archive, badge: 'history' },
+  { to: '/admin/map', key: 'nav.map', icon: Map },
+  { to: '/admin/recommendations', key: 'nav.insights', icon: Lightbulb },
+  { to: '/admin/analytics', key: 'nav.analytics', icon: BarChart3 },
+  { to: '/admin/departments', key: 'nav.departments', icon: Building2 },
+  { to: '/admin/evidence', key: 'nav.evidence', icon: Images },
+  { to: '/admin/settings', key: 'nav.settings', icon: Settings },
 ]
 
-function Sidebar({ onNav }: { onNav?: () => void }) {
+function TabBar() {
   const { t } = useTranslation()
   const { petitions } = usePetitions()
   const { settings } = useSettings()
-  const { bookmarks, recent } = useWorkspace()
-  const openCritical = petitions.filter((p) => isOpen(p) && officialUrgency(p) === 'Critical').length
+  const { pathname } = useLocation()
+  const navRef = useRef<HTMLElement>(null)
   const counts: Record<Badge, number> = {
-    emergency: openCritical,
+    emergency: petitions.filter((p) => isOpen(p) && officialUrgency(p) === 'Critical').length,
     pending: petitions.filter((p) => p.status === 'Submitted' || p.status === 'Under Review').length,
     total: petitions.length,
     history: petitions.filter((p) => !isOpen(p)).length,
   }
-  const shortcuts = [...new Set([...bookmarks.slice(0, 3), ...recent.slice(0, 3)])].slice(0, 5)
+  useEffect(() => {
+    navRef.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [pathname])
   return (
-    <div className="flex h-full flex-col overflow-y-auto border-r border-line bg-card/80 px-3 py-4 backdrop-blur-xl">
-      <Link to="/" className="px-2" onClick={onNav}><Logo /><span className="mt-1 block pl-[42px] text-[10px] tracking-wide text-dim">CODENOVA · HackNorth PS 1.3</span></Link>
-      {NAV.map((g) => (
-        <div key={g.group}>
-          <p className="kicker mt-7 mb-2 px-3">{g.group}</p>
-          <nav className="flex flex-col gap-0.5" aria-label={g.group}>
-            {g.items.map(({ to, key, icon: Icon, end, badge }) => (
-              <NavLink key={to} to={to} end={end} onClick={onNav}
-                className={({ isActive }) => clsx('relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors', isActive ? 'bg-cyan/10 font-medium text-fg' : 'text-muted hover:bg-tint/[0.05] hover:text-fg')}>
-                {({ isActive }) => (
-                  <>
-                    {isActive && <motion.span layoutId="nav-active" className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-cyan" />}
-                    <Icon className={clsx('size-4 shrink-0', isActive && 'text-cyan')} />
-                    <span className="truncate">{t(key)}</span>
-                    {badge && counts[badge] > 0 && (badge !== 'emergency' || settings.notifyCritical) && (
-                      <span className={clsx('ml-auto rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold', badge === 'emergency' ? 'animate-pulse bg-crit text-white' : badge === 'pending' ? 'bg-med/20 text-med' : 'bg-tint/10 text-muted')}>{counts[badge]}</span>
-                    )}
-                  </>
-                )}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
-      ))}
-      {shortcuts.length > 0 && (
-        <div>
-          <p className="kicker mt-7 mb-2 px-3">Bookmarks & recent</p>
-          <ul className="space-y-0.5">
-            {shortcuts.map((r) => (
-              <li key={r}>
-                <NavLink to={`/admin/petitions/${r}`} onClick={onNav} className={({ isActive }) => clsx('flex items-center gap-2 rounded-lg px-3 py-1.5 font-mono text-xs', isActive ? 'text-cyan' : 'text-muted hover:text-fg')}>
-                  {bookmarks.includes(r) ? <Bookmark className="size-3.5 fill-current" /> : <Clock className="size-3.5" />}{r}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <div className="mt-auto space-y-1 pt-6">
-        <NavLink to="/admin/settings" onClick={onNav} className={({ isActive }) => clsx('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm', isActive ? 'bg-cyan/10 text-fg' : 'text-muted hover:bg-tint/[0.05] hover:text-fg')}><Settings className="size-4" /> {t('nav.settings')}</NavLink>
-        <div className={clsx('mt-2 rounded-xl border p-3 text-[11px] leading-relaxed', IS_MOCK ? 'border-med/30 bg-med/[0.08]' : 'border-ok/30 bg-ok/[0.08]')}>
-          <div className="flex items-center gap-2">
-            {IS_MOCK ? <FlaskConical className="size-3.5 text-med" /> : <Wifi className="size-3.5 text-ok" />}
-            <span className="font-semibold text-fg">{IS_MOCK ? 'Demo mode' : 'Live API'}</span>
-            <Link to="/admin/settings#connection" onClick={onNav} className="ml-auto font-medium text-cyan hover:underline">Switch</Link>
-          </div>
-          <p className="mt-1 text-muted">{IS_MOCK ? `Synthetic dataset (${petitions.length} petitions). No real personal data.` : API_BASE_URL}</p>
-        </div>
+    <div className="border-t border-line bg-bg-2/85">
+      <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-4 px-4 sm:px-6">
+        <nav ref={navRef} className="-mx-1 flex items-center gap-1 overflow-x-auto px-1 py-1.5 [scrollbar-width:none]" aria-label="Government command workspace">
+          {TABS.map(({ to, key, icon: Icon, end, badge }) => (
+            <NavLink key={to} to={to} end={end}
+              className={({ isActive }) => clsx('inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold whitespace-nowrap transition', isActive ? 'bg-cyan text-on-accent shadow-sm' : 'text-muted hover:bg-card hover:text-fg')}>
+              {({ isActive }) => (
+                <>
+                  <Icon className="size-3.5 shrink-0" />
+                  <span>{t(key)}</span>
+                  {badge && counts[badge] > 0 && (badge !== 'emergency' || settings.notifyCritical) && (
+                    <span className={clsx('rounded-md px-1.5 py-0.5 font-mono text-[10px]', badge === 'emergency' ? (isActive ? 'bg-white/25' : 'animate-pulse bg-crit text-white') : isActive ? 'bg-black/20' : 'bg-tint/[0.08]')}>{counts[badge]}</span>
+                  )}
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+        <span className="hidden shrink-0 text-[11px] text-dim 2xl:inline">AI outputs are decision-support suggestions. Official routing requires officer review.</span>
       </div>
+    </div>
+  )
+}
+
+function PortalSwitch() {
+  const { t } = useTranslation()
+  return (
+    <div className="hidden shrink-0 items-center rounded-xl border border-line bg-bg-2 p-1 text-xs font-medium lg:inline-flex">
+      <Link to="/" className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-dim transition hover:text-fg"><Home className="size-3.5" />{t('nav.citizenPortal')}</Link>
+      <span className="rounded-lg bg-cyan px-2.5 py-1 font-semibold text-on-accent shadow-sm">Gov Command</span>
     </div>
   )
 }
@@ -120,8 +95,8 @@ function ProfileMenu() {
   const roleLabel = settings.demoRole === 'admin' ? 'Administrator' : `${settings.demoDepartment ?? ''} officer`
   return (
     <div className="relative" ref={ref}>
-      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="menu" className="flex items-center gap-2 rounded-xl px-1.5 py-1 hover:bg-tint/5">
-        <span className="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-cyan to-azure text-xs font-semibold text-on-accent">{initials}</span>
+      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="menu" className="flex items-center gap-2 rounded-xl border border-line bg-bg-2 px-2 py-1 transition hover:border-cyan/40">
+        <span className="grid size-7 place-items-center rounded-full bg-cyan text-xs font-semibold text-on-accent">{initials}</span>
         <span className="hidden text-left leading-tight xl:block">
           <span className="block text-sm font-medium">{settings.name}</span>
           <span className="block text-[11px] text-dim">{roleLabel} · demo</span>
@@ -146,7 +121,6 @@ export function AdminLayout() {
   const { pathname } = useLocation()
   const { connection } = usePetitions()
   const { settings } = useSettings()
-  const [drawer, setDrawer] = useState(false)
   const [palette, setPalette] = useState(false)
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -162,47 +136,40 @@ export function AdminLayout() {
   if (!settings.signedIn) return <Navigate to={`/login?next=${encodeURIComponent(pathname)}`} replace />
 
   return (
-    <div className="min-h-screen lg:pl-64">
+    <div className="min-h-screen">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[2000] focus:rounded-lg focus:bg-card focus:px-3 focus:py-2">{t('common.skipToContent')}</a>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 lg:block"><Sidebar /></aside>
-      <AnimatePresence>
-        {drawer && (
-          <motion.div className="fixed inset-0 z-[1200] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="absolute inset-0 bg-black/50" onClick={() => setDrawer(false)} />
-            <motion.aside initial={{ x: -280 }} animate={{ x: 0 }} exit={{ x: -280 }} transition={{ type: 'spring', damping: 30, stiffness: 300 }} className="absolute inset-y-0 left-0 w-64 bg-card">
-              <Sidebar onNav={() => setDrawer(false)} />
-              <button onClick={() => setDrawer(false)} className="absolute top-5 right-3 text-dim" aria-label={t('common.close')}><X className="size-5" /></button>
-            </motion.aside>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <header className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-[1000] border-b border-line bg-card">
         <OfflineBanner />
-        <div className="flex h-16 items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
-          <button className="btn btn-quiet p-2 lg:hidden" onClick={() => setDrawer(true)} aria-label={t('common.menu')}><Menu className="size-5" /></button>
-          <button onClick={() => setPalette(true)} className="field flex h-10 max-w-md flex-1 items-center gap-2 py-0 text-left text-dim" aria-label={t('common.search')}>
+        {IS_MOCK && (
+          <div className="border-b border-line bg-bg-2 px-4 py-1 text-[11px] text-dim sm:px-6">
+            <div className="mx-auto flex max-w-[1480px] items-center gap-2">
+              <FlaskConical className="size-3.5 shrink-0 text-gold" />
+              <span className="truncate"><span className="font-semibold text-gold">DEMO MODE</span> · Synthetic dataset and illustrative evidence · Not connected to municipal servers</span>
+              <Link to="/admin/settings#connection" className="ml-auto shrink-0 font-semibold text-cyan hover:underline">Switch to Live API mode</Link>
+            </div>
+          </div>
+        )}
+        <div className="mx-auto flex h-16 max-w-[1480px] items-center gap-3 px-4 sm:px-6">
+          <Link to="/" className="shrink-0" aria-label={t('common.appName')}><span className="sm:hidden"><Logo compact /></span><span className="hidden sm:block"><Logo tagline /></span></Link>
+          <PortalSwitch />
+          <button onClick={() => setPalette(true)} className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-xl border border-line bg-bg-2 px-3 text-left text-xs text-dim transition hover:border-cyan/40 md:max-w-xs xl:max-w-sm" aria-label={t('common.search')}>
             <Search className="size-4 shrink-0" /><span className="hidden truncate sm:inline">{t('nav.searchPlaceholder')}</span>
             <kbd className="ml-auto hidden rounded border border-line-2 px-1.5 font-mono text-[10px] md:inline">Ctrl K</kbd>
           </button>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            <ConnectionPill connection={connection} />
+            <span className="hidden sm:block"><ConnectionPill connection={connection} /></span>
             <span className="hidden md:block"><LanguageSelector compact /></span>
             <ThemeToggle />
             <NotificationCenter />
             <ProfileMenu />
           </div>
         </div>
-        {IS_MOCK && (
-          <div className="border-t border-med/15 bg-med/[0.06] px-4 py-1.5 text-[11px] text-med sm:px-6 lg:px-8">
-            <span className="font-semibold">DEMO MODE</span> · Synthetic dataset and illustrative evidence · Not connected to municipal servers <span className="hidden xl:inline">· AI outputs are decision-support suggestions; official routing requires officer review.</span>
-          </div>
-        )}
+        <TabBar />
         <PartialTranslationNotice />
       </header>
       <CommandPalette open={palette} onClose={() => setPalette(false)} />
 
-      <main id="main" className="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <main id="main" className="px-4 py-6 sm:px-6 lg:py-8">
         <AnimatePresence mode="wait">
           <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="mx-auto max-w-[1480px]">
             <Outlet />

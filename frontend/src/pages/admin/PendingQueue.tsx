@@ -52,7 +52,7 @@ export default function PendingQueue() {
 
       <Tabs label="Queue stages" value={tab} onChange={setTab} tabs={[
         { id: 'Submitted', label: 'Awaiting triage', icon: Inbox, count: counts.Submitted, tone: '#92A4B8' },
-        { id: 'Under Review', label: 'Under review', icon: ClipboardList, count: counts['Under Review'], tone: '#579BFF' },
+        { id: 'Under Review', label: 'Under review', icon: ClipboardList, count: counts['Under Review'], tone: '#D08A2C' },
         { id: 'Assigned', label: 'Assigned', icon: UserCheck, count: counts.Assigned, tone: '#A78BFA' },
         { id: 'In Progress', label: 'In progress', icon: Hammer, count: counts['In Progress'], tone: '#FFC857' },
       ]} />

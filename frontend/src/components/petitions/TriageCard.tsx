@@ -35,7 +35,7 @@ export function TriageCard({ p, actions, i = 0, compact }: { p: Petition; action
         <span className={clsx('inline-flex items-center gap-1 font-medium', sla.overdue ? 'text-crit' : sla.nearing ? 'text-high' : 'text-muted')}>{sla.overdue && <TriangleAlert className="size-3" />}SLA {fmtRemaining(sla.remainingH)}</span>
         {(p.duplicate_count ?? 0) > 0 && <span className="inline-flex items-center gap-1 text-violet"><GitMerge className="size-3" />{p.duplicate_count} similar</span>}
         {(p.evidence?.length ?? 0) > 0 && <span className="inline-flex items-center gap-1"><ImageIcon className="size-3" />{p.evidence!.length}</span>}
-        {p.language && p.language !== 'en' && <span className="rounded bg-azure/15 px-1.5 font-mono text-[10px] text-azure uppercase">{p.language}</span>}
+        {p.language && p.language !== 'en' && <span className="rounded bg-info/15 px-1.5 font-mono text-[10px] text-info uppercase">{p.language}</span>}
         <span className={clsx('inline-flex items-center gap-1', p.assignee ? 'text-muted' : 'text-high')}><UserPlus className="size-3" />{p.assignee ?? 'Unassigned'}</span>
       </div>
       {actions && (

@@ -50,7 +50,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-[1600] flex items-start justify-center p-4 pt-[12vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <div className="absolute inset-0 bg-[#02070e]/60 backdrop-blur-sm" onClick={onClose} />
+          <div className="absolute inset-0 bg-[#0d1210]/60 backdrop-blur-sm" onClick={onClose} />
           <motion.div role="dialog" aria-label="Search" initial={{ y: -10, scale: 0.98 }} animate={{ y: 0, scale: 1 }} className="panel-solid relative w-full max-w-xl overflow-hidden shadow-2xl">
             <div className="flex items-center gap-3 border-b border-line px-4">
               <Search className="size-4 text-dim" />

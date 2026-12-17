@@ -42,7 +42,7 @@ export default function Recommendations() {
           { label: 'Active recommendations', value: all.length, icon: Lightbulb, color: 'text-med' },
           { label: 'Critical priority', value: all.filter((r) => r.priority === 'Critical').length, icon: ShieldQuestion, color: 'text-crit' },
           { label: 'Approved this session', value: approved, icon: CheckCircle2, color: 'text-ok' },
-          { label: 'Reviewed this session', value: reviewed, icon: Eye, color: 'text-azure' },
+          { label: 'Reviewed this session', value: reviewed, icon: Eye, color: 'text-info' },
           { label: 'Dismissed this session', value: dismissed, icon: XCircle, color: 'text-muted' },
         ].map((s) => (
           <div key={s.label} className="panel flex items-center gap-3 p-4">

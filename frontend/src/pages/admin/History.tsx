@@ -80,7 +80,7 @@ export default function History() {
         {loading && !petitions.length ? [0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28 rounded-2xl" />) : (
           <>
             <StatCard label="Resolved / closed" value={done.length} icon={CheckCircle2} color="#3DDC97" hint={`${Math.round((done.length / (petitions.length || 1)) * 100)}% of all petitions`} />
-            <StatCard label="Avg. days to resolve" value={Math.round(avg * 10) / 10} icon={Timer} color="#579BFF" hint="Submission → resolution" />
+            <StatCard label="Avg. days to resolve" value={Math.round(avg * 10) / 10} icon={Timer} color="#D08A2C" hint="Submission → resolution" />
             <StatCard label="Closed (confirmed)" value={done.filter((p) => p.status === 'Closed').length} icon={Lock} color="#A78BFA" hint="Petitioner confirmed the fix" />
             <StatCard label={`Fastest: ${perf[0]?.department ?? '—'}`} value={perf[0]?.avgDays ?? 0} icon={Trophy} color="#FFC857" hint="Average days to resolve" />
           </>

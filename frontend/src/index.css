@@ -31,59 +31,64 @@
   --color-med: var(--cp-med);
   --color-low: var(--cp-low);
   --color-ok: var(--cp-ok);
+  --color-info: var(--cp-info);
 
   --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
 }
 
 :root,
-[data-theme="dark"] {
-  --cp-bg: #071222;
-  --cp-bg-2: #0b1a2f;
-  --cp-card: #0f223b;
-  --cp-card-2: #14304f;
-  --cp-line: rgba(146, 164, 184, 0.14);
-  --cp-line-2: rgba(146, 164, 184, 0.24);
-  --cp-fg: #f1f5fa;
-  --cp-muted: #92a4b8;
-  --cp-dim: #6f84a0;
-  --cp-tint: #ffffff;
-  --cp-accent: #53e0d0;
-  --cp-on-accent: #04121c;
-  --cp-azure: #579bff;
-  --cp-violet: #b9a2ff;
-  --cp-gold: #ffc857;
-  --cp-crit: #ff5d6c;
-  --cp-high: #ff9a4d;
-  --cp-med: #f5c84c;
-  --cp-low: #9aabbf;
-  --cp-ok: #3ddc97;
-  --cp-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.6);
-  color-scheme: dark;
+[data-theme="light"] {
+  /* Civic cream + forest green (light, default) */
+  --cp-bg: #f6f5f0;
+  --cp-bg-2: #eceae2;
+  --cp-card: #ffffff;
+  --cp-card-2: #f4f2eb;
+  --cp-line: rgba(20, 30, 26, 0.11);
+  --cp-line-2: rgba(20, 30, 26, 0.19);
+  --cp-fg: #141e1a;
+  --cp-muted: #3f4d47;
+  --cp-dim: #5c6b64;
+  --cp-tint: #141e1a;
+  --cp-accent: #0f4c3a;
+  --cp-on-accent: #ffffff;
+  --cp-azure: #c26d1f;
+  --cp-violet: #6d4bb5;
+  --cp-gold: #b45309;
+  --cp-crit: #c62828;
+  --cp-high: #c2570c;
+  --cp-med: #a16207;
+  --cp-low: #5c6b64;
+  --cp-ok: #15803d;
+  --cp-info: #1d6fb8;
+  --cp-shadow: 0 1px 2px rgba(20, 30, 26, 0.05);
+  color-scheme: light;
 }
 
-[data-theme="light"] {
-  --cp-bg: #f4f6fa;
-  --cp-bg-2: #eef2f7;
-  --cp-card: #ffffff;
-  --cp-card-2: #f6f8fb;
-  --cp-line: rgba(15, 23, 42, 0.08);
-  --cp-line-2: rgba(15, 23, 42, 0.15);
-  --cp-fg: #0f172a;
-  --cp-muted: #475569;
-  --cp-dim: #5f6b7d;
-  --cp-tint: #0f172a;
-  --cp-accent: #0d8a80;
-  --cp-on-accent: #ffffff;
-  --cp-azure: #2563eb;
-  --cp-violet: #7c3aed;
-  --cp-gold: #a16207;
-  --cp-crit: #dc2626;
-  --cp-high: #c2410c;
-  --cp-med: #a16207;
-  --cp-low: #5f6b7d;
-  --cp-ok: #047857;
-  --cp-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.18);
-  color-scheme: light;
+[data-theme="dark"] {
+  /* Deep green-black + emerald */
+  --cp-bg: #0d1210;
+  --cp-bg-2: #141b18;
+  --cp-card: #19221e;
+  --cp-card-2: #222e29;
+  --cp-line: rgba(226, 232, 229, 0.1);
+  --cp-line-2: rgba(226, 232, 229, 0.18);
+  --cp-fg: #f2f5f3;
+  --cp-muted: #c2cec8;
+  --cp-dim: #8e9e96;
+  --cp-tint: #ffffff;
+  --cp-accent: #34d399;
+  --cp-on-accent: #081c15;
+  --cp-azure: #f59e0b;
+  --cp-violet: #b9a2ff;
+  --cp-gold: #fbbf24;
+  --cp-crit: #f87171;
+  --cp-high: #fb923c;
+  --cp-med: #facc15;
+  --cp-low: #9aaba3;
+  --cp-ok: #4ade80;
+  --cp-info: #60a5fa;
+  --cp-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  color-scheme: dark;
 }
 
 /* Accessibility: high contrast strengthens secondary text and borders */
@@ -120,9 +125,8 @@ body {
   @apply bg-bg font-sans text-fg antialiased;
   overflow-x: clip;
   background-image:
-    radial-gradient(1200px 600px at -10% -10%, color-mix(in srgb, var(--cp-accent) 9%, transparent), transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, color-mix(in srgb, var(--cp-azure) 9%, transparent), transparent 60%),
-    radial-gradient(800px 600px at 50% 120%, color-mix(in srgb, var(--cp-violet) 6%, transparent), transparent 60%);
+    radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--cp-accent) 6%, transparent), transparent 42%),
+    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--cp-azure) 6%, transparent), transparent 38%);
   background-attachment: fixed;
   font-feature-settings: "cv11", "ss01";
 }
@@ -152,9 +156,8 @@ h3,
 
 @layer components {
   .panel {
-    @apply rounded-2xl border border-line bg-card/80 backdrop-blur-sm;
+    @apply rounded-2xl border border-line bg-card;
     box-shadow: var(--cp-shadow);
-    background-image: linear-gradient(180deg, color-mix(in srgb, var(--cp-tint) 3%, transparent), transparent 40%);
   }
   .panel-solid {
     @apply rounded-2xl border border-line bg-card;
@@ -164,12 +167,10 @@ h3,
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-all duration-150 select-none disabled:cursor-not-allowed disabled:opacity-45;
   }
   .btn-primary {
-    @apply text-on-accent hover:brightness-110 active:scale-[0.98];
-    background: linear-gradient(135deg, var(--cp-accent), color-mix(in srgb, var(--cp-accent) 55%, var(--cp-azure)));
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--cp-accent) 45%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--cp-accent) 60%, transparent);
+    @apply bg-cyan font-semibold text-on-accent shadow-sm hover:brightness-110 active:scale-[0.98];
   }
   .btn-ghost {
-    @apply border border-line-2 bg-card/60 text-fg hover:border-cyan/50 hover:bg-tint/[0.05];
+    @apply border border-line-2 bg-card text-fg hover:border-cyan/50 hover:bg-bg-2;
   }
   .btn-quiet {
     @apply text-muted hover:bg-tint/[0.06] hover:text-fg;
@@ -181,11 +182,11 @@ h3,
     @apply rounded-lg px-3 py-1.5 text-xs;
   }
   .field {
-    @apply w-full rounded-xl border border-line-2 bg-bg-2/80 px-3.5 py-2.5 text-sm text-fg transition-colors placeholder:text-dim hover:border-tint/25 focus:border-cyan/70 focus:ring-2 focus:ring-cyan/15 focus:outline-none;
+    @apply w-full rounded-xl border border-line-2 bg-bg-2/70 px-3.5 py-2.5 text-sm text-fg transition-colors placeholder:text-dim hover:border-tint/25 focus:border-cyan/70 focus:ring-2 focus:ring-cyan/15 focus:outline-none;
   }
   select.field {
     @apply appearance-none bg-no-repeat pr-9;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2392A4B8' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235C6B64' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-position: right 0.8rem center;
   }
   select.field option {
@@ -203,8 +204,8 @@ h3,
   }
   .grid-bg {
     background-image:
-      linear-gradient(rgba(146, 164, 184, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(146, 164, 184, 0.05) 1px, transparent 1px);
+      linear-gradient(color-mix(in srgb, var(--cp-dim) 8%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--cp-dim) 8%, transparent) 1px, transparent 1px);
     background-size: 44px 44px;
   }
   .text-gradient {
@@ -234,12 +235,12 @@ h3,
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(146, 164, 184, 0.12), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cp-dim) 14%, transparent), transparent);
   animation: shimmer 1.4s infinite;
 }
 
 /* ------------------------------------------------------------------ */
-/* Leaflet, dark                                                       */
+/* Leaflet                                                       */
 /* ------------------------------------------------------------------ */
 .leaflet-container {
   background: var(--cp-bg-2);
@@ -248,7 +249,7 @@ h3,
 .leaflet-control-zoom a {
   background: var(--cp-card) !important;
   color: var(--cp-fg) !important;
-  border-color: rgba(146, 164, 184, 0.2) !important;
+  border-color: var(--cp-line-2) !important;
 }
 .leaflet-control-attribution {
   background: color-mix(in srgb, var(--cp-bg) 80%, transparent) !important;
@@ -263,7 +264,7 @@ h3,
   background: var(--cp-card);
   color: var(--cp-fg);
   border: 1px solid var(--cp-line-2);
-  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
 }
 .leaflet-popup-content-wrapper {
   border-radius: 14px;
@@ -296,4 +297,4 @@ html:not([lang="en"]) .kicker {
   content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; border-radius: 16px 16px 0 0;
   background: linear-gradient(90deg, var(--accent, var(--cp-accent)), color-mix(in srgb, var(--accent, var(--cp-accent)) 30%, transparent));
 }
-.tab-active { background: linear-gradient(135deg, color-mix(in srgb, var(--cp-accent) 22%, transparent), color-mix(in srgb, var(--cp-azure) 14%, transparent)); }
+.tab-active { background: var(--cp-accent); color: var(--cp-on-accent); }

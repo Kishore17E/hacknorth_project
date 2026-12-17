@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { FilePlus2, FlaskConical, Home, LayoutDashboard, LifeBuoy, Menu, Search, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
@@ -16,10 +16,10 @@ export function PublicLayout() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const links = [
-    { to: '/', label: t('nav.home'), end: true },
-    { to: '/submit', label: t('nav.report') },
-    { to: '/track', label: t('nav.track') },
-    { to: '/help', label: t('nav.help') },
+    { to: '/', label: t('nav.home'), end: true, icon: Home },
+    { to: '/submit', label: t('nav.report'), icon: FilePlus2 },
+    { to: '/track', label: t('nav.track'), icon: Search },
+    { to: '/help', label: t('nav.help'), icon: LifeBuoy },
   ]
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -35,21 +35,33 @@ export function PublicLayout() {
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[2000] focus:rounded-lg focus:bg-card focus:px-3 focus:py-2">{t('common.skipToContent')}</a>
       <OfflineBanner />
-      <header className={clsx('sticky top-0 z-[1000] transition-colors', scrolled ? 'border-b border-line bg-bg/85 backdrop-blur-xl' : 'bg-transparent')}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-          <Link to="/" aria-label={t('common.appName')}><Logo /></Link>
-          <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Main">
+      {IS_MOCK && (
+        <div className="border-b border-line bg-bg-2 px-4 py-1 text-[11px] text-dim sm:px-6">
+          <div className="mx-auto flex max-w-7xl items-center gap-2">
+            <FlaskConical className="size-3.5 shrink-0 text-gold" />
+            <span className="truncate"><span className="font-semibold text-gold">DEMO MODE</span> · Synthetic dataset · Not connected to live municipal servers</span>
+            <Link to="/admin/settings#connection" className="ml-auto hidden shrink-0 font-semibold text-cyan hover:underline sm:inline">Switch to Live API mode</Link>
+          </div>
+        </div>
+      )}
+      <header className={clsx('sticky top-0 z-[1000] border-b transition-colors', scrolled ? 'border-line bg-card/95 backdrop-blur-xl' : 'border-transparent bg-card/70')}>
+        <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-3 px-4 sm:px-6">
+          <Link to="/" aria-label={t('common.appName')} className="shrink-0"><Logo tagline /></Link>
+          <div className="ml-2 hidden shrink-0 items-center rounded-xl border border-line bg-bg-2 p-1 text-xs font-medium xl:inline-flex">
+            <span className="rounded-lg bg-card px-2.5 py-1 font-semibold text-fg shadow-sm">{t('nav.citizenPortal')}</span>
+            <Link to="/admin" className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-dim transition hover:text-fg"><LayoutDashboard className="size-3.5" />Gov Command</Link>
+          </div>
+          <nav className="mx-auto hidden items-center gap-1 rounded-xl border border-line bg-bg-2 p-1 lg:flex" aria-label="Main">
             {links.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.end} className={({ isActive }) => clsx('rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors', isActive ? 'bg-tint/[0.06] font-medium text-fg' : 'text-muted hover:text-fg')}>
-                {l.label}
+              <NavLink key={l.to} to={l.to} end={l.end} className={({ isActive }) => clsx('inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm whitespace-nowrap transition', isActive ? 'bg-cyan font-semibold text-on-accent shadow-sm' : 'text-muted hover:bg-card hover:text-fg')}>
+                <l.icon className="size-4" />{l.label}
               </NavLink>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-2">
-            {IS_MOCK && <span className="hidden rounded-full border border-med/30 bg-med/10 px-2.5 py-1 font-mono text-[10px] tracking-wide text-med uppercase xl:inline">{t('common.demoMode')}</span>}
+          <div className="ml-auto flex items-center gap-2 lg:ml-0">
             <LanguageSelector />
             <ThemeToggle />
-            <Link to="/login" className="btn btn-ghost btn-sm hidden whitespace-nowrap sm:inline-flex">{t('common.officialLogin')}</Link>
+            <Link to="/admin" className="btn btn-primary btn-sm hidden whitespace-nowrap sm:inline-flex xl:hidden">Gov Command</Link>
             <button className="btn btn-quiet p-2 lg:hidden" onClick={() => setOpen((o) => !o)} aria-label={t('common.menu')} aria-expanded={open}>
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -59,7 +71,7 @@ export function PublicLayout() {
           {open && (
             <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-line bg-card lg:hidden">
               <div className="flex flex-col p-3">
-                {[...links, { to: '/login', label: t('common.officialLogin'), end: false }].map((l) => (
+                {[...links, { to: '/admin', label: 'Gov Command', end: false, icon: LayoutDashboard }].map((l) => (
                   <NavLink key={l.to} to={l.to} end={l.end} className={({ isActive }) => clsx('rounded-lg px-3 py-2.5 text-sm', isActive ? 'bg-tint/5 text-fg' : 'text-muted')}>{l.label}</NavLink>
                 ))}
               </div>

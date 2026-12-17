@@ -23,7 +23,7 @@ export function RecommendationCard({ r, decision, onDecide, compact, petitions }
       </div>
       <div className="mt-3 flex items-start justify-between gap-3">
         <h3 className="font-semibold">{r.title}</h3>
-        {onDecide && <span className={clsx('shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase', !decision ? 'border-line-2 text-muted' : decision === 'approved' ? 'border-ok/40 text-ok' : decision === 'reviewed' ? 'border-azure/40 text-azure' : 'border-line text-dim')}>Status: {decision ?? 'pending'}</span>}
+        {onDecide && <span className={clsx('shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase', !decision ? 'border-line-2 text-muted' : decision === 'approved' ? 'border-ok/40 text-ok' : decision === 'reviewed' ? 'border-info/40 text-info' : 'border-line text-dim')}>Status: {decision ?? 'pending'}</span>}
       </div>
       {r.location_name && <p className="mt-0.5 flex items-center gap-1 text-xs text-muted"><MapPin className="size-3" />{r.location_name}</p>}
       <dl className="mt-3 space-y-2.5 text-sm">
@@ -60,7 +60,7 @@ export function RecommendationCard({ r, decision, onDecide, compact, petitions }
         {onDecide && (
           <div className="ml-auto flex flex-wrap gap-2">
             {decision ? (
-              <span className={clsx('inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs', decision === 'approved' ? 'bg-ok/10 text-ok' : decision === 'reviewed' ? 'bg-azure/10 text-azure' : 'bg-tint/5 text-muted')}>
+              <span className={clsx('inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs', decision === 'approved' ? 'bg-ok/10 text-ok' : decision === 'reviewed' ? 'bg-info/10 text-info' : 'bg-tint/5 text-muted')}>
                 {decision === 'approved' ? <><Check className="size-3.5" /> Approved for action</> : decision === 'reviewed' ? <><Eye className="size-3.5" /> Reviewed</> : <><X className="size-3.5" /> Dismissed</>}
               </span>
             ) : (

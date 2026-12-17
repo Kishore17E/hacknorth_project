@@ -84,7 +84,7 @@ export default function Dashboard() {
           const m = DEPT_META[d]
           return (
             <button key={d} onClick={() => toggleDept(d)} aria-pressed={on}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${on ? 'border-transparent text-[#04121c]' : 'border-line-2 text-muted hover:text-fg'}`}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${on ? 'border-transparent text-white' : 'border-line-2 text-muted hover:text-fg'}`}
               style={on ? { background: m.color } : undefined}>
               <m.icon className="size-3" />{d}
             </button>
@@ -121,8 +121,8 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
         {firstLoad ? Array.from({ length: 7 }, (_, i) => <Skeleton key={i} className="h-[104px] rounded-2xl" />) : (
           <>
-            <StatCard i={0} label="Total petitions" value={o.total} icon={FileText} color="#579BFF" onClick={() => go('')} hint={range ? `Last ${range} days` : 'All time'} />
-            <StatCard i={1} label="New (24h)" value={o.fresh} icon={Sparkles} color="#53E0D0" onClick={() => go('sort=created_at')} hint="Submitted in the last day" />
+            <StatCard i={0} label="Total petitions" value={o.total} icon={FileText} color="#D08A2C" onClick={() => go('')} hint={range ? `Last ${range} days` : 'All time'} />
+            <StatCard i={1} label="New (24h)" value={o.fresh} icon={Sparkles} color="#2E9E75" onClick={() => go('sort=created_at')} hint="Submitted in the last day" />
             <StatCard i={2} label="Critical & high" value={o.critical + o.high} icon={AlertOctagon} color="#FF5D6C" onClick={() => go('urgency=Critical&status=open')} hint={`${o.critical} critical open`} />
             <StatCard i={3} label="Pending" value={o.pending} icon={Clock} color="#F5C84C" onClick={() => go('status=open')} hint="Not yet resolved" />
             <StatCard i={4} label="In progress" value={o.inProgress} icon={Hammer} color="#A78BFA" onClick={() => go('status=In%20Progress')} hint="Field work under way" />
