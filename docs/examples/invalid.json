@@ -1,0 +1,12 @@
+{
+  "detail": [
+    {
+      "loc": [
+        "body",
+        "text"
+      ],
+      "msg": "Complaint text must not be blank.",
+      "type": "value_error"
+    }
+  ]
+}

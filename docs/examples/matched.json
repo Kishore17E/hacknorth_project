@@ -1,0 +1,21 @@
+{
+  "id": "CP-0101",
+  "text": "There has been no water supply in our street for three days.",
+  "department": "Water",
+  "urgency": "high",
+  "urgency_reason": "The reported water outage has lasted three days.",
+  "summary": "Residents report a three-day water supply disruption.",
+  "locality": "Anna Nagar",
+  "status": "pending",
+  "language": "en",
+  "created_at": "2026-12-17T09:39:00Z",
+  "similar": [
+    {
+      "id": "CP-0095",
+      "summary": "Water supply interruption in Anna Nagar.",
+      "locality": "Anna Nagar",
+      "similarity": 0.91,
+      "status": "pending"
+    }
+  ]
+}
