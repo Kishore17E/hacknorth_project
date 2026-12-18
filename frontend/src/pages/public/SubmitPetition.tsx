@@ -238,14 +238,12 @@ export default function SubmitPetition() {
 
   return (
     <div className="relative">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-cyan/[0.07] to-transparent" />
       <div className="relative mx-auto max-w-4xl px-4 pt-8 pb-20 sm:px-6">
-        <p className="eyebrow">{t('submit.eyebrow')}</p>
         <h1 className="mt-1.5 text-3xl font-semibold sm:text-4xl">{t('submit.title')}</h1>
         {draft && !result && (
-          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/35 bg-gold/[0.08] px-4 py-3 text-sm" role="status">
+          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-[10px] border border-gold/35 bg-gold/[0.08] px-4 py-3 text-sm" role="status">
             <Save className="size-4 shrink-0 text-gold" />
-            <span className="min-w-0 flex-1"><span className="font-medium">{t('submit.draftFound')}</span> <span className="text-muted">“{(draft.f.title || draft.f.text).slice(0, 60)}” · {timeAgo(draft.at)}</span><span className="block text-xs text-dim">{t('submit.draftNote')}</span></span>
+            <span className="min-w-0 flex-1"><span className="font-medium">{t('submit.draftFound')}</span> <span className="text-muted">“{(draft.f.title || draft.f.text).slice(0, 60)}”, {timeAgo(draft.at)}</span><span className="block text-xs text-dim">{t('submit.draftNote')}</span></span>
             <button type="button" onClick={restoreDraft} className="btn btn-primary btn-sm">{t('submit.draftRestore')}</button>
             <button type="button" onClick={() => { clearDraft(); setDraft(null) }} className="btn btn-ghost btn-sm">{t('submit.draftDiscard')}</button>
           </div>
@@ -267,8 +265,8 @@ export default function SubmitPetition() {
                     const on = f.dept === d
                     return (
                       <button key={d} type="button" role="radio" aria-checked={on} onClick={() => set('dept', d)}
-                        className={clsx('group flex items-start gap-3 rounded-2xl border p-4 text-left transition-all', on ? 'border-cyan bg-cyan/[0.07] shadow-sm' : 'border-line-2 hover:border-cyan/40 hover:bg-tint/[0.02]')}>
-                        <span className="grid size-11 shrink-0 place-items-center rounded-xl transition-transform group-hover:scale-105" style={{ background: `${m.color}1f`, color: m.color }}><m.icon className="size-5" /></span>
+                        className={clsx('group flex items-start gap-3 rounded-[10px] border p-4 text-left transition-all', on ? 'border-cyan bg-cyan/[0.07] shadow-sm' : 'border-line-2 hover:border-cyan/40 hover:bg-tint/[0.02]')}>
+                        <span className="grid size-11 shrink-0 place-items-center rounded-lg transition-transform group-hover:scale-105" style={{ background: `${m.color}1f`, color: m.color }}><m.icon className="size-5" /></span>
                         <span className="min-w-0">
                           <span className="flex items-center gap-2 font-semibold">{t(`dept.${d}`)}{on && <Check className="size-4 text-cyan" />}</span>
                           <span className="mt-0.5 block text-xs leading-snug text-muted">{t(`deptBlurb.${d}`)}</span>
@@ -292,7 +290,7 @@ export default function SubmitPetition() {
                   <div>
                     <label htmlFor="lang" className="label flex items-center gap-1.5"><Globe className="size-3.5" />{t('submit.langLabel')}</label>
                     <select id="lang" className="field" value={f.language} onChange={(e) => set('language', e.target.value)}>
-                      {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native} · {l.english}</option>)}
+                      {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native} ({l.english})</option>)}
                     </select>
                   </div>
                 </div>
@@ -355,7 +353,7 @@ export default function SubmitPetition() {
                     </ul>
                     <button type="button" onClick={searchOsm} disabled={!locQuery.trim() || osmBusy} className="btn btn-ghost btn-sm w-full">{osmBusy ? <Loader2 className="size-3.5 animate-spin" /> : <Globe className="size-3.5" />}{t('submit.searchOsm')}</button>
                     {osm && (
-                      <ul className="space-y-0.5 rounded-xl border border-line p-1">
+                      <ul className="space-y-0.5 rounded-lg border border-line p-1">
                         {osm.length ? osm.map((r) => (
                           <li key={r.name}><button type="button" onClick={() => pick(r.name.split(',').slice(0, 3).join(','), r.lat, r.lng, false)} className="w-full rounded-lg px-3 py-1.5 text-left text-xs text-muted hover:bg-tint/5 hover:text-fg">{r.name}</button></li>
                         )) : <li className="px-3 py-2 text-xs text-dim">No OpenStreetMap results.</li>}
@@ -395,7 +393,7 @@ export default function SubmitPetition() {
             {step === 4 && (
               <div className="panel p-5 sm:p-7">
                 <h2 className="text-lg font-semibold">{t('submit.reviewTitle')}</h2>
-                <dl className="mt-5 divide-y divide-line rounded-xl border border-line">
+                <dl className="mt-5 divide-y divide-line rounded-lg border border-line">
                   {[
                     { k: t('submit.steps.type'), v: f.dept ? t(`dept.${f.dept}`) : '—', s: 0 },
                     { k: t('submit.titleLabel'), v: f.title, s: 1 },
@@ -424,7 +422,7 @@ export default function SubmitPetition() {
                     <div className="mt-1 h-1.5 rounded-full bg-tint/10"><div className="h-full rounded-full bg-cyan transition-all" style={{ width: `${progress}%` }} /></div>
                   </div>
                 )}
-                {error && <p className="mt-4 rounded-xl border border-crit/30 bg-crit/10 px-4 py-3 text-sm text-crit">{error}</p>}
+                {error && <p className="mt-4 rounded-lg border border-crit/30 bg-crit/10 px-4 py-3 text-sm text-crit">{error}</p>}
               </div>
             )}
 
@@ -455,21 +453,15 @@ function Success({ p, matches, uploadNote, onReset }: { p: Petition; matches: Du
   const copy = () => navigator.clipboard?.writeText(p.reference_code).then(() => toast('success', p.reference_code), () => toast('info', p.reference_code))
   return (
     <div className="space-y-5">
-      <div className="panel relative overflow-hidden p-6 text-center sm:p-8">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,color-mix(in_srgb,var(--cp-ok)_18%,transparent),transparent_60%)]" />
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 16 }} className="relative mx-auto grid size-16 place-items-center rounded-full bg-ok/15 ring-1 ring-ok/40">
-          <motion.svg viewBox="0 0 24 24" className="size-8 text-ok" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-            <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.25, duration: 0.45 }} />
-          </motion.svg>
-        </motion.div>
-        <h2 className="relative mt-4 text-2xl font-semibold">{t('submit.successTitle')}</h2>
-        <p className="relative mt-1 text-muted">{t('submit.successLead')}</p>
-        <div className="relative mt-4 inline-flex items-center gap-3 rounded-xl border border-line-2 bg-bg-2 px-4 py-2.5">
-          <span className="font-mono text-xl font-medium tracking-wider text-cyan" data-testid="ref">{p.reference_code}</span>
-          <button onClick={copy} className="text-dim hover:text-fg" aria-label={t('common.copy')}><Copy className="size-4" /></button>
+      <div className="panel border-t-[3px] border-t-fg p-6 sm:p-8">
+        <p className="flex items-center gap-2 text-[15px] font-semibold text-ok"><CheckCircle2 className="size-5" />{t('submit.successTitle')}</p>
+        <p className="mt-1 text-muted">{t('submit.successLead')}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span className="ref-mark font-display text-[40px] leading-tight" data-testid="ref">{p.reference_code}</span>
+          <button onClick={copy} className="btn btn-ghost btn-sm"><Copy className="size-4" />{t('common.copy')}</button>
+          <StatusBadge status={p.status} />
         </div>
-        <div className="relative mt-3 flex justify-center"><StatusBadge status={p.status} /></div>
-        {uploadNote && <p className="relative mx-auto mt-4 max-w-md rounded-xl border border-med/30 bg-med/10 px-4 py-2 text-xs text-med">{uploadNote}</p>}
+        {uploadNote && <p className="mt-4 max-w-md rounded-lg border border-med/30 bg-med/10 px-4 py-2 text-[13px] text-med">{uploadNote}</p>}
       </div>
 
       <div className="panel p-5 sm:p-6">
@@ -479,13 +471,13 @@ function Success({ p, matches, uploadNote, onReset }: { p: Petition; matches: Du
           {p.simulated && <DemoTag label="Demo simulation" title="Keyword rules running in the browser in demo mode, not the CivicPulse AI model." />}
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-line bg-bg-2/50 p-3.5">
+          <div className="rounded-lg border border-line bg-bg-2/50 p-3.5">
             <p className="text-xs text-dim">{t('track.department')}</p>
             <div className="mt-1.5">{p.department ? <DepartmentBadge department={p.department} /> : <span className="text-sm text-muted">{t('submit.notClassified')}</span>}</div>
             {p.department_confidence != null && <p className="mt-1 text-xs text-muted">{pct(p.department_confidence)} confidence</p>}
           </div>
-          <div className="rounded-xl border border-line bg-bg-2/50 p-3.5"><p className="text-xs text-dim">{t('track.urgency')}</p><div className="mt-1.5"><UrgencyBadge urgency={p.urgency} /></div></div>
-          <div className="rounded-xl border border-line bg-bg-2/50 p-3.5"><p className="text-xs text-dim">{t('track.location')}</p><p className="mt-1.5 text-sm">{p.location_name}</p></div>
+          <div className="rounded-lg border border-line bg-bg-2/50 p-3.5"><p className="text-xs text-dim">{t('track.urgency')}</p><div className="mt-1.5"><UrgencyBadge urgency={p.urgency} /></div></div>
+          <div className="rounded-lg border border-line bg-bg-2/50 p-3.5"><p className="text-xs text-dim">{t('track.location')}</p><p className="mt-1.5 text-sm">{p.location_name}</p></div>
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div><p className="text-xs text-dim">Summary</p><p className="mt-1 text-sm font-medium" dir="auto">{p.summary}</p></div>
@@ -494,7 +486,7 @@ function Success({ p, matches, uploadNote, onReset }: { p: Petition; matches: Du
         {(p.evidence?.length ?? 0) > 0 && (
           <div className="mt-4 flex flex-wrap gap-2">{p.evidence!.filter((e) => e.kind === 'image').map((e) => <img key={e.id} src={e.url} alt={e.file_name} className="size-16 rounded-lg object-cover ring-1 ring-line" />)}</div>
         )}
-        <div className="mt-5 rounded-xl border border-line bg-bg-2/50 p-4">
+        <div className="mt-5 rounded-lg border border-line bg-bg-2/50 p-4">
           <p className="flex items-center gap-2 text-sm font-medium"><GitMerge className="size-4 text-cyan" /> {t('submit.similarTitle')}</p>
           {matches == null ? (
             <p className="mt-2 flex items-center gap-2 text-sm text-muted"><Loader2 className="size-3.5 animate-spin" />{t('common.loading')}</p>

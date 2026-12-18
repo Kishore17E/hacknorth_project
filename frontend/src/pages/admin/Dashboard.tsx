@@ -78,7 +78,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={scopedDepartment ? `Triage overview · ${scopedDepartment}` : "Triage overview"}
+        title={scopedDepartment ? `Triage overview, ${scopedDepartment}` : "Triage overview"}
         description={IS_MOCK && <DemoTag />}
         actions={
           <>
@@ -113,7 +113,7 @@ export default function Dashboard() {
 
       {/* KPIs */}
       <div data-tour="kpis" className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-        {firstLoad ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-[112px] rounded-2xl" />) : (
+        {firstLoad ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-[112px] rounded-[10px]" />) : (
           <>
             <StatCard i={0} label="Total petitions" value={o.total} icon={FileText} color="var(--cp-accent)" onClick={() => go('')} hint={IS_MOCK ? 'Synthetic demo dataset' : range ? `Last ${range} days` : 'All time'} />
             <StatCard i={1} label="New" value={submittedCount} icon={Sparkles} color="#D97706" onClick={() => go('status=Submitted')} hint="Awaiting initial review" />
@@ -136,7 +136,7 @@ export default function Dashboard() {
             <details key={p.reference_code} className="desk-row">
               <summary>
                 <span className={`float-right ml-2 text-xs font-semibold ${officialUrgency(p) === 'Critical' ? 'text-crit' : 'text-high'}`}>{officialUrgency(p)}</span>
-                <strong>{p.reference_code}</strong> · {officialDepartment(p) ?? 'Awaiting routing'}{p.location_name && ' · ' + p.location_name.split(',')[0]}
+                <strong className="tabular-nums">{p.reference_code}</strong> {officialDepartment(p) ?? 'Awaiting routing'}{p.location_name && ', ' + p.location_name.split(',')[0]}
                 <span className="mt-1 block truncate text-muted" dir="auto">{p.summary}</span>
               </summary>
               <TriageCard p={p} actions={actions} compact />
@@ -148,7 +148,7 @@ export default function Dashboard() {
       )}
       </div>
       {/* volume */}
-      <Panel title="Petition Volume Over Time" subtitle={`Submitted vs resolved, ${range ? `last ${range} days` : 'last 60 days'}`}>
+      <Panel title="Petitions over time" subtitle={`Submitted vs resolved, ${range ? `last ${range} days` : 'last 60 days'}`}>
         {firstLoad ? <Skeleton className="h-[280px]" /> : <TrendArea data={timeSeries(ps, days, days > 45 ? 'week' : 'day')} />}
       </Panel>
 
@@ -162,7 +162,7 @@ export default function Dashboard() {
             { icon: UserPlus, n: attention.unassigned.length, t: 'unassigned high-priority', cta: 'Assign now', q: 'status=open&urgency=Critical', tone: 'text-high bg-high/10 border-high/30' },
             { icon: Timer, n: attention.nearing.length, t: 'nearing SLA breach', cta: 'Review now', q: 'status=open&sort=urgency', tone: 'text-med bg-med/10 border-med/30' },
           ].map((c) => (
-            <div key={c.t} className={`flex items-center gap-3 rounded-2xl border px-4 py-3 ${c.tone}`}>
+            <div key={c.t} className={`flex items-center gap-3 rounded-[10px] border px-4 py-3 ${c.tone}`}>
               <c.icon className="size-5 shrink-0" />
               <p className="min-w-0 flex-1 text-sm text-fg"><span className="font-display text-lg font-bold tabular-nums">{c.n}</span> {c.t}</p>
               <button onClick={() => go(c.q)} disabled={!c.n} className="btn btn-ghost btn-sm">{c.cta}</button>
@@ -187,10 +187,10 @@ export default function Dashboard() {
         </Panel>
         <Panel title="Latest Triage Activity" icon={<Activity className="size-4 text-cyan" />} bodyClass="max-h-[300px] space-y-2 overflow-auto p-4">
           {activity.slice(0, 8).map((a, i) => (
-            <Link key={i} to={`/admin/petitions/${a.p.reference_code}`} className="flex items-start gap-3 rounded-xl border border-line bg-bg-2/50 px-3 py-2.5 text-sm transition hover:border-cyan/40">
+            <Link key={i} to={`/admin/petitions/${a.p.reference_code}`} className="flex items-start gap-3 rounded-lg border border-line bg-bg-2/50 px-3 py-2.5 text-sm transition hover:border-cyan/40">
               <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: STATUS_META[a.status].color }} />
               <span className="min-w-0 flex-1">
-                <span className="block">{a.status === 'Submitted' ? `New ${officialDepartment(a.p) ?? ''} petition in ${a.p.location_name?.split(',')[0]}` : a.status === 'Assigned' ? `${a.p.reference_code} assigned${a.p.assignee ? ` to ${a.p.assignee}` : ''}` : `${a.p.reference_code} moved to ${a.status}`}{(a.p.duplicate_count ?? 0) > 1 && a.status === 'Submitted' ? ` · ${a.p.duplicate_count} similar linked` : ''}</span>
+                <span className="block">{a.status === 'Submitted' ? `New ${officialDepartment(a.p) ?? ''} petition in ${a.p.location_name?.split(',')[0]}` : a.status === 'Assigned' ? `${a.p.reference_code} assigned${a.p.assignee ? ` to ${a.p.assignee}` : ''}` : `${a.p.reference_code} moved to ${a.status}`}{(a.p.duplicate_count ?? 0) > 1 && a.status === 'Submitted' ? `, ${a.p.duplicate_count} similar linked` : ''}</span>
                 <span className="mt-0.5 block text-[11px] text-dim">{timeAgo(a.at)}</span>
               </span>
             </Link>
@@ -232,7 +232,7 @@ export default function Dashboard() {
         <Panel title="Department performance" subtitle="Computed from petitions in the selected range" bodyClass="p-0">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[520px] text-sm">
-              <thead><tr className="border-b border-line text-left text-[11px] tracking-wider text-dim uppercase"><th className="px-5 py-3 font-medium">Department</th><th className="px-3 py-3 font-medium">Total</th><th className="px-3 py-3 font-medium">Open</th><th className="px-3 py-3 font-medium">Resolved</th><th className="px-5 py-3 font-medium">Avg. days</th></tr></thead>
+              <thead><tr className="border-b border-line text-left text-[13px] text-dim"><th className="px-5 py-3 font-medium">Department</th><th className="px-3 py-3 font-medium">Total</th><th className="px-3 py-3 font-medium">Open</th><th className="px-3 py-3 font-medium">Resolved</th><th className="px-5 py-3 font-medium">Avg. days</th></tr></thead>
               <tbody className="divide-y divide-line">
                 {perf.map((r) => {
                   const m = DEPT_META[r.department]

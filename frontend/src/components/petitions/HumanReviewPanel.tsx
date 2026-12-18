@@ -12,7 +12,7 @@ function Row({ label, ai, children, changed }: { label: string; ai: ReactNode; c
       <span className="text-xs text-dim">{label}</span>
       <span className="flex items-center gap-2 text-sm"><Bot className="size-3.5 shrink-0 text-dim sm:hidden" />{ai}</span>
       <ArrowRight className="hidden size-3.5 text-dim sm:block" />
-      <div className={clsx('col-span-2 rounded-xl sm:col-span-1', changed && 'ring-1 ring-cyan/40')}>{children}</div>
+      <div className={clsx('col-span-2 rounded-lg sm:col-span-1', changed && 'ring-1 ring-cyan/40')}>{children}</div>
     </div>
   )
 }
@@ -67,13 +67,13 @@ export function HumanReviewPanel({ p, onSave, saving }: { p: Petition; onSave: (
 
   return (
     <section className="panel overflow-hidden">
-      <header className="flex items-center gap-2 border-b border-line bg-gradient-to-r from-cyan/[0.08] to-transparent px-5 py-3.5">
+      <header className="flex items-center gap-2 border-b border-line px-5 py-3.5">
         <ShieldCheck className="size-4 text-cyan" />
         <h2 className="text-[15px] font-semibold">Officer review</h2>
         {p.review?.reviewed_at ? <span className="ml-auto inline-flex items-center gap-1 text-[11px] text-ok"><UserCheck className="size-3.5" /> Reviewed {fmtDateTime(p.review.reviewed_at)}</span> : <span className="ml-auto text-[11px] text-med">Awaiting review</span>}
       </header>
       <div className="p-5">
-        <div className="mb-1 hidden grid-cols-[100px_1fr_auto_1fr] gap-3 text-[10px] tracking-wider text-dim uppercase sm:grid">
+        <div className="mb-1 hidden grid-cols-[100px_1fr_auto_1fr] gap-3 text-[13px] font-medium text-dim sm:grid">
           <span /><span className="flex items-center gap-1"><Bot className="size-3" /> AI suggestion</span><span /><span className="flex items-center gap-1"><UserCheck className="size-3" /> Official decision</span>
         </div>
         <Row label="Department" ai={<DepartmentBadge department={p.department} muted />} changed={!!dept && dept !== officialDept}>
@@ -118,9 +118,9 @@ export function HumanReviewPanel({ p, onSave, saving }: { p: Petition; onSave: (
             <p className="kicker mb-2">Internal notes</p>
             <ul className="space-y-2.5">
               {[...p.notes!].reverse().map((n, i) => (
-                <li key={i} className="rounded-xl bg-bg-2/60 p-3 text-sm">
+                <li key={i} className="rounded-lg bg-bg-2/60 p-3 text-sm">
                   <p>{n.text}</p>
-                  <p className="mt-1 text-[11px] text-dim">{n.author} · {fmtDateTime(n.at)}</p>
+                  <p className="mt-1 text-[11px] text-dim">{n.author}, {fmtDateTime(n.at)}</p>
                 </li>
               ))}
             </ul>

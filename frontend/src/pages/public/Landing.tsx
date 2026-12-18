@@ -1,82 +1,149 @@
-import { ArrowRight, ArrowUpRight, BrainCircuit, GitMerge, MapPin, Search, Send, UserCheck } from 'lucide-react'
-import { useMemo } from 'react'
+import { ChevronRight, Search } from 'lucide-react'
+import { useMemo, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
-import { CityScene } from '../../components/landing/CityScene'
+import { Link, useNavigate } from 'react-router-dom'
 import { TourButton } from '../../components/tour/DemoTour'
-import { BaseMap } from '../../components/maps/BaseMap'
-import { ClusteredMarkers } from '../../components/maps/ClusteredMarkers'
 import { StatusBadge } from '../../components/ui/Badges'
 import { usePetitions } from '../../context/PetitionsContext'
+import { setLanguage } from '../../i18n'
+import { LANGUAGES } from '../../i18n/languages'
+import { IS_MOCK } from '../../services/config'
 import { DEPARTMENTS } from '../../types/petition'
 import { isOpen } from '../../utils/analytics'
 import { DEPT_META } from '../../utils/meta'
 import { timeAgo } from '../../utils/format'
 
+/** "Report a problem" as each locale file already words it (landing.ctaReport). */
+const REPORT_IN: Record<string, string> = {
+  en: 'Report a problem',
+  ta: 'புகார் அளி',
+  hi: 'शिकायत दर्ज करें',
+  te: 'ఫిర్యాదు చేయండి',
+  ml: 'പരാതി നൽകുക',
+  kn: 'ದೂರು ನೀಡಿ',
+  bn: 'অভিযোগ জানান',
+  mr: 'तक्रार नोंदवा',
+  gu: 'ફરિયાદ નોંધાવો',
+  pa: 'ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰੋ',
+  ur: 'شکایت درج کریں',
+}
+
+const WEEK = 7 * 24 * 3600 * 1000
+
 export default function Landing() {
   const { t, i18n } = useTranslation()
+  const navigate = useNavigate()
   const { allPetitions: petitions, loading } = usePetitions()
-  const open = useMemo(() => petitions.filter(isOpen), [petitions])
+  const [ref, setRef] = useState('')
   const english = i18n.language.startsWith('en')
-  return <div className="welcome">
-    <section className="city-hero">
-      <div className="city-shell city-intro" data-tour="hero">
-        <div className="hero-copy">
-          <div className="city-label"><span />{t('nav.citizenPortal')}</div>
-          <h1 className={english ? 'english-heading' : ''}>
-            {english ? 'Your city,' : t('landing.h1a')}
-            <em>{english ? 'your voice.' : t('landing.h1b')}</em>
-          </h1>
-          <p>{english ? 'Report a local issue in your language. CivicPulse helps route it to the right department and keeps you updated.' : t('landing.lead')}</p>
-          <div className="hero-links">
-            <Link to="/submit" className="btn btn-primary">{t('landing.ctaReport')} <ArrowRight size={18} /></Link>
-            <Link to="/track" className="btn btn-ghost"><Search size={17} />{english ? 'Track a report' : t('landing.ctaTrack')}</Link>
-          </div>
+
+  const figures = useMemo(() => {
+    const now = Date.now()
+    return {
+      week: petitions.filter((p) => now - new Date(p.created_at).getTime() < WEEK).length,
+      open: petitions.filter(isOpen).length,
+      resolved: petitions.filter((p) => !isOpen(p)).length,
+    }
+  }, [petitions])
+  const recent = useMemo(() => [...petitions].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 4), [petitions])
+
+  const track = (e: FormEvent) => {
+    e.preventDefault()
+    const code = ref.trim().toUpperCase()
+    navigate(code ? `/track/${encodeURIComponent(code)}` : '/track')
+  }
+  const startIn = async (code: string) => {
+    await setLanguage(code)
+    navigate('/submit')
+  }
+
+  return <div>
+    <section className="city-shell front" data-tour="hero">
+      <div>
+        <h1>{english ? 'Report a problem on your street.' : t('landing.ctaReport')}</h1>
+        <p className="front-lead">{english
+          ? 'A broken water line, a dark streetlight, garbage left for days. Tell us in your own language and we send it to the department that fixes it. You get a reference number to follow it up.'
+          : t('landing.lead')}</p>
+        <div className="front-actions">
+          <Link to="/submit" className="btn btn-primary">{english ? 'Start your report' : t('landing.ctaReport')}</Link>
+          <TourButton className="btn btn-ghost" label={english ? 'See how it works' : t('landing.tour')} />
         </div>
-        <CityScene />
+      </div>
+
+      <aside className="track-box" aria-labelledby="track-title">
+        <h2 id="track-title">{english ? 'Already reported?' : t('landing.ctaTrack')}</h2>
+        <p>{english ? 'Enter the reference number from your receipt.' : t('track.placeholder')}</p>
+        <form onSubmit={track}>
+          <label htmlFor="front-ref" className="sr-only">Reference number</label>
+          <input id="front-ref" value={ref} onChange={(e) => setRef(e.target.value)} className="field" placeholder="CP-0000" autoComplete="off" spellCheck={false} />
+          <button type="submit" className="btn btn-ghost"><Search size={16} />{english ? 'Track' : t('landing.ctaTrack')}</button>
+        </form>
+        <dl className="city-figures">
+          <div><dt>{english ? 'Reported this week' : t('landing.stat1')}</dt><dd>{loading ? '–' : figures.week}</dd></div>
+          <div><dt>{english ? 'Being worked on' : t('status.Under Review')}</dt><dd>{loading ? '–' : figures.open}</dd></div>
+          <div><dt>{english ? 'Fixed' : t('status.Resolved')}</dt><dd>{loading ? '–' : figures.resolved}</dd></div>
+        </dl>
+        <p className="mt-3 text-[13px] text-dim">{IS_MOCK ? t('landing.statsNote') : t('landing.statsLive')}</p>
+      </aside>
+    </section>
+
+    <section className="scripts" aria-labelledby="scripts-title">
+      <div className="city-shell scripts-inner">
+        <p id="scripts-title">{english ? 'Write in the language you think in. Pick one to start.' : t('landing.c6d')}</p>
+        <ul>
+          {LANGUAGES.map((l) => (
+            <li key={l.code} lang={l.code} dir={l.dir}>
+              <button type="button" onClick={() => void startIn(l.code)} aria-current={i18n.language === l.code ? 'true' : undefined}>
+                <span>{REPORT_IN[l.code]}</span>
+                <span lang="en" dir="ltr">{l.english}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
-    <section className="city-shell service-shelf">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2>{english ? 'What needs attention?' : t('landing.deptTitle')}</h2>
-        <TourButton className="btn btn-quiet btn-sm text-cyan" label={t('landing.tour')} />
-      </div>
-      <div className="service-choices">
-        {DEPARTMENTS.map((d,i)=>{
-          const Icon=DEPT_META[d].icon
-          return <Link key={d} to={'/submit?department='+d}>
-            <span className={'service-symbol symbol-'+i}><Icon size={23} strokeWidth={1.8}/></span>
-            {t('dept.'+d)}<ArrowUpRight size={15}/>
+
+    <section className="city-shell front-section" aria-labelledby="problems-title">
+      <h2 id="problems-title">{english ? 'What is the problem about?' : t('landing.deptTitle')}</h2>
+      <div className="problem-list">
+        {DEPARTMENTS.map((d) => {
+          const Icon = DEPT_META[d].icon
+          return <Link key={d} to={'/submit?department=' + d}>
+            <Icon size={20} strokeWidth={1.8} aria-hidden />
+            <span><strong>{t('dept.' + d)}</strong><small>{t('deptBlurb.' + d)}</small></span>
+            <ChevronRight size={18} className="rtl-flip" aria-hidden />
           </Link>
         })}
       </div>
+      <p className="mt-4 text-[15px] text-muted">{english ? 'Not sure which one? ' : ''}<Link to="/submit" className="font-semibold text-cyan underline underline-offset-2">{english ? 'Describe it and we will suggest a department.' : t('deptBlurb.unknown')}</Link></p>
     </section>
-    <section className="city-shell community">
+
+    <section className="city-shell front-section front-split">
       <div>
-        <h2>{t('landing.mapTitle')}</h2>
-        <div className="panel relative mt-6 h-80 overflow-hidden">
-          <BaseMap scrollWheelZoom={false}><ClusteredMarkers petitions={open} popups={false}/></BaseMap>
-        </div>
+        <h2>{english ? 'What happens after you report' : t('landing.stepsTitle')}</h2>
+        <ol className="steps">
+          {english ? <>
+            <li><h3>You get a reference number</h3><p>Keep it. It is the only thing you need to follow up, no account required.</p></li>
+            <li><h3>It goes to the right desk</h3><p>The department and urgency are suggested from what you wrote. Danger to life is flagged first.</p></li>
+            <li><h3>An officer checks it</h3><p>A person confirms the department, assigns a field team and can merge it with reports of the same problem nearby.</p></li>
+            <li><h3>You say whether it was fixed</h3><p>If it is not fixed, reopen it from the tracking page and it goes back to the top of the queue.</p></li>
+          </> : [1, 2, 3, 4].map((i) => <li key={i}><h3>{t(`landing.s${i}t`)}</h3><p>{t(`landing.s${i}d`)}</p></li>)}
+        </ol>
       </div>
       <div>
-        <h2>{t('landing.recentTitle')}</h2>
-        {petitions.slice(0,3).map(p=><article key={p.reference_code} className="border-b border-line py-5">
-          <div className="mb-2 flex items-center justify-between gap-2 text-xs text-muted"><span className="flex items-center gap-1"><MapPin size={14}/>{p.location_name} · {timeAgo(p.created_at)}</span><StatusBadge status={p.status}/></div>
-          <p className="line-clamp-2 text-sm font-medium" dir="auto">{p.summary}</p>
-        </article>)}
+        <h2>{english ? 'Recently reported' : t('landing.recentTitle')}</h2>
+        <ul className="mt-5 border-t border-line">
+          {recent.map((p) => <li key={p.reference_code} className="border-b border-line py-4">
+            <div className="flex items-start justify-between gap-3">
+              <p className="line-clamp-2 text-[16px] font-medium" dir="auto">{p.summary}</p>
+              <StatusBadge status={p.status} />
+            </div>
+            <p className="mt-1 text-[14px] text-muted">{p.location_name}, {timeAgo(p.created_at)}</p>
+          </li>)}
+        </ul>
         {!loading && !petitions.length && <p className="my-6 text-muted">No reports yet.</p>}
-        <Link to="/transparency" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan">{t('nav.transparency')} <ArrowRight size={16}/></Link>
+        <Link to="/transparency" className="mt-4 inline-block text-[15px] font-semibold text-cyan underline underline-offset-2">{english ? 'See figures for the whole city' : t('nav.transparency')}</Link>
       </div>
-    </section>
-    <section className="city-shell journey">
-      <h2>{t('landing.stepsTitle')}</h2>
-      <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {[Send,BrainCircuit,GitMerge,UserCheck].map((Icon,i)=><li key={i}>
-          <Icon className="mb-4 text-cyan" size={22}/>
-          <h3 className="font-semibold">{t('landing.s'+(i+1)+'t')}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{t('landing.s'+(i+1)+'d')}</p>
-        </li>)}
-      </ol>
     </section>
   </div>
 }

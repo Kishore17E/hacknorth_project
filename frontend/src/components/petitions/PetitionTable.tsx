@@ -33,7 +33,7 @@ export function PetitionTable({ items, sort, onSort, compact, showConfidence = t
     <div className="overflow-x-auto">
       <table className="w-full min-w-[980px] text-sm">
         <thead>
-          <tr className="border-b border-line text-left text-[11px] tracking-wider text-dim uppercase">
+          <tr className="border-b border-line text-left text-[13px] text-dim">
             {onSelect && <th className="w-10 pl-4"><input type="checkbox" aria-label="Select all on this page" className="size-4 accent-[var(--cp-accent)]" checked={items.length > 0 && items.every((p) => selected?.has(p.reference_code))} onChange={(e) => onSelect(items.map((p) => p.reference_code), e.target.checked)} /></th>}
             <Th label="Reference" />
             <Th label="Summary" />
@@ -56,7 +56,7 @@ export function PetitionTable({ items, sort, onSort, compact, showConfidence = t
               <td className={clsx('max-w-[380px] px-4', py)}>
                 <p className="truncate font-medium" dir="auto">{p.summary}</p>
                 <p className="mt-0.5 flex items-center gap-2 text-xs text-dim">
-                  <span className="truncate">{p.location_name?.split(',')[0] ?? '—'} · {(p.language ?? 'en').toUpperCase()}</span>
+                  <span className="truncate">{p.location_name?.split(',')[0] ?? '—'}, {(p.language ?? 'en').toUpperCase()}</span>
                   {p.category && <span className="hidden truncate xl:inline">· {p.category}</span>}
                   {p.review?.reviewed_at && <Tooltip content="Reviewed by an official"><UserCheck className="size-3 shrink-0 text-ok" /></Tooltip>}
                 </p>
@@ -88,7 +88,7 @@ export function PetitionCards({ items }: { items: Petition[] }) {
             <UrgencyBadge urgency={officialUrgency(p)} />
           </div>
           <p className="mt-2.5 line-clamp-2 font-medium">{p.summary}</p>
-          <p className="mt-1 text-xs text-dim">{p.location_name} · {timeAgo(p.created_at)}</p>
+          <p className="mt-1 text-xs text-dim">{p.location_name}, {timeAgo(p.created_at)}</p>
           <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
             <DepartmentBadge department={officialDepartment(p)} muted />
             <div className="flex items-center gap-2">

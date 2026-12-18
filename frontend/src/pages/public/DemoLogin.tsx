@@ -32,7 +32,7 @@ export default function DemoLogin() {
         <p className="eyebrow">Command centre</p>
         <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Official sign-in</h1>
         <p className="mt-3 text-muted">The command centre is for grievance-cell staff and department officers. Choose a role to explore it.</p>
-        <div className="mt-6 flex gap-3 rounded-2xl border border-med/30 bg-med/10 p-4 text-sm">
+        <div className="mt-6 flex gap-3 rounded-[10px] border border-med/30 bg-med/10 p-4 text-sm">
           <ShieldAlert className="mt-0.5 size-5 shrink-0 text-med" />
           <p><span className="font-semibold">Demo sign-in.</span> <span className="text-muted">There is no real authentication. No password is checked and nothing is sent to a server. A production deployment needs backend authentication and role-based access control.</span></p>
         </div>
@@ -47,7 +47,7 @@ export default function DemoLogin() {
           <div className="grid gap-2 sm:grid-cols-2">
             {([['admin', 'Administrator', 'All departments, assignment and analytics', ShieldCheck], ['officer', 'Department officer', 'Your department’s queue and workspace', Building2]] as const).map(([v, l, d, Icon]) => (
               <button type="button" key={v} onClick={() => setRole(v)} aria-pressed={role === v}
-                className={clsx('rounded-xl border p-4 text-left transition-colors', role === v ? 'border-cyan bg-cyan/10' : 'border-line-2 hover:border-cyan/40')}>
+                className={clsx('rounded-lg border p-4 text-left transition-colors', role === v ? 'border-cyan bg-cyan/10' : 'border-line-2 hover:border-cyan/40')}>
                 <Icon className="size-5 text-cyan" />
                 <p className="mt-2 text-sm font-semibold">{l}</p>
                 <p className="mt-0.5 text-xs text-muted">{d}</p>
@@ -62,7 +62,7 @@ export default function DemoLogin() {
               {DEPARTMENTS.map((d) => {
                 const M = DEPT_META[d]
                 return (
-                  <button type="button" key={d} onClick={() => setDept(d)} aria-pressed={dept === d} className={clsx('flex items-center gap-2 rounded-xl border px-3 py-2 text-sm', dept === d ? 'border-cyan bg-cyan/10' : 'border-line-2 text-muted hover:text-fg')}>
+                  <button type="button" key={d} onClick={() => setDept(d)} aria-pressed={dept === d} className={clsx('flex items-center gap-2 rounded-lg border px-3 py-2 text-sm', dept === d ? 'border-cyan bg-cyan/10' : 'border-line-2 text-muted hover:text-fg')}>
                     <M.icon className="size-4" style={{ color: M.color }} />{d}
                   </button>
                 )

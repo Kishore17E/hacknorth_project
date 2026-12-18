@@ -26,12 +26,12 @@ export function DecisionExplainer({ p }: { p: Petition }) {
       <header className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3.5">
         <Highlighter className="size-4 text-cyan" />
         <h2 className="text-[15px] font-semibold">Why this decision</h2>
-        <span className="ml-auto text-[11px] text-dim">{p.simulated ? 'Exact words used by the demo rules' : 'Supporting words · browser keyword check'}</span>
+        <span className="ml-auto text-[11px] text-dim">{p.simulated ? 'Exact words used by the demo rules' : 'Supporting words, browser keyword check'}</span>
       </header>
       <div className="space-y-5 p-5">
         <div>
           <p className="kicker mb-2">{x.usedTranslation ? 'English translation, with key words highlighted' : 'Petition text, with key words highlighted'}</p>
-          <p className="rounded-xl border border-line bg-bg-2/50 p-4 leading-relaxed" dir="auto">
+          <p className="rounded-lg border border-line bg-bg-2/50 p-4 leading-relaxed" dir="auto">
             {segments.map((s, k) => s.mark ? (
               <mark key={k} title={s.mark.kind === 'urgency' ? `${s.mark.level} urgency signal` : `${s.mark.department} keyword`}
                 className="rounded px-0.5 font-medium text-fg"
@@ -42,7 +42,7 @@ export function DecisionExplainer({ p }: { p: Petition }) {
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-line p-4">
+          <div className="rounded-lg border border-line p-4">
             <p className="kicker">Department</p>
             {dept ? (
               <>
@@ -54,7 +54,7 @@ export function DecisionExplainer({ p }: { p: Petition }) {
               </>
             ) : <p className="mt-2 text-sm text-muted">Not classified. An officer must choose the department.</p>}
           </div>
-          <div className="rounded-xl border border-line p-4">
+          <div className="rounded-lg border border-line p-4">
             <p className="kicker">Urgency</p>
             <div className="mt-2"><UrgencyBadge urgency={officialUrgency(p)} /></div>
             {x.urgencyHits.length ? (

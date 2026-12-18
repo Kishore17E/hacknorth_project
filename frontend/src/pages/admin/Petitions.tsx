@@ -208,7 +208,7 @@ export default function Petitions() {
               </span>
             ))}
             {activeFilters.length > 0 && (viewName == null ? (
-              <button onClick={() => setViewName(activeFilters.map((k) => get(k)).join(' · ').slice(0, 40))} className="btn btn-quiet btn-sm"><BookmarkPlus className="size-3.5" /> Save current filters</button>
+              <button onClick={() => setViewName(activeFilters.map((k) => get(k)).join(', ').slice(0, 40))} className="btn btn-quiet btn-sm"><BookmarkPlus className="size-3.5" /> Save current filters</button>
             ) : (
               <form onSubmit={(e) => { e.preventDefault(); if (viewName.trim()) { saveView(viewName.trim(), currentQuery); toast('success', 'View saved', viewName.trim()) } setViewName(null) }} className="flex items-center gap-1.5">
                 <input autoFocus aria-label="View name" className="field h-8 w-48 py-0 text-xs" value={viewName} onChange={(e) => setViewName(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && setViewName(null)} />

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 
 function Faq({ q, a }: { q: string; a: string }) {
   return (
-    <details className="group rounded-xl border border-line bg-card p-4 [&_summary::-webkit-details-marker]:hidden">
+    <details className="group rounded-lg border border-line bg-card p-4 [&_summary::-webkit-details-marker]:hidden">
       <summary className="flex cursor-pointer items-center justify-between gap-4 font-medium">{q}<ChevronDown className="size-4 shrink-0 text-dim transition-transform group-open:rotate-180" /></summary>
       <p className="mt-3 text-sm leading-relaxed text-muted">{a}</p>
     </details>
@@ -29,7 +29,7 @@ export default function HelpCentre() {
       <div className="space-y-3">{citizen.map((f) => <Faq key={f.q} {...f} />)}</div>
       <h2 className="mt-12 mb-4 text-xl font-semibold">{t('help.staffTitle')}</h2>
       <div className="space-y-3">{staff.map((f) => <Faq key={f.q} {...f} />)}</div>
-      <div className="mt-12 rounded-2xl border border-line bg-card p-6">
+      <div className="mt-12 rounded-[10px] border border-line bg-card p-6">
         <h2 className="font-semibold">{t('landing.a11yTitle')}</h2>
         <p className="mt-2 text-sm text-muted">{t('landing.a11yText')}</p>
         <p className="mt-3 text-sm text-muted">{t('landing.footerContactText')}</p>

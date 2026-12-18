@@ -17,13 +17,13 @@ export function RecommendationCard({ r, decision, onDecide, compact, petitions }
         <span className="grid size-7 place-items-center rounded-lg" style={{ background: `${m.color}1c`, color: m.color }}><m.icon className="size-3.5" /></span>
         <UrgencyBadge urgency={r.priority} />
         <span className="text-xs text-muted">Suggested: {r.department}</span>
-        <span className={clsx('ml-auto inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase', r.source === 'backend' ? 'bg-cyan/10 text-cyan' : 'bg-violet/10 text-violet')}>
+        <span className={clsx('ml-auto inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-medium', r.source === 'backend' ? 'bg-cyan/10 text-cyan' : 'bg-violet/10 text-violet')}>
           <Lightbulb className="size-3" />{r.source === 'backend' ? 'Backend model' : 'Rule-based'}
         </span>
       </div>
       <div className="mt-3 flex items-start justify-between gap-3">
         <h3 className="font-semibold">{r.title}</h3>
-        {onDecide && <span className={clsx('shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase', !decision ? 'border-line-2 text-muted' : decision === 'approved' ? 'border-ok/40 text-ok' : decision === 'reviewed' ? 'border-info/40 text-info' : 'border-line text-dim')}>Status: {decision ?? 'pending'}</span>}
+        {onDecide && <span className={clsx('shrink-0 rounded-md border px-2 py-0.5 font-mono text-[12px]', !decision ? 'border-line-2 text-muted' : decision === 'approved' ? 'border-ok/40 text-ok' : decision === 'reviewed' ? 'border-info/40 text-info' : 'border-line text-dim')}>Status: {decision ?? 'pending'}</span>}
       </div>
       {r.location_name && <p className="mt-0.5 flex items-center gap-1 text-xs text-muted"><MapPin className="size-3" />{r.location_name}</p>}
       <dl className="mt-3 space-y-2.5 text-sm">
@@ -41,7 +41,7 @@ export function RecommendationCard({ r, decision, onDecide, compact, petitions }
         )}
       </dl>
       {!compact && support.length > 0 && (
-        <details className="group mt-3 rounded-xl border border-line">
+        <details className="group mt-3 rounded-lg border border-line">
           <summary className="flex cursor-pointer items-center justify-between px-3 py-2 text-xs font-medium text-muted">Evidence behind this recommendation<ChevronDown className="size-3.5 transition-transform group-open:rotate-180" /></summary>
           <ul className="divide-y divide-line border-t border-line">
             {support.slice(0, 6).map((p) => (

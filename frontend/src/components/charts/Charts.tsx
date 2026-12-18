@@ -17,9 +17,9 @@ export function DepartmentBars({ data, onSelect, height = 260, grouped }: { data
           <YAxis {...AXIS} allowDecimals={false} />
           <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
           <Legend wrapperStyle={legendStyle} iconType="circle" iconSize={8} />
-          <Bar isAnimationActive={false} dataKey="total" name="Total" fill="#8C8C8C" radius={[5, 5, 0, 0]} maxBarSize={22} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { department: Department }).department)} />
-          <Bar isAnimationActive={false} dataKey="resolved" name="Resolved" fill="#16A34A" radius={[5, 5, 0, 0]} maxBarSize={22} />
-          <Bar isAnimationActive={false} dataKey="open" name="Open" fill="#C8102E" radius={[5, 5, 0, 0]} maxBarSize={22} />
+          <Bar isAnimationActive={false} dataKey="total" name="Total" fill="#A3A9B7" radius={[2, 2, 0, 0]} maxBarSize={22} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { department: Department }).department)} />
+          <Bar isAnimationActive={false} dataKey="resolved" name="Resolved" fill="#1F8A50" radius={[2, 2, 0, 0]} maxBarSize={22} />
+          <Bar isAnimationActive={false} dataKey="open" name="Open" fill="#3C5CCF" radius={[2, 2, 0, 0]} maxBarSize={22} />
         </BarChart>
       </ResponsiveContainer>
     )
@@ -79,16 +79,16 @@ export function TrendArea({ data, height = 260 }: { data: { label: string; submi
     <ResponsiveContainer width="100%" height={height}>
       <AreaChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
         <defs>
-          <linearGradient id="g-sub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C8102E" stopOpacity={0.35} /><stop offset="1" stopColor="#C8102E" stopOpacity={0} /></linearGradient>
-          <linearGradient id="g-res" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#16A34A" stopOpacity={0.22} /><stop offset="1" stopColor="#16A34A" stopOpacity={0} /></linearGradient>
+          <linearGradient id="g-sub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3C5CCF" stopOpacity={0.16} /><stop offset="1" stopColor="#3C5CCF" stopOpacity={0.02} /></linearGradient>
+          <linearGradient id="g-res" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1F8A50" stopOpacity={0.14} /><stop offset="1" stopColor="#1F8A50" stopOpacity={0.02} /></linearGradient>
         </defs>
         <CartesianGrid {...GRID} />
         <XAxis dataKey="label" {...AXIS} minTickGap={24} />
         <YAxis {...AXIS} allowDecimals={false} />
         <Tooltip content={<ChartTooltip />} />
         <Legend wrapperStyle={legendStyle} iconType="circle" iconSize={8} />
-        <Area isAnimationActive={false} type="monotone" dataKey="submitted" name="Submitted" stroke="#C8102E" strokeWidth={2} fill="url(#g-sub)" />
-        <Area isAnimationActive={false} type="monotone" dataKey="resolved" name="Resolved" stroke="#16A34A" strokeWidth={2} fill="url(#g-res)" />
+        <Area isAnimationActive={false} type="monotone" dataKey="submitted" name="Submitted" stroke="#3C5CCF" strokeWidth={2} fill="url(#g-sub)" />
+        <Area isAnimationActive={false} type="monotone" dataKey="resolved" name="Resolved" stroke="#1F8A50" strokeWidth={2} fill="url(#g-res)" />
       </AreaChart>
     </ResponsiveContainer>
   )

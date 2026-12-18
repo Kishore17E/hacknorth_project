@@ -52,7 +52,7 @@ export default function Escalations() {
         { id: 'ack', label: 'Acknowledged', icon: CheckCheck, count: groups.ack.length },
       ]} />
 
-      {loading && !petitions.length ? <div className="space-y-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-28 rounded-2xl" />)}</div> : list.length ? (
+      {loading && !petitions.length ? <div className="space-y-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-28 rounded-[10px]" />)}</div> : list.length ? (
         <ul className="space-y-3">
           {list.map(({ p, e }) => {
             const d = officialDepartment(p)
@@ -70,7 +70,7 @@ export default function Escalations() {
                   <span>{p.location_name?.split(',')[0]}</span>
                   <span>Filed {timeAgo(p.created_at)}</span>
                   <span>{p.assignee ?? <span className="text-high">Unassigned</span>}</span>
-                  {e.acknowledged && <span className="text-ok">Acknowledged by {p.review?.escalation_ack_by} · {timeAgo(p.review!.escalation_ack_at!)}</span>}
+                  {e.acknowledged && <span className="text-ok">Acknowledged by {p.review?.escalation_ack_by}, {timeAgo(p.review!.escalation_ack_at!)}</span>}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
                   {!e.acknowledged && <button onClick={() => actions.acknowledge(p)} disabled={actions.busy === p.reference_code} className="btn btn-primary btn-sm"><CheckCheck className="size-3.5" /> Acknowledge</button>}

@@ -72,7 +72,7 @@ export default function Analytics() {
         {depts.length > 0 && <button onClick={() => setDepts([])} className="text-xs text-cyan hover:underline">All departments</button>}
       </div>
 
-      {firstLoad ? <Skeleton className="h-40 rounded-2xl" /> : !ps.length ? <div className="panel"><EmptyState title="No petitions in this range" hint="Widen the date range or clear department filters." /></div> : (
+      {firstLoad ? <Skeleton className="h-40 rounded-[10px]" /> : !ps.length ? <div className="panel"><EmptyState title="No petitions in this range" hint="Widen the date range or clear department filters." /></div> : (
         <>
           {/* insights */}
           <section>
@@ -81,7 +81,7 @@ export default function Analytics() {
               {facts.map((f, i) => {
                 const t = TONE[f.tone]
                 return (
-                  <div key={i} className={clsx('flex gap-3 rounded-2xl border p-4 text-sm leading-relaxed', t.cls)}>
+                  <div key={i} className={clsx('flex gap-3 rounded-[10px] border p-4 text-sm leading-relaxed', t.cls)}>
                     <t.icon className={clsx('mt-0.5 size-4 shrink-0', t.ic)} /><p>{f.text}</p>
                   </div>
                 )
@@ -152,7 +152,7 @@ export default function Analytics() {
               <Panel title="Repeated complaint hotspots" icon={<Flame className="size-4 text-crit" />} subtitle="Localities with 3+ related petitions">
               {hs.length ? (
                 <ResponsiveContainer width="100%" height={Math.max(200, hs.length * 40)}>
-                  <BarChart data={hs.map((h) => ({ name: `${h.location_name.split(',')[0]} · ${h.department}`, count: h.count, fill: URGENCY_META[h.top_urgency].color }))} layout="vertical" margin={{ left: 8, right: 16 }}>
+                  <BarChart data={hs.map((h) => ({ name: `${h.location_name.split(',')[0]}, ${h.department}`, count: h.count, fill: URGENCY_META[h.top_urgency].color }))} layout="vertical" margin={{ left: 8, right: 16 }}>
                     <CartesianGrid {...GRID} horizontal={false} vertical />
                     <XAxis type="number" {...AXIS} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" {...AXIS} width={170} tick={{ fill: '#92A4B8', fontSize: 11 }} />
@@ -189,8 +189,8 @@ export default function Analytics() {
                 </BarChart>
               </ResponsiveContainer>
               <div className="space-y-3">
-                <div className="rounded-xl border border-line bg-bg-2/60 p-4"><p className="text-xs text-dim">Petitions with similar matches</p><p className="mt-1 font-display text-2xl font-semibold">{dup.withMatches}</p></div>
-                <div className="rounded-xl border border-line bg-bg-2/60 p-4"><p className="text-xs text-dim">Duplicates confirmed by officers</p><p className="mt-1 font-display text-2xl font-semibold">{dup.confirmed}</p><p className="mt-1 text-[11px] text-dim">Confirm duplicates on a petition’s detail page.</p></div>
+                <div className="rounded-lg border border-line bg-bg-2/60 p-4"><p className="text-xs text-dim">Petitions with similar matches</p><p className="mt-1 font-display text-2xl font-semibold">{dup.withMatches}</p></div>
+                <div className="rounded-lg border border-line bg-bg-2/60 p-4"><p className="text-xs text-dim">Duplicates confirmed by officers</p><p className="mt-1 font-display text-2xl font-semibold">{dup.confirmed}</p><p className="mt-1 text-[11px] text-dim">Confirm duplicates on a petition’s detail page.</p></div>
               </div>
             </div>
           </Panel>

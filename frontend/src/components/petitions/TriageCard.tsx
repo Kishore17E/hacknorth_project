@@ -19,7 +19,7 @@ export function TriageCard({ p, actions, i = 0, compact }: { p: Petition; action
   const next = STATUSES[Math.min(STATUSES.indexOf(p.status) + 1, STATUSES.length - 1)]
   return (
     <motion.article initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 10) * 0.03 }}
-      className={clsx('group relative overflow-hidden rounded-2xl border bg-card/90 p-4 transition-colors hover:border-cyan/40', sla.overdue ? 'border-crit/35' : 'border-line')}>
+      className={clsx('group relative overflow-hidden rounded-[10px] border bg-card/90 p-4 transition-colors hover:border-cyan/40', sla.overdue ? 'border-crit/35' : 'border-line')}>
       <span className="absolute inset-y-0 left-0 w-1" style={{ background: URGENCY_META[u].color }} />
       <div className="flex flex-wrap items-center gap-2 pl-1.5">
         <Link to={`/admin/petitions/${p.reference_code}`} className="font-mono text-sm font-semibold text-cyan hover:underline">{p.reference_code}</Link>
@@ -35,7 +35,7 @@ export function TriageCard({ p, actions, i = 0, compact }: { p: Petition; action
         <span className={clsx('inline-flex items-center gap-1 font-medium', sla.overdue ? 'text-crit' : sla.nearing ? 'text-high' : 'text-muted')}>{sla.overdue && <TriangleAlert className="size-3" />}SLA {fmtRemaining(sla.remainingH)}</span>
         {(p.duplicate_count ?? 0) > 0 && <span className="inline-flex items-center gap-1 text-violet"><GitMerge className="size-3" />{p.duplicate_count} similar</span>}
         {(p.evidence?.length ?? 0) > 0 && <span className="inline-flex items-center gap-1"><ImageIcon className="size-3" />{p.evidence!.length}</span>}
-        {p.language && p.language !== 'en' && <span className="rounded bg-info/15 px-1.5 font-mono text-[10px] text-info uppercase">{p.language}</span>}
+        {p.language && p.language !== 'en' && <span className="rounded bg-info/15 px-1.5 font-mono text-[10px] text-info">{p.language.toUpperCase()}</span>}
         <span className={clsx('inline-flex items-center gap-1', p.assignee ? 'text-muted' : 'text-high')}><UserPlus className="size-3" />{p.assignee ?? 'Unassigned'}</span>
       </div>
       {actions && (

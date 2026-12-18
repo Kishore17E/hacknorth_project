@@ -36,7 +36,7 @@ Your `localhost` is not the backend developer’s computer: use their LAN IP (uv
 
 ## 3. What’s implemented
 
-**Foundation:** Light (white + dark red) and Dark (black + dark red) themes built on design tokens; 11 UI languages; responsive layouts; lazy-loaded pages; error boundary; offline banner; skip links and visible focus states.
+**Foundation:** Light (default) and Dark themes built on design tokens; 11 UI languages; responsive layouts; lazy-loaded pages; error boundary; offline banner; skip links and visible focus states.
 
 **Multilingual:** English, Tamil, Hindi, Telugu, Malayalam, Kannada, Bengali, Marathi, Gujarati, Punjabi, Urdu (right-to-left). Language picker in the header, on the landing page and in Settings. The choice persists. Noto fonts load per script. All 11 languages cover every citizen-facing string (307 keys). Citizens submit in any language; staff always see the original text plus a translation **only when the backend/dataset provides one** (otherwise it says “Translation unavailable”).
 
@@ -50,7 +50,7 @@ Your `localhost` is not the backend developer’s computer: use their LAN IP (uv
 - **Installable app (PWA):** manifest, icons and a service worker (production builds only) that caches the app shell; an “Install app” button appears where the browser supports it.
 - **Guided demo tour:** “Take the 2-minute tour” (landing page, and the ▶ button in the command centre) walks through 10 steps across citizen and officer screens with a highlighted element and caption per step. ← → keys, Esc to exit.
 
-**Design:** two themes with a clear Light/Dark switch in every header: Dark (black `#0a0a0a` with dark red `#c8102e`, default) and Light (white with dark red `#a4161a`). The command centre uses a horizontal tab bar; map tiles default to the OpenStreetMap street map.
+**Design:** see [DESIGN.md](DESIGN.md). Ink on a printed form: white paper, ballpoint-blue actions, a marigold mark on reference numbers, and Anek Latin (condensed for headings). Light is the default; Dark is available from every header. The command centre uses a dark side rail on wide screens and a tab bar on small ones.
 
 **Command centre dashboard (Municipal Triage Overview):** Total Petitions, New Submissions, Critical Priority, Pending / Assigned, Resolved / Closed, Duplicate Linked; Urgent Triage Queue (Critical & High); Department Workload vs Resolved; Resolution Pipeline; Latest Triage Activity; Petition Volume Over Time; Grievance Operations Queue with CSV download.
 

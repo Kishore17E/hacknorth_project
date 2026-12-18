@@ -67,7 +67,7 @@ export default function PendingQueue() {
       </div>
 
       {loading && !petitions.length ? (
-        <div className="grid gap-3 lg:grid-cols-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-44 rounded-2xl" />)}</div>
+        <div className="grid gap-3 lg:grid-cols-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-44 rounded-[10px]" />)}</div>
       ) : list.length ? (
         <div className="grid gap-3 lg:grid-cols-2">{list.slice(0, 40).map((p, i) => <TriageCard key={p.reference_code} p={p} i={i} actions={actions} />)}</div>
       ) : <div className="panel"><EmptyState icon={<Hourglass className="size-5" />} title="This stage is empty" hint="No petitions match the current stage and filters." /></div>}

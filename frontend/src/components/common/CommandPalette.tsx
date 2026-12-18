@@ -35,7 +35,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     const pet = s
       ? petitions.filter((p) => [p.reference_code, p.summary, p.location_name ?? '', p.department ?? ''].some((v) => v.toLowerCase().includes(s))).slice(0, 8)
       : recent.map((r) => petitions.find((p) => p.reference_code === r)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, 5)
-    return [...pet.map((p) => ({ type: 'petition' as const, id: p.reference_code, label: p.summary, to: `/admin/petitions/${p.reference_code}`, sub: `${p.reference_code} · ${p.location_name ?? ''}`, color: URGENCY_META[officialUrgency(p)].color })), ...pages.slice(0, s ? 5 : 6)]
+    return [...pet.map((p) => ({ type: 'petition' as const, id: p.reference_code, label: p.summary, to: `/admin/petitions/${p.reference_code}`, sub: `${p.reference_code}, ${p.location_name ?? ''}`, color: URGENCY_META[officialUrgency(p)].color })), ...pages.slice(0, s ? 5 : 6)]
   }, [q, petitions, recent, t])
 
   const go = (to: string) => { onClose(); navigate(to) }

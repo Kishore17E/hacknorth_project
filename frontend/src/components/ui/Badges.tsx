@@ -42,7 +42,7 @@ export function DepartmentBadge({ department, muted }: { department: Department 
 export function DemoTag({ label = 'Demo data', className, title }: { label?: string; className?: string; title?: string }) {
   return (
     <span title={title ?? 'Synthetic data for the demo. Not produced by the backend.'}
-      className={clsx('inline-flex items-center gap-1 rounded-md border border-med/30 bg-med/10 px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wide text-med uppercase', className)}>
+      className={clsx('inline-flex items-center gap-1 rounded-md border border-med/30 bg-med/10 px-1.5 py-0.5 font-mono text-[12px] font-medium text-med', className)}>
       <FlaskConical className="size-3" />
       {label}
     </span>

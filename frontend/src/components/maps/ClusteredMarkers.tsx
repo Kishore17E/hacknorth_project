@@ -41,7 +41,7 @@ export function PetitionPopup({ p }: { p: Petition }) {
         <UrgencyBadge urgency={officialUrgency(p)} />
       </div>
       <p className="mt-2 text-sm leading-snug font-medium">{p.summary}</p>
-      <p className="mt-1 text-xs text-muted">{officialDepartment(p) ?? 'Unclassified'} · {p.location_name} · {fmtDate(p.created_at)}</p>
+      <p className="mt-1 text-xs text-muted">{officialDepartment(p) ?? 'Unclassified'}, {p.location_name}, {fmtDate(p.created_at)}</p>
       <div className="mt-2.5 flex items-center justify-between">
         <StatusBadge status={p.status} />
         <Link to={`/admin/petitions/${p.reference_code}`} className="inline-flex items-center gap-1 text-xs font-medium !text-cyan">Open <ArrowUpRight className="size-3" /></Link>

@@ -36,7 +36,7 @@ export function LanguageSelector({ compact, align = 'right' }: { compact?: boole
                   className={clsx('flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-tint/5', l.code === current.code && 'bg-cyan/10')}>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium" lang={l.code}>{l.native}</span>
-                    <span className="text-[11px] text-dim">{l.english}{l.coverage === 'partial' && ' · partial'}</span>
+                    <span className="text-[11px] text-dim">{l.english}{l.coverage === 'partial' && ', partial'}</span>
                   </span>
                   {l.code === current.code && <Check className="size-4 text-cyan" />}
                 </button>

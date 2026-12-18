@@ -1,9 +1,10 @@
+/** Wordmark: a ward-map pin with a tick, set beside the name in condensed Anek. */
 export function Logo({ compact }: { compact?: boolean; tagline?: boolean }) {
   return <span className="civic-logo">
-    <svg viewBox="0 0 42 42" width="38" height="38" fill="none" aria-hidden>
-      <path fill="currentColor" d="M3 18a18 18 0 0 1 36 0c0 9-7 15-18 23C10 33 3 27 3 18Z"/>
-      <path className="pulse-line" d="M8 20h7l4-10 5 16 4-9 2 3h4" stroke="var(--cp-on-accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+    <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden>
+      <path fill="currentColor" d="M16 2C9.4 2 4 7.2 4 13.7 4 22 16 30 16 30s12-8 12-16.3C28 7.2 22.6 2 16 2Z" />
+      <path d="m10.5 14 3.8 3.8 7.2-7.6" stroke="var(--cp-card)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
-    {!compact && <span>Civic<span>Pulse</span></span>}
+    {!compact && <span>CivicPulse</span>}
   </span>
 }

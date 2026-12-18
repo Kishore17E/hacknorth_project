@@ -58,7 +58,7 @@ export default function Transparency() {
       <p className="mt-2 max-w-3xl text-muted">{t('transparency.lead')}</p>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-dim"><ShieldCheck className="size-4 text-ok" />{t('transparency.privacy')} {IS_MOCK && <DemoTag label={t('transparency.demo')} />}</p>
 
-      {loading && !ps.length ? <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-5">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-28 rounded-2xl" />)}</div> : (
+      {loading && !ps.length ? <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-5">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-28 rounded-[10px]" />)}</div> : (
         <>
           <div data-tour="transparency" className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-5">
             {[
@@ -105,7 +105,7 @@ export default function Transparency() {
               </ul>
               <h2 className="mt-6 font-semibold">{t('transparency.areas')}</h2>
               <ul className="mt-3 space-y-1.5 text-sm">
-                {s.areas.map(([a, v]) => <li key={a} className="flex justify-between gap-3"><span className="text-muted">{a}</span><span className="tabular-nums">{v.n} · <span className="text-ok">{Math.round((v.done / v.n) * 100)}% {t('transparency.resolvedShort')}</span></span></li>)}
+                {s.areas.map(([a, v]) => <li key={a} className="flex justify-between gap-3"><span className="text-muted">{a}</span><span className="tabular-nums">{v.n}, <span className="text-ok">{Math.round((v.done / v.n) * 100)}% {t('transparency.resolvedShort')}</span></span></li>)}
               </ul>
             </div>
           </div>

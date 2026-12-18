@@ -87,10 +87,10 @@ export function TourProvider({ children }: { children: ReactNode }) {
       <AnimatePresence>
         {s && step != null && (
           <motion.div data-tour-overlay role="dialog" aria-label="Guided demo tour" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}
-            className="fixed right-4 bottom-4 z-[1600] w-[min(420px,calc(100vw-2rem))] rounded-2xl border border-cyan/50 bg-card p-5 shadow-2xl shadow-black/40">
+            className="fixed right-4 bottom-4 z-[1600] w-[min(420px,calc(100vw-2rem))] rounded-[10px] border border-cyan/50 bg-card p-5 shadow-2xl shadow-black/40">
             <div className="flex items-center gap-2">
               <span className="rounded-md bg-cyan px-2 py-0.5 font-mono text-[11px] font-semibold text-on-accent">{step + 1} / {STEPS.length}</span>
-              <span className="text-[11px] font-semibold tracking-wide text-dim uppercase">Guided demo</span>
+              <span className="text-[13px] font-semibold text-dim">Guided demo</span>
               <button onClick={() => setStep(null)} className="ml-auto text-dim hover:text-fg" aria-label="Exit tour"><X className="size-4" /></button>
             </div>
             <h2 className="mt-3 text-lg font-semibold">{s.title}</h2>
@@ -102,7 +102,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
                 ? <button onClick={() => setStep(step + 1)} className="btn btn-primary btn-sm">Next <ArrowRight className="size-3.5" /></button>
                 : <button onClick={() => { setStep(null); navigate('/admin') }} className="btn btn-primary btn-sm"><Flag className="size-3.5" /> Finish</button>}
             </div>
-            <p className="mt-3 text-[11px] text-dim">Use ← → keys · Esc to exit · runs on synthetic demo data</p>
+            <p className="mt-3 text-[11px] text-dim">Use ← → keys, Esc to exit, runs on synthetic demo data</p>
           </motion.div>
         )}
       </AnimatePresence>

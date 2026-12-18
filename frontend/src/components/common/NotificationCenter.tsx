@@ -68,7 +68,7 @@ export function NotificationCenter() {
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2 text-sm font-medium">{n.title}{isUnread && <span className="size-1.5 rounded-full bg-cyan" />}</span>
                         <span className="block truncate text-xs text-muted">{n.body}</span>
-                        <span className="text-[11px] text-dim">{n.ref} · {timeAgo(n.at)}</span>
+                        <span className="text-[11px] text-dim">{n.ref}, {timeAgo(n.at)}</span>
                       </span>
                     </Link>
                   </li>

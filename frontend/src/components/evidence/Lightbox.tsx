@@ -46,7 +46,7 @@ export function Lightbox({ items, index, onClose, onIndex, meta }: { items: Evid
               {e.size_bytes ? <><dt className="text-white/50">Size</dt><dd>{(e.size_bytes / 1024).toFixed(0)} KB</dd></> : null}
               <dt className="text-white/50">Type</dt><dd className="capitalize">{e.kind}</dd>
             </dl>
-            <p className="text-xs text-white/40">{index! + 1} of {items.length} · ← → to browse · Esc to close</p>
+            <p className="text-xs text-white/40">{index! + 1} of {items.length}, ← → to browse, Esc to close</p>
             <a href={e.url} download={e.file_name} className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs hover:bg-white/20"><Download className="size-3.5" /> Download</a>
           </aside>
         </motion.div>

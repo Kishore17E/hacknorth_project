@@ -27,8 +27,8 @@ export function RepeatReports({ query }: { query: string }) {
       : !groups.length ? <p className="px-5 py-4 text-sm text-muted">No matching reports in this view.</p>
       : (expanded ? groups : groups.slice(0, 5)).map(g => <details key={g.references[0]} className="desk-row">
         <summary className="cursor-pointer text-sm">
-          <strong>{g.locality}</strong> · {g.department ?? 'Awaiting routing'}
-          <span className="float-right ml-2 text-xs font-medium text-cyan">{g.report_count} reports · {g.open_count} open</span>
+          <strong>{g.locality}</strong>, {g.department ?? 'Awaiting routing'}
+          <span className="float-right ml-2 text-xs font-medium text-cyan">{g.report_count} reports, {g.open_count} open</span>
           {g.reported_after_resolution && <span className="block text-xs text-crit">Reported again after resolution</span>}
           <span className="mt-1 block truncate text-muted">{g.summary}</span>
           <span className="hidden text-xs text-dim">Latest report {timeAgo(g.latest_at)}</span>

@@ -15,7 +15,6 @@ export function PublicLayout() {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const links = [
     { to: '/', label: t('nav.home'), end: true, icon: Home },
     { to: '/submit', label: t('nav.report'), icon: FilePlus2 },
@@ -27,11 +26,6 @@ export function PublicLayout() {
     window.scrollTo(0, 0)
     setOpen(false)
   }, [pathname])
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8)
-    window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
-  }, [])
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -41,14 +35,14 @@ export function PublicLayout() {
         <div className="border-b border-line bg-bg-2 px-4 py-1 text-[11px] text-dim sm:px-6">
           <div className="mx-auto flex max-w-7xl items-center gap-2">
             <FlaskConical className="size-3.5 shrink-0 text-gold" />
-            <span className="truncate"><span className="font-semibold text-gold">DEMO MODE</span> · Synthetic dataset · Not connected to live municipal servers</span>
+            <span className="truncate"><span className="font-semibold text-fg">Demo mode.</span> Synthetic data, not connected to a municipal server.</span>
             <Link to="/admin/settings#connection" className="ml-auto hidden shrink-0 font-semibold text-cyan hover:underline sm:inline">Switch to Live API mode</Link>
           </div>
         </div>
       )}
-      <header className={clsx('sticky top-0 z-[1000] border-b transition-colors', scrolled ? 'border-line bg-card/95 backdrop-blur-xl' : 'border-transparent bg-card')}>
+      <header className="sticky top-0 z-[1000] border-b border-line bg-card">
         <div className="mx-auto flex public-bar max-w-7xl items-center gap-3 px-4 sm:px-6">
-          <Link to="/" aria-label={t('common.appName')} className="shrink-0"><span className="sm:hidden"><Logo /></span><span className="hidden sm:block"><Logo tagline /></span></Link>
+          <Link to="/" aria-label={t('common.appName')} className="shrink-0"><Logo /></Link>
           <nav className="public-nav mx-auto hidden items-center xl:flex" aria-label="Main">
             {links.map(l => <NavLink key={l.to} to={l.to} end={l.end}>{l.label}</NavLink>)}
           </nav>
@@ -57,7 +51,7 @@ export function PublicLayout() {
             <span className="hidden sm:block"><LanguageSelector /></span>
             <span className="sm:hidden"><LanguageSelector compact /></span>
             <ThemeToggle />
-            <Link to="/admin" className="btn staff-link hidden whitespace-nowrap sm:inline-flex"><LayoutDashboard size={15}/>{t('nav.console')}</Link>
+            <Link to="/admin" className="staff-link hidden whitespace-nowrap sm:inline-flex">{t('nav.console')}</Link>
             <button className="btn btn-quiet p-2 xl:hidden" onClick={() => setOpen((o) => !o)} aria-label={t('common.menu')} aria-expanded={open}>
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -67,8 +61,8 @@ export function PublicLayout() {
           {open && (
             <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-line bg-card xl:hidden">
               <div className="flex flex-col p-3">
-                {[...links, { to: '/admin', label: 'Gov Command', end: false, icon: LayoutDashboard }].map((l) => (
-                  <NavLink key={l.to} to={l.to} end={l.end} className={({ isActive }) => clsx('rounded-lg px-3 py-2.5 text-sm', isActive ? 'bg-tint/5 text-fg' : 'text-muted')}>{l.label}</NavLink>
+                {[...links, { to: '/admin', label: t('nav.console'), end: false, icon: LayoutDashboard }].map((l) => (
+                  <NavLink key={l.to} to={l.to} end={l.end} className={({ isActive }) => clsx('rounded-lg px-3 py-2.5 text-sm', isActive ? 'bg-bg-2 font-semibold text-fg' : 'text-muted')}>{l.label}</NavLink>
                 ))}
               </div>
             </motion.nav>
@@ -78,18 +72,14 @@ export function PublicLayout() {
       </header>
 
       <main id="main" className="flex-1">
-        <AnimatePresence mode="wait">
-          <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}>
-            <Outlet />
-          </motion.div>
-        </AnimatePresence>
+        <Outlet />
       </main>
 
-      <footer className="border-t border-line bg-card/60">
+      <footer className="border-t border-line bg-bg-2">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
             <Logo />
-            <p className="mt-3 max-w-sm text-sm text-muted">{t('common.tagline')}</p>
+            <p className="mt-3 max-w-sm text-[15px] text-muted">{t('common.tagline')}</p>
           </div>
           <div className="text-sm">
             <p className="kicker mb-3">{t('landing.footerCitizens')}</p>

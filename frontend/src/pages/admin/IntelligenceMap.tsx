@@ -217,7 +217,7 @@ export default function IntelligenceMap() {
                   {cluster.map((p) => (
                     <li key={p.reference_code}><button onClick={() => setSelected(p.reference_code)} className="flex w-full items-start gap-2.5 px-4 py-3 text-left hover:bg-tint/[0.03]">
                       <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: URGENCY_META[officialUrgency(p)].color }} />
-                      <span className="min-w-0 flex-1"><span className="block truncate text-sm">{p.summary}</span><span className="text-[11px] text-dim">{p.reference_code} · {officialDepartment(p)} · {p.status}</span></span>
+                      <span className="min-w-0 flex-1"><span className="block truncate text-sm">{p.summary}</span><span className="text-[11px] text-dim">{p.reference_code}, {officialDepartment(p)}, {p.status}</span></span>
                     </button></li>
                   ))}
                 </ul>
@@ -226,7 +226,7 @@ export default function IntelligenceMap() {
               <div className="flex h-full flex-col overflow-auto">
                 <div className="border-b border-line px-4 py-3">
                   <h2 className="flex items-center gap-2 text-sm font-semibold"><Flame className="size-4 text-crit" /> Top Hotspot Zones (Demo Clusters)</h2>
-                  <p className="mt-0.5 text-[11px] text-dim">3+ related petitions in one locality · {hs?.source === 'backend' ? 'from backend' : 'computed from loaded petitions'}</p>
+                  <p className="mt-0.5 text-[11px] text-dim">3+ related petitions in one locality, {hs?.source === 'backend' ? 'from backend' : 'computed from loaded petitions'}</p>
                 </div>
                 <ul className="divide-y divide-line">
                   {hs == null ? <li className="space-y-2 p-4"><Skeleton className="h-14" /><Skeleton className="h-14" /></li> : hs.data.length ? hs.data.slice(0, 8).map((h) => {
@@ -234,7 +234,7 @@ export default function IntelligenceMap() {
                     return (
                       <li key={h.key}><button onClick={() => { fly(h.latitude, h.longitude, 16); setCluster(filtered.filter((p) => h.petition_refs.includes(p.reference_code))) }} className="flex w-full items-center gap-2.5 px-4 py-3 text-left hover:bg-tint/[0.03]">
                         <span className="grid size-7 place-items-center rounded-lg" style={{ background: `${m.color}1c`, color: m.color }}><m.icon className="size-3.5" /></span>
-                        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{h.location_name}</span><span className="text-xs text-dim">{h.department} · {h.open_count} open</span></span>
+                        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{h.location_name}</span><span className="text-xs text-dim">{h.department}, {h.open_count} open</span></span>
                         <span className="rounded-full px-2 py-0.5 text-xs font-semibold text-white" style={{ background: URGENCY_META[h.top_urgency].color }}>{h.count}×</span>
                       </button></li>
                     )

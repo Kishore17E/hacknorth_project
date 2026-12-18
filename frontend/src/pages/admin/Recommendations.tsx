@@ -62,12 +62,12 @@ export default function Recommendations() {
         <div className="sm:ml-auto"><Segmented label="Show" value={show} onChange={setShow} options={[{ value: 'pending', label: 'Awaiting decision' }, { value: 'all', label: 'All' }]} /></div>
       </div>
 
-      <div className="rounded-xl border border-line bg-bg-2/50 px-4 py-3 text-xs leading-relaxed text-muted">
+      <div className="rounded-lg border border-line bg-bg-2/50 px-4 py-3 text-xs leading-relaxed text-muted">
         <span className="font-medium text-fg">How these are produced:</span> transparent rules over department, urgency and petition history: critical electricity → immediate safety inspection; 2+ water complaints in one area → inspect shared pipeline; repeated road/pothole complaints → prioritise road inspection; 2+ sanitation complaints → area-level cleaning; similar health complaints → public health assessment; other critical complaints → faster human review. Backend recommendations, when available, are labelled “Backend model”.
       </div>
 
       {loading && !petitions.length ? (
-        <div className="grid gap-4 lg:grid-cols-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-64 rounded-2xl" />)}</div>
+        <div className="grid gap-4 lg:grid-cols-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-64 rounded-[10px]" />)}</div>
       ) : !list.length ? (
         <div className="panel"><EmptyState title={all.length ? 'No recommendations match these filters' : 'No recommendations right now'} hint={all.length ? undefined : 'Recommendations appear when related open petitions cluster or a critical petition is open.'} /></div>
       ) : (

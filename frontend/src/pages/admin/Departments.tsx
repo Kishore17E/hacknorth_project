@@ -69,8 +69,8 @@ function Overview({ petitions }: { petitions: Petition[] }) {
             <Link key={d} to={`/admin/departments/${d}`} className="panel group relative overflow-hidden p-5 transition-colors hover:border-cyan/40">
               <span className="absolute inset-x-0 top-0 h-1" style={{ background: m.color }} />
               <div className="flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-xl" style={{ background: `${m.color}1c`, color: m.color }}><m.icon className="size-5" /></span>
-                <div><h2 className="font-semibold">{d}</h2><p className="text-xs text-muted">{open.length} open · {ps.length} total</p></div>
+                <span className="grid size-11 place-items-center rounded-lg" style={{ background: `${m.color}1c`, color: m.color }}><m.icon className="size-5" /></span>
+                <div><h2 className="font-semibold">{d}</h2><p className="text-xs text-muted">{open.length} open, {ps.length} total</p></div>
                 <ArrowUpRight className="ml-auto size-4 text-dim transition-colors group-hover:text-cyan" />
               </div>
               <div className="mt-4 grid grid-cols-4 gap-2 text-center">
@@ -114,7 +114,7 @@ export default function Departments() {
   }, [petitions, d])
 
   if (error && !petitions.length) return <div className="panel"><ErrorState message={error} onRetry={reload} /></div>
-  if (loading && !petitions.length) return <Skeleton className="h-96 rounded-2xl" />
+  if (loading && !petitions.length) return <Skeleton className="h-96 rounded-[10px]" />
   if (!d || !data) return <Overview petitions={petitions} />
   const m = DEPT_META[d]
 
@@ -122,7 +122,7 @@ export default function Departments() {
     <div className="space-y-6">
       <Link to="/admin/departments" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg"><ArrowLeft className="size-4" /> All departments</Link>
       <div className="flex flex-wrap items-center gap-4">
-        <span className="grid size-14 place-items-center rounded-2xl" style={{ background: `${m.color}1f`, color: m.color }}><m.icon className="size-7" /></span>
+        <span className="grid size-14 place-items-center rounded-[10px]" style={{ background: `${m.color}1f`, color: m.color }}><m.icon className="size-7" /></span>
         <div>
           <p className="eyebrow">Department workspace</p>
           <h1 className="text-2xl font-semibold sm:text-[28px]">{d}</h1>
@@ -133,7 +133,7 @@ export default function Departments() {
       </div>
 
       {data.overdue + data.unassigned > 0 && (
-        <div className="grid gap-3 rounded-2xl border border-high/30 bg-high/[0.07] p-4 md:grid-cols-2">
+        <div className="grid gap-3 rounded-[10px] border border-high/30 bg-high/[0.07] p-4 md:grid-cols-2">
           <p className="flex items-center gap-2 text-sm"><AlarmClock className="size-4 text-high" /><span><span className="font-semibold">{data.overdue} past the demo SLA.</span> <span className="text-muted">Sorted to the top of the queue below.</span></span></p>
           <p className="flex items-center gap-2 text-sm"><UserPlus className="size-4 text-med" /><span><span className="font-semibold">{data.unassigned} unassigned.</span> <span className="text-muted">Assign a field team from the queue.</span></span></p>
         </div>
@@ -150,13 +150,13 @@ export default function Departments() {
         <Panel title="Priority queue" subtitle="Open petitions by urgency, then time left against the demo SLA" bodyClass="p-0">
           <div className="max-h-[520px] overflow-auto">
             <table className="w-full min-w-[640px] text-sm">
-              <thead className="sticky top-0 bg-card"><tr className="border-b border-line text-left text-[11px] tracking-wider text-dim uppercase"><th className="px-4 py-2.5 font-medium">Petition</th><th className="px-4 py-2.5 font-medium">Urgency</th><th className="px-4 py-2.5 font-medium">SLA</th><th className="px-4 py-2.5 font-medium">Status</th><th className="px-4 py-2.5 font-medium">Assign</th></tr></thead>
+              <thead className="sticky top-0 bg-card"><tr className="border-b border-line text-left text-[13px] text-dim"><th className="px-4 py-2.5 font-medium">Petition</th><th className="px-4 py-2.5 font-medium">Urgency</th><th className="px-4 py-2.5 font-medium">SLA</th><th className="px-4 py-2.5 font-medium">Status</th><th className="px-4 py-2.5 font-medium">Assign</th></tr></thead>
               <tbody className="divide-y divide-line">
                 {data.queue.map((p) => {
                   const s = slaInfo(p)
                   return (
                     <tr key={p.reference_code} className="cursor-pointer hover:bg-tint/[0.03]" onClick={() => navigate(`/admin/petitions/${p.reference_code}`)}>
-                      <td className="max-w-[280px] px-4 py-2.5"><p className="truncate font-medium">{p.summary}</p><p className="text-[11px] text-dim">{p.reference_code} · {p.location_name?.split(',')[0]} · {timeAgo(p.created_at)}</p></td>
+                      <td className="max-w-[280px] px-4 py-2.5"><p className="truncate font-medium">{p.summary}</p><p className="text-[11px] text-dim">{p.reference_code}, {p.location_name?.split(',')[0]}, {timeAgo(p.created_at)}</p></td>
                       <td className="px-4 py-2.5"><UrgencyBadge urgency={officialUrgency(p)} /></td>
                       <td className={clsx('px-4 py-2.5 text-xs whitespace-nowrap tabular-nums', s.overdue ? 'font-medium text-crit' : s.nearing ? 'text-high' : 'text-muted')}>{fmtRemaining(s.remainingH)}</td>
                       <td className="px-4 py-2.5"><StatusBadge status={p.status} /></td>

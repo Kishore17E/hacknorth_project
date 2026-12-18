@@ -40,14 +40,13 @@ export default function Emergency() {
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl border border-crit/30 p-6 sm:p-8" style={{ background: 'linear-gradient(135deg, color-mix(in srgb, var(--cp-crit) 22%, var(--cp-card)), var(--cp-card) 55%, color-mix(in srgb, var(--cp-high) 14%, var(--cp-card)))' }}>
-        <div className="pointer-events-none absolute -top-16 -right-16 size-64 rounded-full bg-crit/20 blur-3xl" />
+      <section className="relative overflow-hidden rounded-[10px] border border-crit/40 border-l-4 border-l-crit bg-card p-6 sm:p-8">
         <div className="relative flex flex-wrap items-start gap-4">
-          <span className="relative grid size-14 place-items-center rounded-2xl bg-crit text-white shadow-lg shadow-crit/40">
-            <Siren className="size-7" /><span className="absolute inset-0 animate-pulse-ring rounded-2xl border-2 border-crit" />
+          <span className="relative grid size-12 place-items-center rounded-lg bg-crit text-white">
+            <Siren className="size-6" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-[11px] tracking-[0.16em] text-crit uppercase">Emergency response desk</p>
+            <p className="text-[14px] font-semibold text-crit">Emergency response desk</p>
             <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">Emergency petitions</h1>
             <p className="mt-1 max-w-2xl text-sm text-muted">Open critical and high-urgency petitions, sorted by time left against the demo SLA. Every action here is a recorded officer decision. {IS_MOCK && <DemoTag className="ml-1 align-middle" />}</p>
           </div>
@@ -59,7 +58,7 @@ export default function Emergency() {
             { l: 'Past SLA', v: groups.overdue.length, i: AlarmClock, c: 'var(--cp-crit)' },
             { l: 'Unassigned', v: groups.unassigned.length, i: UserPlus, c: 'var(--cp-med)' },
           ].map((s) => (
-            <div key={s.l} className="rounded-2xl border border-line bg-bg/40 p-4 backdrop-blur">
+            <div key={s.l} className="rounded-[10px] border border-line bg-bg/40 p-4 backdrop-blur">
               <s.i className="size-4" style={{ color: s.c }} />
               <p className="mt-2 font-display text-3xl font-semibold tabular-nums">{loading && !petitions.length ? '—' : s.v}</p>
               <p className="text-xs text-muted">{s.l}</p>
@@ -77,7 +76,7 @@ export default function Emergency() {
 
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <div className="space-y-3">
-          {loading && !petitions.length ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-40 rounded-2xl" />) : list.length ? list.slice(0, 30).map((p, i) => <TriageCard key={p.reference_code} p={p} i={i} actions={actions} />) : (
+          {loading && !petitions.length ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-40 rounded-[10px]" />) : list.length ? list.slice(0, 30).map((p, i) => <TriageCard key={p.reference_code} p={p} i={i} actions={actions} />) : (
             <div className="panel"><EmptyState icon={<ShieldAlert className="size-5" />} title="Nothing in this view" hint="No open petitions match this emergency filter." /></div>
           )}
           {list.length > 30 && <p className="text-center text-xs text-dim">Showing the 30 most time-critical of {list.length}.</p>}
@@ -104,7 +103,7 @@ export default function Emergency() {
                 )
               })}
             </ul>
-            <p className="mt-3 text-[11px] text-dim">Red: critical · Orange: high</p>
+            <p className="mt-3 text-[11px] text-dim">Red: critical, Orange: high</p>
           </Panel>
           <Panel title="Response protocol" subtitle="Guidance for officers">
             <ol className="list-decimal space-y-2 pl-5 text-sm text-muted">

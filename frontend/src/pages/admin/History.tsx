@@ -42,8 +42,8 @@ function Row({ p, maxDays }: { p: Petition; maxDays: number }) {
         <div className="grid gap-6 bg-bg-2/40 px-5 pt-2 pb-5 md:grid-cols-[1fr_1.2fr]">
           <StatusTimeline p={p} />
           <div className="space-y-3 text-sm">
-            <div className="rounded-xl border border-ok/30 bg-ok/[0.07] p-3"><p className="kicker text-ok">Resolution</p><p className="mt-1">{p.resolution_note ?? '—'}</p><p className="mt-1 text-xs text-dim">{fmtDateTime(p.resolved_at)}</p></div>
-            <p className="rounded-xl border border-line bg-card p-3 text-muted" dir="auto">{p.translated_text ?? p.text}</p>
+            <div className="rounded-lg border border-ok/30 bg-ok/[0.07] p-3"><p className="kicker text-ok">Resolution</p><p className="mt-1">{p.resolution_note ?? '—'}</p><p className="mt-1 text-xs text-dim">{fmtDateTime(p.resolved_at)}</p></div>
+            <p className="rounded-lg border border-line bg-card p-3 text-muted" dir="auto">{p.translated_text ?? p.text}</p>
             {(p.notes?.length ?? 0) > 0 && <ul className="space-y-1.5">{p.notes!.map((n, i) => <li key={i} className="rounded-lg bg-card p-2 text-xs"><span className="text-muted">{n.author}:</span> {n.text}</li>)}</ul>}
             <Link to={`/admin/petitions/${p.reference_code}`} className="btn btn-ghost btn-sm">Open full record <ArrowUpRight className="size-3.5" /></Link>
           </div>
@@ -77,7 +77,7 @@ export default function History() {
         actions={<button onClick={() => exportPetitionsCsv(list, 'civicpulse-history')} disabled={!list.length} className="btn btn-ghost btn-sm"><Download className="size-3.5" /> Export CSV</button>} />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {loading && !petitions.length ? [0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28 rounded-2xl" />) : (
+        {loading && !petitions.length ? [0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28 rounded-[10px]" />) : (
           <>
             <StatCard label="Resolved / closed" value={done.length} icon={CheckCircle2} color="#3DDC97" hint={`${Math.round((done.length / (petitions.length || 1)) * 100)}% of all petitions`} />
             <StatCard label="Avg. days to resolve" value={Math.round(avg * 10) / 10} icon={Timer} color="#D08A2C" hint="Submission → resolution" />

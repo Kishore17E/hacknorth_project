@@ -64,7 +64,7 @@ export default function SettingsPage() {
 
       <section id="connection" className="panel mb-6 scroll-mt-24 p-5 sm:p-6">
         <div className="flex flex-wrap items-start gap-4">
-          <div className="grid size-11 place-items-center rounded-xl bg-cyan/10 text-cyan"><Database className="size-5" /></div>
+          <div className="grid size-11 place-items-center rounded-lg bg-cyan/10 text-cyan"><Database className="size-5" /></div>
           <div className="min-w-0 flex-1">
             <h2 className="text-lg font-semibold">Data mode & FastAPI backend</h2>
             <p className="text-sm text-muted">Switch between standalone demo mode and your teammate’s Python FastAPI server. Saved in this browser; the app reloads.</p>
@@ -80,10 +80,10 @@ export default function SettingsPage() {
           <button onClick={() => saveConnection({ url: url.trim() })} disabled={!url.trim() || url.trim() === API_BASE_URL} className="btn btn-ghost">Save URL</button>
           <button onClick={runTest} disabled={!url.trim() || testing} className="btn btn-primary">{testing ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}Test connection</button>
         </div>
-        <div className="mt-3 rounded-xl border border-line bg-bg-2/60 px-4 py-3 text-sm">
+        <div className="mt-3 rounded-lg border border-line bg-bg-2/60 px-4 py-3 text-sm">
           <span className="text-muted">Status: </span>
           <span className="font-medium">{DATA_MODE === 'mock' ? 'Running in standalone demo mode' : `Live API mode → ${API_BASE_URL} (${connection})`}</span>
-          {test && <p className={clsx('mt-1 text-xs', test.ok ? 'text-ok' : 'text-crit')}>{test.ok ? '✓ Reachable' : '✕ Not reachable'}: {test.detail} · {test.ms} ms</p>}
+          {test && <p className={clsx('mt-1 text-xs', test.ok ? 'text-ok' : 'text-crit')}>{test.ok ? '✓ Reachable' : '✕ Not reachable'}: {test.detail}, {test.ms} ms</p>}
           {HAS_OVERRIDE && <p className="mt-1 text-xs text-dim">Overriding .env (default {ENV_API_BASE_URL}). <button onClick={() => saveConnection(null)} className="text-cyan hover:underline">Reset to .env</button></p>}
         </div>
       </section>
@@ -118,7 +118,7 @@ export default function SettingsPage() {
             <div className="flex flex-wrap gap-2">
               {([['auto', 'Auto', SunMoon, 'Black and red'], ['light', 'Light', Sun, ''], ['dark', 'Dark', Moon, '']] as const).map(([v, l, Icon, hint]) => (
                 <button key={v} onClick={() => set('theme', v, 'Theme updated')} aria-pressed={settings.theme === v} title={hint}
-                  className={clsx('flex items-center gap-2 rounded-xl border px-3 py-2 text-sm', settings.theme === v ? 'border-cyan/60 bg-cyan/10' : 'border-line-2 text-muted hover:text-fg')}><Icon className="size-4" />{l}</button>
+                  className={clsx('flex items-center gap-2 rounded-lg border px-3 py-2 text-sm', settings.theme === v ? 'border-cyan/60 bg-cyan/10' : 'border-line-2 text-muted hover:text-fg')}><Icon className="size-4" />{l}</button>
               ))}
             </div>
           </Row>
@@ -130,9 +130,9 @@ export default function SettingsPage() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {LANGUAGES.map((l) => (
               <button key={l.code} onClick={() => { void setLanguage(l.code); toast('success', l.native) }} aria-pressed={i18n.language === l.code}
-                className={clsx('rounded-xl border px-3 py-2 text-left text-sm', i18n.language === l.code ? 'border-cyan/60 bg-cyan/10' : 'border-line-2 hover:border-cyan/40')}>
+                className={clsx('rounded-lg border px-3 py-2 text-left text-sm', i18n.language === l.code ? 'border-cyan/60 bg-cyan/10' : 'border-line-2 hover:border-cyan/40')}>
                 <span className="block font-medium" lang={l.code}>{l.native}</span>
-                <span className="text-[11px] text-dim">{l.english}{l.coverage === 'partial' ? ' · partial' : ''}</span>
+                <span className="text-[11px] text-dim">{l.english}{l.coverage === 'partial' ? ', partial' : ''}</span>
               </button>
             ))}
           </div>
@@ -153,7 +153,7 @@ export default function SettingsPage() {
               const m = DEPT_META[d]
               return (
                 <button key={d} aria-pressed={on} onClick={() => set('myDepartments', on ? settings.myDepartments.filter((x) => x !== d) : [...settings.myDepartments, d], 'Departments updated')}
-                  className={clsx('inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm', on ? 'border-transparent text-white' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}>
+                  className={clsx('inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm', on ? 'border-transparent text-white' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}>
                   <m.icon className="size-4" />{d}
                 </button>
               )
