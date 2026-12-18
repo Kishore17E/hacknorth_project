@@ -130,7 +130,7 @@ export default function PetitionDetail() {
             <StatusBadge status={p.status} />
             <UrgencyBadge urgency={officialUrgency(p)} />
             <DepartmentBadge department={officialDepartment(p)} />
-            {p.incident_id && <button onClick={() => setTab('duplicates')} className="inline-flex items-center gap-1 rounded-full bg-violet/15 px-2.5 py-0.5 text-xs font-medium text-violet "><GitMerge className="size-3" />{p.incident_id}</button>}
+            {p.incident_id && <button onClick={() => setTab('duplicates')} className="tag tag-out"><GitMerge className="size-3" />{p.incident_id}</button>}
             {(p.reopened_count ?? 0) > 0 && <span className="rounded-full bg-crit/15 px-2.5 py-0.5 text-xs font-medium text-crit ">Reopened by citizen</span>}
             <button onClick={() => { toggleBookmark(p.reference_code); toast('info', isBookmarked(p.reference_code) ? 'Bookmark removed' : 'Bookmarked', p.reference_code) }} aria-pressed={isBookmarked(p.reference_code)} className="btn btn-ghost btn-sm ml-auto">
               <Bookmark className={`size-3.5 ${isBookmarked(p.reference_code) ? 'fill-current text-fg' : ''}`} />{isBookmarked(p.reference_code) ? 'Bookmarked' : 'Bookmark'}
