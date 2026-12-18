@@ -141,7 +141,7 @@ export const mockBackend = {
     p.incident_primary = null
     return wait(p, 300)
   },
-  feedback: (ref: string, rating: 1 | 2 | 3 | 4 | 5, comment: string, reopen: boolean) => {
+  feedback: (ref: string, rating: 1 | 2 | 3 | 4 | 5 | null, comment: string, reopen: boolean) => {
     const p = findByRef(ref)
     if (!p) return Promise.reject(new Error('Petition not found.'))
     const now = new Date().toISOString()

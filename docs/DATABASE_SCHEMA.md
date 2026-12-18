@@ -24,4 +24,4 @@ SQLite stores each submitted review in `review_events` with integer primary key 
 
 ## Incident links, citizen feedback and evidence
 
-incident_members maps each linked petition to a lead petition. feedback stores one rating per resolution with an optional reopen request. evidence stores bounded binary attachments by generated key, media type, size and timestamp. These tables are created automatically on startup. Access is unauthenticated and intended only for local synthetic demos.
+incident_members maps each linked petition to a lead petition. feedback stores one evaluation per resolution: a rating, a reopen request, or both. A reopen without a rating stores a null rating. Startup rebuilds an older feedback table whose rating column was NOT NULL and keeps its rows. evidence stores bounded binary attachments by generated key, media type, size and timestamp. These tables are created automatically on startup. Access is unauthenticated and intended only for local synthetic demos.

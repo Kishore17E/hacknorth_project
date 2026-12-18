@@ -26,7 +26,7 @@ export default function Transparency() {
   const s = useMemo(() => {
     const done = ps.filter((p) => !isOpen(p) && p.resolved_at)
     const crit = done.filter((p) => officialUrgency(p) === 'Critical')
-    const rated = ps.filter((p) => p.feedback)
+    const rated = ps.filter((p) => p.feedback?.rating != null)
     const depts = DEPARTMENTS.map((d) => {
       const list = ps.filter((p) => officialDepartment(p) === d)
       const fin = list.filter((p) => !isOpen(p) && p.resolved_at)
@@ -42,7 +42,7 @@ export default function Transparency() {
       resolvedPct: ps.length ? Math.round((done.length / ps.length) * 100) : 0,
       median: median(done.map(daysToResolve)),
       critOnTime: crit.length ? Math.round((crit.filter(onTime).length / crit.length) * 100) : null,
-      rating: rated.length ? rated.reduce((n, p) => n + p.feedback!.rating, 0) / rated.length : null,
+      rating: rated.length ? rated.reduce((n, p) => n + p.feedback!.rating!, 0) / rated.length : null,
       rated: rated.length,
       depts,
       cats: [...cats].sort((a, b) => b[1] - a[1]).slice(0, 8),

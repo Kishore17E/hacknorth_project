@@ -34,7 +34,8 @@ export interface HumanReview {
 
 /** Citizen feedback after resolution. */
 export interface CitizenFeedback {
-  rating: 1 | 2 | 3 | 4 | 5
+  /** Null when the citizen reopened without rating the fix. */
+  rating: 1 | 2 | 3 | 4 | 5 | null
   comment?: string
   reopened: boolean
   at: string

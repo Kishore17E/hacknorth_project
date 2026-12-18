@@ -36,6 +36,15 @@ def open_store(path):
         columns = inspect(conn).get_columns("petitions")
         if not any(column["name"] == "address" for column in columns):
             conn.exec_driver_sql("ALTER TABLE petitions ADD COLUMN address TEXT")
+        feedback = metadata.tables.get("feedback")
+        if feedback is not None and any(c["name"] == "rating" and not c["nullable"]
+                                        for c in inspect(conn).get_columns("feedback")):
+            # Reopening no longer requires a rating; SQLite cannot drop NOT NULL in place.
+            conn.exec_driver_sql("ALTER TABLE feedback RENAME TO feedback_v1")
+            feedback.create(conn)
+            names = ", ".join(c.name for c in feedback.c)
+            conn.exec_driver_sql(f"INSERT INTO feedback ({names}) SELECT {names} FROM feedback_v1")
+            conn.exec_driver_sql("DROP TABLE feedback_v1")
     return engine
 
 

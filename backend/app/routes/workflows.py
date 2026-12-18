@@ -4,7 +4,7 @@ from datetime import datetime
 from uuid import uuid4
 
 from fastapi import APIRouter, HTTPException, Request, UploadFile, Response
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import Column, ForeignKey, Integer, LargeBinary, Table, Text, select, update
 
 from app.database.store import events, metadata, petitions
@@ -18,7 +18,7 @@ members = Table("incident_members", metadata,
 feedback = Table("feedback", metadata,
     Column("id", Integer, primary_key=True),
     Column("petition_id", ForeignKey("petitions.id"), nullable=False),
-    Column("rating", Integer, nullable=False), Column("comment", Text),
+    Column("rating", Integer), Column("comment", Text),
     Column("reopened", Integer, nullable=False), Column("at", Text, nullable=False))
 media = Table("evidence", metadata,
     Column("id", Text, primary_key=True),
@@ -53,9 +53,16 @@ def enrich(conn, items):
 
 class Rating(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
-    rating: int = Field(ge=1, le=5, strict=True)
+    rating: int | None = Field(None, ge=1, le=5, strict=True)
     comment: str | None = Field(None, max_length=1000)
     reopen: bool = Field(False, strict=True)
+
+    @model_validator(mode="after")
+    def rating_or_reopen(self):
+        # A reopen says "not fixed"; inventing a star rating for it would skew satisfaction.
+        if self.rating is None and not self.reopen:
+            raise ValueError("A rating is required unless the petition is reopened")
+        return self
 
 
 @router.post("/petitions/{code}/feedback")

@@ -50,6 +50,35 @@ def test_reopen_and_rate_again(client):
     assert client.post(url, json=body).status_code == 409
 
 
+def test_reopen_without_rating(client):
+    path = "/api/petitions/" + create(client)
+    url = path + "/feedback"
+    client.patch(path + "/review", json={"status": "resolved"})
+    assert client.post(url, json={"comment": "No stars"}).status_code == 422
+    saved = client.post(url, json={"reopen": True})
+    assert saved.status_code == 200
+    assert saved.json()["feedback"]["rating"] is None
+    assert saved.json()["status"] == "under_review"
+
+
+def test_legacy_feedback_table_accepts_missing_rating(tmp_path):
+    import sqlite3
+    from app.database.store import open_store
+    db = tmp_path / "legacy.db"
+    with sqlite3.connect(db) as conn:
+        conn.execute("CREATE TABLE petitions (id INTEGER PRIMARY KEY)")
+        conn.execute("CREATE TABLE feedback (id INTEGER PRIMARY KEY, petition_id INTEGER NOT NULL "
+                     "REFERENCES petitions(id), rating INTEGER NOT NULL, comment TEXT, "
+                     "reopened INTEGER NOT NULL, at TEXT NOT NULL)")
+        conn.execute("INSERT INTO petitions VALUES (1)")
+        conn.execute("INSERT INTO feedback VALUES (1, 1, 4, 'kept', 0, '2026-01-01')")
+    open_store(db).dispose()
+    with sqlite3.connect(db) as conn:
+        conn.execute("INSERT INTO feedback VALUES (2, 1, NULL, NULL, 1, '2026-01-02')")
+        assert conn.execute("SELECT rating, comment FROM feedback ORDER BY id").fetchall() == [
+            (4, "kept"), (None, None)]
+
+
 def test_upload_and_retrieve(client):
     path = "/api/petitions/" + create(client)
     url = path + "/evidence"

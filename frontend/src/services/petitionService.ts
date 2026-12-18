@@ -131,7 +131,7 @@ export const petitionService = {
   },
 
   /** Citizen feedback / reopen. API mode: POST /api/petitions/{id}/feedback. */
-  async feedback(p: Petition, rating: 1 | 2 | 3 | 4 | 5, comment: string, reopen: boolean): Promise<{ petition: Petition; persisted: boolean }> {
+  async feedback(p: Petition, rating: 1 | 2 | 3 | 4 | 5 | null, comment: string, reopen: boolean): Promise<{ petition: Petition; persisted: boolean }> {
     if (IS_MOCK) return { petition: await mockBackend.feedback(p.reference_code, rating, comment, reopen), persisted: true }
     try {
       const res = await optional('POST /api/petitions/{id}/feedback', () => http.post(`/api/petitions/${enc(String(p.id))}/feedback`, { rating, comment: comment || null, reopen }))

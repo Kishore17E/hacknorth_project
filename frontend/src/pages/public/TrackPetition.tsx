@@ -25,7 +25,8 @@ function FeedbackCard({ p, onDone }: { p: Petition; onDone: (p: Petition) => voi
   const send = async (reopen: boolean) => {
     setBusy(reopen ? 'reopen' : 'rate')
     try {
-      const res = await petitionService.feedback(p, (rating || (reopen ? 1 : 5)) as 1 | 2 | 3 | 4 | 5, comment.trim(), reopen)
+      // Reopening without stars sends no rating rather than inventing one.
+      const res = await petitionService.feedback(p, rating || null, comment.trim(), reopen)
       onDone(res.petition)
       toast(res.persisted ? 'success' : 'warn', reopen ? t('track.fbReopened') : t('track.fbThanks'), res.persisted ? undefined : t('track.fbSessionOnly'))
     } catch (e) {
@@ -38,7 +39,7 @@ function FeedbackCard({ p, onDone }: { p: Petition; onDone: (p: Petition) => voi
     return (
       <div className={`panel p-5 ${p.feedback.reopened ? 'border-crit/30' : 'border-ok/30'}`}>
         <p className="flex items-center gap-2 text-sm font-semibold">{p.feedback.reopened ? <RotateCcw className="size-4 text-crit" /> : <CheckCircle2 className="size-4 text-ok" />}{p.feedback.reopened ? t('track.fbReopened') : t('track.fbThanks')}</p>
-        <p className="mt-2 flex items-center gap-1 text-sm text-muted">{t('track.fbYour')}: {[1, 2, 3, 4, 5].map((n) => <Star key={n} className={`size-4 ${n <= p.feedback!.rating ? 'fill-current text-gold' : 'text-dim'}`} />)}</p>
+        {p.feedback.rating != null && <p className="mt-2 flex items-center gap-1 text-sm text-muted">{t('track.fbYour')}: {[1, 2, 3, 4, 5].map((n) => <Star key={n} className={`size-4 ${n <= p.feedback!.rating! ? 'fill-current text-gold' : 'text-dim'}`} />)}</p>}
         {p.feedback.comment && <p className="mt-1 text-sm text-muted" dir="auto">“{p.feedback.comment}”</p>}
       </div>
     )
