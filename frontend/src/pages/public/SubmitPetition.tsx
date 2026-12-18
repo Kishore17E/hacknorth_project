@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, CircleHelp, Copy, FileText, GitMerge, Globe, ImageIcon, Loader2, LocateFixed, MapPin, Mic, MicOff, PenLine, RotateCcw, Save, Search, Sparkles } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { EvidenceUploader, type PendingFile } from '../../components/evidence/EvidenceUploader'
 import { LocationPicker } from '../../components/maps/LocationPicker'
 import { DemoTag, DepartmentBadge, StatusBadge, UrgencyBadge } from '../../components/ui/Badges'
@@ -79,10 +79,12 @@ export default function SubmitPetition() {
   const toast = useToast()
   const { upsert } = usePetitions()
   const empty = useMemo<Form>(() => ({ dept: null, title: '', text: '', language: i18n.language || 'en', location_name: '', address: '', latitude: null, longitude: null, location_is_demo: true, locConfirmed: false, confirm: false }), [i18n.language])
-  const [f, setF] = useState<Form>(empty)
+  const [params] = useSearchParams()
+  const initialDept = DEPARTMENTS.find(d => d === params.get('department'))
+  const [f, setF] = useState<Form>(() => ({ ...empty, dept: initialDept ?? null }))
   const [photos, setPhotos] = useState<PendingFile[]>([])
   const [video, setVideo] = useState<PendingFile | null>(null)
-  const [step, setStep] = useState(0)
+  const [step, setStep] = useState(initialDept ? 1 : 0)
   const [touched, setTouched] = useState<Record<number, boolean>>({})
   const [locQuery, setLocQuery] = useState('')
   const [osm, setOsm] = useState<GeoResult[] | null>(null)
@@ -254,7 +256,7 @@ export default function SubmitPetition() {
         <div className="panel mt-8 p-4 sm:p-5"><Stepper step={step} onJump={setStep} /></div>
 
         <AnimatePresence mode="wait">
-          <motion.div key={step} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }} className="mt-5">
+          <motion.div key={step} initial={{ opacity: 0, x: 26, scale: 0.985 }} animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }} className="mt-5">
             {step === 0 && (
               <div className="panel p-5 sm:p-7">
                 <h2 className="text-lg font-semibold">{t('submit.typeTitle')}</h2>

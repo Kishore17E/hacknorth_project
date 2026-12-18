@@ -1,16 +1,9 @@
-export function Logo({ compact, tagline }: { compact?: boolean; tagline?: boolean }) {
-  return (
-    <span className="flex items-center gap-2.5">
-      <svg viewBox="0 0 32 32" className="size-9 shrink-0" aria-hidden>
-        <rect width="32" height="32" rx="9" className="fill-cyan" />
-        <path d="M5 17h5l3-7 4 13 3-8 2 2h5" fill="none" className="stroke-on-accent" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      {!compact && (
-        <span className="leading-tight">
-          <span className="block font-display text-[17px] font-bold tracking-tight">CivicPulse <span className="text-cyan">AI</span></span>
-          {tagline && <span className="block text-[10.5px] text-dim">CODENOVA · HackNorth PS 1.3</span>}
-        </span>
-      )}
-    </span>
-  )
+export function Logo({ compact }: { compact?: boolean; tagline?: boolean }) {
+  return <span className="civic-logo">
+    <svg viewBox="0 0 42 42" width="38" height="38" fill="none" aria-hidden>
+      <path fill="currentColor" d="M3 18a18 18 0 0 1 36 0c0 9-7 15-18 23C10 33 3 27 3 18Z"/>
+      <path className="pulse-line" d="M8 20h7l4-10 5 16 4-9 2 3h4" stroke="var(--cp-on-accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+    {!compact && <span>Civic<span>Pulse</span></span>}
+  </span>
 }

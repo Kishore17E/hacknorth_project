@@ -54,8 +54,9 @@ function TabBar() {
     navRef.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }, [pathname])
   return (
-    <div className="border-t border-line bg-bg-2/85">
+    <div className="officer-rail border-t border-line bg-bg-2/85">
       <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-4 px-4 sm:px-6">
+        <Link to="/" className="rail-brand"><Logo /></Link>
         <nav ref={navRef} className="-mx-1 flex items-center gap-1 overflow-x-auto px-1 py-1.5 [scrollbar-width:none]" aria-label="Government command workspace">
           {TABS.map(({ to, key, icon: Icon, end, badge }) => (
             <NavLink key={to} to={to} end={end}
@@ -64,7 +65,7 @@ function TabBar() {
                 <>
                   <Icon className="size-3.5 shrink-0" />
                   <span>{t(key)}</span>
-                  {badge && counts[badge] > 0 && (badge !== 'emergency' || settings.notifyCritical) && (
+                  {badge && ['emergency', 'pending'].includes(badge) && counts[badge] > 0 && (badge !== 'emergency' || settings.notifyCritical) && (
                     <span className={clsx('rounded-md px-1.5 py-0.5 font-mono text-[10px]', badge === 'emergency' || badge === 'escalations' ? (isActive ? 'bg-white/25' : `${badge === 'emergency' ? 'animate-pulse ' : ''}bg-crit text-white`) : isActive ? 'bg-black/20' : 'bg-tint/[0.08]')}>{counts[badge]}</span>
                   )}
                 </>
@@ -96,9 +97,8 @@ function OfficerBanner() {
 function PortalSwitch() {
   const { t } = useTranslation()
   return (
-    <div className="hidden shrink-0 items-center rounded-xl border border-line bg-bg-2 p-1 text-xs font-medium lg:inline-flex">
+    <div className="hidden shrink-0 items-center p-1 text-xs font-medium lg:inline-flex">
       <Link to="/" className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-dim transition hover:text-fg"><Home className="size-3.5" />{t('nav.citizenPortal')}</Link>
-      <span className="rounded-lg bg-cyan px-2.5 py-1 font-semibold text-on-accent shadow-sm">Gov Command</span>
     </div>
   )
 }
@@ -166,7 +166,7 @@ export function AdminLayout() {
   if (!settings.signedIn) return <Navigate to={`/login?next=${encodeURIComponent(pathname)}`} replace />
 
   return (
-    <div className="min-h-screen">
+    <div className="officer-shell min-h-screen">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[2000] focus:rounded-lg focus:bg-card focus:px-3 focus:py-2">{t('common.skipToContent')}</a>
       <header className="sticky top-0 z-[1000] border-b border-line bg-card">
         <OfflineBanner />
@@ -180,7 +180,7 @@ export function AdminLayout() {
           </div>
         )}
         <div className="mx-auto flex h-16 max-w-[1480px] items-center gap-3 px-4 sm:px-6">
-          <Link to="/" className="shrink-0" aria-label={t('common.appName')}><span className="sm:hidden"><Logo compact /></span><span className="hidden sm:block"><Logo tagline /></span></Link>
+          <Link to="/" className="officer-brand shrink-0" aria-label={t('common.appName')}><span className="sm:hidden"><Logo compact /></span><span className="hidden sm:block"><Logo tagline /></span></Link>
           <PortalSwitch />
           <button onClick={() => setPalette(true)} className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-xl border border-line bg-bg-2 px-3 text-left text-xs text-dim transition hover:border-cyan/40 md:max-w-xs xl:max-w-sm" aria-label={t('common.search')}>
             <Search className="size-4 shrink-0" /><span className="hidden truncate sm:inline">{t('nav.searchPlaceholder')}</span>
