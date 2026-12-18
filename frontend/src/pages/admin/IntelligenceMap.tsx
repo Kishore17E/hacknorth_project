@@ -40,7 +40,7 @@ function PetitionPanel({ p, onClose }: { p: Petition; onClose: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-start justify-between gap-2 border-b border-line px-4 py-3">
-        <div><p className="font-mono text-xs text-cyan">{p.reference_code}</p><p className="mt-0.5 text-[11px] text-dim">{timeAgo(p.created_at)}</p></div>
+        <div><p className="font-mono text-xs text-fg">{p.reference_code}</p><p className="mt-0.5 text-[12px] text-dim">{timeAgo(p.created_at)}</p></div>
         <button onClick={onClose} className="text-dim hover:text-fg" aria-label="Close panel"><X className="size-4" /></button>
       </div>
       <div className="flex-1 space-y-4 overflow-auto p-4">
@@ -49,20 +49,20 @@ function PetitionPanel({ p, onClose }: { p: Petition; onClose: () => void }) {
         <dl className="grid grid-cols-[90px_1fr] gap-y-2 text-sm">
           <dt className="text-dim">Department</dt><dd><DepartmentBadge department={officialDepartment(p)} /></dd>
           {p.category && <><dt className="text-dim">Type</dt><dd>{p.category}</dd></>}
-          <dt className="text-dim">Location</dt><dd>{p.location_name}{p.location_is_demo && <span className="block text-[11px] text-med">Approximate demo location</span>}</dd>
+          <dt className="text-dim">Location</dt><dd>{p.location_name}{p.location_is_demo && <span className="block text-[12px] text-med">Approximate demo location</span>}</dd>
           <dt className="text-dim">Submitted</dt><dd>{fmtDate(p.created_at)}</dd>
           {p.assignee && <><dt className="text-dim">Assigned</dt><dd>{p.assignee}</dd></>}
         </dl>
         {imgs.length > 0 && (
           <div>
-            <p className="kicker mb-2">Evidence</p>
+            <p className="field-label mb-2">Evidence</p>
             <div className="grid grid-cols-3 gap-1.5">
               {imgs.map((e, i) => <button key={e.id} onClick={() => setLb(i)} className="overflow-hidden rounded-lg ring-1 ring-line" aria-label={`Open ${e.file_name}`}><img src={e.thumb_url ?? e.url} alt={e.file_name} className="aspect-square w-full object-cover" loading="lazy" /></button>)}
             </div>
-            {imgs.some((e) => e.illustrative) && <p className="mt-1 text-[10px] text-med">Illustrative placeholders, not photographs.</p>}
+            {imgs.some((e) => e.illustrative) && <p className="mt-1 text-[12px] text-med">Illustrative placeholders, not photographs.</p>}
           </div>
         )}
-        <p className="rounded-lg bg-bg-2/60 p-2.5 text-[11px] text-dim">Exact addresses are never shown on the map.</p>
+        <p className="rounded-lg bg-bg-2/60 p-2.5 text-[12px] text-dim">Exact addresses are never shown on the map.</p>
       </div>
       <div className="border-t border-line p-3"><Link to={`/admin/petitions/${p.reference_code}`} className="btn btn-primary btn-sm w-full">Open full petition <ArrowUpRight className="size-3.5" /></Link></div>
       <Lightbox items={imgs} index={lb} onClose={() => setLb(null)} onIndex={setLb} meta={{ ref: p.reference_code, location: p.location_name ?? undefined }} />
@@ -134,7 +134,7 @@ export default function IntelligenceMap() {
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-dim" />
               <input value={q} onChange={(e) => setQ(e.target.value)} className="field h-9 py-0 pl-9" placeholder="Search a locality…" aria-label="Search location" />
               {locMatches.length > 0 && (
-                <ul className="panel-solid absolute z-[1100] mt-1 w-full p-1 shadow-xl">
+                <ul className="panel-solid absolute z-[1100] mt-1 w-full p-1 shadow-card">
                   {locMatches.map((l) => <li key={l.name}><button onClick={() => { fly(l.lat, l.lng); setQ(''); setView('map') }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-muted hover:bg-tint/5 hover:text-fg"><MapPin className="size-3.5" />{l.name}</button></li>)}
                 </ul>
               )}
@@ -143,7 +143,7 @@ export default function IntelligenceMap() {
               {DEPARTMENTS.map((d) => {
                 const on = depts.includes(d)
                 const m = DEPT_META[d]
-                return <button key={d} onClick={() => toggle(depts, d, setDepts)} aria-pressed={on} className={clsx('inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs', on ? 'border-transparent text-white' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}><m.icon className="size-3" />{d}</button>
+                return <button key={d} onClick={() => toggle(depts, d, setDepts)} aria-pressed={on} className={clsx('inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs', on ? 'border-transparent text-bg' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}><m.icon className="size-3" />{d}</button>
               })}
             </div>
             <div className="flex flex-wrap items-center gap-1.5 lg:ml-auto">
@@ -192,13 +192,13 @@ export default function IntelligenceMap() {
             )}
             <div className="pointer-events-none absolute bottom-6 left-3 z-[500]"><MapLegend /></div>
             <div className="absolute top-3 right-3 z-[500] flex flex-col items-end gap-2">
-              <div className="panel-solid flex gap-1 p-1 shadow-lg" role="group" aria-label="Map layers">
+              <div className="panel-solid flex gap-1 p-1 shadow-card" role="group" aria-label="Map layers">
                 {([['markers', 'Markers', MapPin], ['heat', 'Heatmap', Thermometer], ['hotspots', 'Hotspots', Flame]] as const).map(([k, l, Icon]) => (
-                  <button key={k} onClick={() => setLayers((s) => ({ ...s, [k]: !s[k] }))} aria-pressed={layers[k]} className={clsx('inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs', layers[k] ? 'bg-cyan/15 text-cyan' : 'text-muted hover:text-fg')}><Icon className="size-3.5" />{l}</button>
+                  <button key={k} onClick={() => setLayers((s) => ({ ...s, [k]: !s[k] }))} aria-pressed={layers[k]} className={clsx('inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs', layers[k] ? 'bg-cyan/15 text-fg' : 'text-muted hover:text-fg')}><Icon className="size-3.5" />{l}</button>
                 ))}
               </div>
               <MapStyleSwitch />
-              <button onClick={() => fly(CITY.lat, CITY.lng, CITY.zoom)} className="btn btn-ghost btn-sm bg-card shadow-lg"><Layers className="size-3.5" /> Reset view</button>
+              <button onClick={() => fly(CITY.lat, CITY.lng, CITY.zoom)} className="btn btn-ghost btn-sm bg-card shadow-card"><Layers className="size-3.5" /> Reset view</button>
             </div>
           </div>
 
@@ -206,17 +206,17 @@ export default function IntelligenceMap() {
             {sel ? <PetitionPanel p={sel} onClose={() => setSelected(null)} /> : cluster ? (
               <div className="flex h-full flex-col">
                 <div className="flex items-center justify-between border-b border-line px-4 py-3">
-                  <div><p className="text-sm font-semibold">Cluster details</p><p className="text-[11px] text-dim">{cluster.length} petitions nearby</p></div>
+                  <div><p className="text-sm font-semibold">Cluster details</p><p className="text-[12px] text-dim">{cluster.length} petitions nearby</p></div>
                   <button onClick={() => setCluster(null)} className="text-dim hover:text-fg" aria-label="Close"><X className="size-4" /></button>
                 </div>
                 <div className="flex flex-wrap gap-1.5 border-b border-line px-4 py-2">
-                  {DEPARTMENTS.map((d) => { const n = cluster.filter((p) => officialDepartment(p) === d).length; return n ? <span key={d} className="rounded-full px-2 py-0.5 text-[11px] text-white" style={{ background: DEPT_META[d].color }}>{d} {n}</span> : null })}
+                  {DEPARTMENTS.map((d) => { const n = cluster.filter((p) => officialDepartment(p) === d).length; return n ? <span key={d} className="rounded-full px-2 py-0.5 text-[12px] text-bg" style={{ background: DEPT_META[d].color }}>{d} {n}</span> : null })}
                 </div>
                 <ul className="flex-1 divide-y divide-line overflow-auto">
                   {cluster.map((p) => (
                     <li key={p.reference_code}><button onClick={() => setSelected(p.reference_code)} className="flex w-full items-start gap-2.5 px-4 py-3 text-left hover:bg-tint/[0.03]">
                       <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: URGENCY_META[officialUrgency(p)].color }} />
-                      <span className="min-w-0 flex-1"><span className="block truncate text-sm">{p.summary}</span><span className="text-[11px] text-dim">{p.reference_code} · {officialDepartment(p)} · {p.status}</span></span>
+                      <span className="min-w-0 flex-1"><span className="block truncate text-sm">{p.summary}</span><span className="text-[12px] text-dim">{p.reference_code}, {officialDepartment(p)}, {p.status}</span></span>
                     </button></li>
                   ))}
                 </ul>
@@ -225,7 +225,7 @@ export default function IntelligenceMap() {
               <div className="flex h-full flex-col overflow-auto">
                 <div className="border-b border-line px-4 py-3">
                   <h2 className="flex items-center gap-2 text-sm font-semibold"><Flame className="size-4 text-crit" /> Top Hotspot Zones (Demo Clusters)</h2>
-                  <p className="mt-0.5 text-[11px] text-dim">3+ related petitions in one locality · {hs?.source === 'backend' ? 'from backend' : 'computed from loaded petitions'}</p>
+                  <p className="mt-0.5 text-[12px] text-dim">3+ related petitions in one locality, {hs?.source === 'backend' ? 'from backend' : 'computed from loaded petitions'}</p>
                 </div>
                 <ul className="divide-y divide-line">
                   {hs == null ? <li className="space-y-2 p-4"><Skeleton className="h-14" /><Skeleton className="h-14" /></li> : hs.data.length ? hs.data.slice(0, 8).map((h) => {
@@ -233,14 +233,14 @@ export default function IntelligenceMap() {
                     return (
                       <li key={h.key}><button onClick={() => { fly(h.latitude, h.longitude, 16); setCluster(filtered.filter((p) => h.petition_refs.includes(p.reference_code))) }} className="flex w-full items-center gap-2.5 px-4 py-3 text-left hover:bg-tint/[0.03]">
                         <span className="grid size-7 place-items-center rounded-lg" style={{ background: `${m.color}1c`, color: m.color }}><m.icon className="size-3.5" /></span>
-                        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{h.location_name}</span><span className="text-xs text-dim">{h.department} · {h.open_count} open</span></span>
-                        <span className="rounded-full px-2 py-0.5 text-xs font-semibold text-white" style={{ background: URGENCY_META[h.top_urgency].color }}>{h.count}×</span>
+                        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{h.location_name}</span><span className="text-xs text-dim">{h.department}, {h.open_count} open</span></span>
+                        <span className="rounded-full px-2 py-0.5 text-xs font-semibold text-bg" style={{ background: URGENCY_META[h.top_urgency].color }}>{h.count}×</span>
                       </button></li>
                     )
                   }) : <li className="p-6 text-center text-sm text-muted">No hotspots with the current filters.</li>}
                 </ul>
                 <div className="border-t border-line px-4 py-3">
-                  <p className="kicker mb-2">Complaint density by area</p>
+                  <p className="field-label mb-2">Complaint density by area</p>
                   <ul className="space-y-1.5">
                     {density.map(([a, n]) => (
                       <li key={a} className="flex items-center gap-2 text-xs"><span className="w-28 truncate text-muted">{a}</span><span className="h-1.5 flex-1 rounded-full bg-tint/10"><span className="block h-full rounded-full bg-cyan" style={{ width: `${(n / (density[0]?.[1] || 1)) * 100}%` }} /></span><span className="w-6 text-right tabular-nums">{n}</span></li>
@@ -248,11 +248,11 @@ export default function IntelligenceMap() {
                   </ul>
                 </div>
                 <div className="border-t border-line px-4 py-3">
-                  <p className="kicker mb-2">Department patterns</p>
+                  <p className="field-label mb-2">Department patterns</p>
                   <div className="grid grid-cols-2 gap-1.5">
                     {byDept.map(({ d, n }) => <button key={d} onClick={() => setDepts([d])} className="flex items-center gap-2 rounded-lg border border-line px-2 py-1.5 text-xs hover:border-cyan/40"><span className="size-2 rounded-full" style={{ background: DEPT_META[d].color }} />{d}<span className="ml-auto text-muted tabular-nums">{n}</span></button>)}
                   </div>
-                  <p className="mt-2 text-[11px] text-dim">Pick one department, then turn on Heatmap to see where it concentrates.</p>
+                  <p className="mt-2 text-[12px] text-dim">Pick one department, then turn on Heatmap to see where it concentrates.</p>
                 </div>
               </div>
             )}

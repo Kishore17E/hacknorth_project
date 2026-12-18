@@ -165,7 +165,7 @@ const t = {
     "footerOfficials": "ഉദ്യോഗസ്ഥർ",
     "footerContact": "ബന്ധപ്പെടുക",
     "footerContactText": "പരാതി സെൽ ഹെൽപ്‌ലൈൻ (ഡെമോ): 1800-000-0000",
-    "footerBuilt": "ടീം CODENOVA നിർമ്മിച്ചത് · HackNorth: Polar Edition · Track 1, PS 1.3",
+    "footerBuilt": "ടീം CODENOVA നിർമ്മിച്ചത്, HackNorth: Polar Edition, Track 1, PS 1.3",
     "footerDemo": "കൃത്രിമ ഡെമോ ഡാറ്റയിൽ പ്രവർത്തിക്കുന്നു.",
     "footerLive": "CivicPulse ബാക്കെൻഡുമായി ബന്ധിപ്പിച്ചിരിക്കുന്നു."
   },
@@ -203,7 +203,7 @@ const t = {
     "evidenceHint": "ഫോട്ടോകൾ ജീവനക്കാരെ പ്രശ്നം മനസ്സിലാക്കാൻ സഹായിക്കുന്നു. അവ സ്വയമേവ വിശകലനം ചെയ്യുന്നില്ല.",
     "dropHere": "ഫോട്ടോകൾ ഇവിടേക്ക് വലിച്ചിടുക, അല്ലെങ്കിൽ",
     "browse": "ബ്രൗസ് ചെയ്യുക",
-    "photosRule": "JPG, PNG, WebP അല്ലെങ്കിൽ HEIC · പരമാവധി {{max}} ഫോട്ടോകൾ · ഓരോന്നും {{size}} MB (വലിയ ഫോട്ടോകൾ സ്വയമേവ ചെറുതാക്കും)",
+    "photosRule": "JPG, PNG, WebP അല്ലെങ്കിൽ HEIC, പരമാവധി {{max}} ഫോട്ടോകൾ, ഓരോന്നും {{size}} MB (വലിയ ഫോട്ടോകൾ സ്വയമേവ ചെറുതാക്കും)",
     "choosePhotos": "ഫോട്ടോകൾ തിരഞ്ഞെടുക്കുക",
     "takePhoto": "ഫോട്ടോ എടുക്കുക",
     "preparing": "ഫോട്ടോകൾ തയ്യാറാക്കുന്നു…",

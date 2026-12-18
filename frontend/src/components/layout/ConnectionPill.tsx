@@ -15,7 +15,7 @@ export function ConnectionPill({ connection }: { connection: Connection }) {
   const Icon = map.icon
   return (
     <Tooltip content={map.tip}>
-      <Link to="/admin/settings#connection" className={clsx('inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition hover:brightness-95', map.cls)}>
+      <Link to="/admin/settings#connection" className={clsx('inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors hover:brightness-95', map.cls)}>
         <Icon className={clsx('size-3.5', connection === 'checking' && 'animate-spin')} />
         <span className="hidden sm:inline">{map.label}</span>
       </Link>

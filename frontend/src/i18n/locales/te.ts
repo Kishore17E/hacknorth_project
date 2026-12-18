@@ -165,7 +165,7 @@ const t = {
     "footerOfficials": "అధికారులు",
     "footerContact": "సంప్రదించండి",
     "footerContactText": "ఫిర్యాదుల విభాగ హెల్ప్‌లైన్ (డెమో): 1800-000-0000",
-    "footerBuilt": "టీమ్ CODENOVA నిర్మించింది · HackNorth: Polar Edition · Track 1, PS 1.3",
+    "footerBuilt": "టీమ్ CODENOVA నిర్మించింది, HackNorth: Polar Edition, Track 1, PS 1.3",
     "footerDemo": "కృత్రిమ డెమో డేటాపై నడుస్తోంది.",
     "footerLive": "CivicPulse బ్యాకెండ్‌కు అనుసంధానించబడింది."
   },
@@ -203,7 +203,7 @@ const t = {
     "evidenceHint": "ఫోటోలు సిబ్బందికి సమస్యను అర్థం చేసుకోవడానికి సహాయపడతాయి. అవి స్వయంచాలకంగా విశ్లేషించబడవు.",
     "dropHere": "ఫోటోలను ఇక్కడికి లాగండి, లేదా",
     "browse": "బ్రౌజ్ చేయండి",
-    "photosRule": "JPG, PNG, WebP లేదా HEIC · గరిష్టంగా {{max}} ఫోటోలు · ఒక్కొక్కటి {{size}} MB (పెద్ద ఫోటోలు స్వయంచాలకంగా చిన్నవి చేయబడతాయి)",
+    "photosRule": "JPG, PNG, WebP లేదా HEIC, గరిష్టంగా {{max}} ఫోటోలు, ఒక్కొక్కటి {{size}} MB (పెద్ద ఫోటోలు స్వయంచాలకంగా చిన్నవి చేయబడతాయి)",
     "choosePhotos": "ఫోటోలు ఎంచుకోండి",
     "takePhoto": "ఫోటో తీయండి",
     "preparing": "ఫోటోలు సిద్ధం చేస్తోంది…",

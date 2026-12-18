@@ -10,9 +10,9 @@ import { DemoTag, DepartmentBadge, StatusBadge } from '../ui/Badges'
 import { ErrorState, Skeleton } from '../ui/States'
 
 function tone(s: number) {
-  if (s >= 0.8) return { color: '#FF5D6C', label: 'Likely same incident' }
-  if (s >= 0.6) return { color: '#F5C84C', label: 'Closely related' }
-  return { color: '#7F92A8', label: 'Related' }
+  if (s >= 0.8) return { color: 'var(--cp-fg)', label: 'Likely same incident' }
+  if (s >= 0.6) return { color: 'var(--cp-muted)', label: 'Closely related' }
+  return { color: 'var(--cp-dim)', label: 'Related' }
 }
 
 /** Radial relationship graph: the current petition in the centre, matches around it. */
@@ -49,7 +49,7 @@ function RelationGraph({ p, matches, decisions }: { p: Petition; matches: Duplic
         )
       })}
       <circle cx={cx} cy={cy} r="34" fill="url(#dup-glow)" />
-      <defs><radialGradient id="dup-glow"><stop offset="0" stopColor="#2E9E75" stopOpacity=".35" /><stop offset="1" stopColor="#2E9E75" stopOpacity="0" /></radialGradient></defs>
+      <defs><radialGradient id="dup-glow"><stop offset="0" stopColor="var(--cp-ok)" stopOpacity=".35" /><stop offset="1" stopColor="var(--cp-ok)" stopOpacity="0" /></radialGradient></defs>
       <circle cx={cx} cy={cy} r="24" className="fill-bg-2 stroke-cyan" strokeWidth="2" />
       <text x={cx} y={cy + 4} textAnchor="middle" className="fill-cyan" fontSize="10" fontWeight="600">THIS</text>
     </svg>
@@ -65,7 +65,7 @@ export function DuplicatePanel({ p, matches, loading, error, onRetry, onDecide, 
   return (
     <section className="panel overflow-hidden">
       <header className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3.5">
-        <GitMerge className="size-4 text-cyan" />
+        <GitMerge className="size-4 text-fg" />
         <h2 className="text-[15px] font-semibold">Similar & duplicate petitions</h2>
         {IS_MOCK && <DemoTag label="Demo similarity" title="In demo mode similarity is keyword overlap plus distance, not the backend's semantic model." />}
         {matches && <span className="ml-auto text-xs text-muted">{matches.length} match{matches.length === 1 ? '' : 'es'}</span>}
@@ -95,15 +95,15 @@ export function DuplicatePanel({ p, matches, loading, error, onRetry, onDecide, 
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-                          <span className="grid size-5 place-items-center rounded-full bg-tint/5 font-mono text-[10px]">{i + 1}</span>
-                          <Link to={`/admin/petitions/${m.reference_code}`} className="font-mono text-cyan hover:underline">{m.reference_code}</Link>
+                          <span className="grid size-5 place-items-center rounded-full bg-tint/5 tabular-nums text-[12px]">{i + 1}</span>
+                          <Link to={`/admin/petitions/${m.reference_code}`} className="font-mono text-fg hover:underline">{m.reference_code}</Link>
                           {m.location_name && <span className="text-dim">{m.location_name}</span>}
                           {m.created_at && <span className="text-dim">· {fmtDate(m.created_at)}</span>}
                         </div>
                         <p className="mt-1 text-sm font-medium">{m.summary}</p>
                       </div>
                       <div className="w-full shrink-0 sm:w-36">
-                        <div className="flex justify-between text-[11px]"><span style={{ color: t.color }}>{t.label}</span><span className="font-mono font-medium">{Math.round(m.similarity * 100)}%</span></div>
+                        <div className="flex justify-between text-[12px]"><span style={{ color: t.color }}>{t.label}</span><span className="tabular-nums font-medium">{Math.round(m.similarity * 100)}%</span></div>
                         <div className="mt-1 h-1.5 rounded-full bg-tint/5"><motion.div initial={{ width: 0 }} animate={{ width: `${m.similarity * 100}%` }} transition={{ duration: 0.6 }} className="h-full rounded-full" style={{ background: t.color }} /></div>
                       </div>
                     </div>

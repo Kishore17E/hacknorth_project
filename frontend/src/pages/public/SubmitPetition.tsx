@@ -56,8 +56,8 @@ function Stepper({ step, onJump }: { step: number; onJump: (i: number) => void }
         return (
           <li key={k} className="flex flex-1 items-center gap-1.5 last:flex-none sm:gap-2">
             <button type="button" disabled={!complete || done} onClick={() => onJump(i)} aria-current={i === step ? 'step' : undefined}
-              className={clsx('flex items-center gap-2 text-xs font-medium whitespace-nowrap sm:text-sm', i <= step || done ? 'text-fg' : 'text-dim', complete && !done && 'hover:text-cyan')}>
-              <span className={clsx('grid size-7 shrink-0 place-items-center rounded-full border text-xs transition-colors', complete ? 'border-cyan bg-cyan text-on-accent' : i === step ? 'border-cyan text-cyan' : 'border-line-2')}>
+              className={clsx('flex items-center gap-2 text-xs font-medium whitespace-nowrap sm:text-sm', i <= step || done ? 'text-fg' : 'text-dim', complete && !done && 'hover:text-fg')}>
+              <span className={clsx('grid size-7 shrink-0 place-items-center rounded-full border text-xs transition-colors', complete ? 'border-cyan bg-cyan text-on-accent' : i === step ? 'border-cyan text-fg' : 'border-line-2')}>
                 {complete ? <Check className="size-3.5" /> : i + 1}
               </span>
               <span className={clsx(i === step ? 'inline' : 'hidden md:inline')}>{t(`submit.steps.${k}`)}</span>
@@ -236,14 +236,12 @@ export default function SubmitPetition() {
 
   return (
     <div className="relative">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-cyan/[0.07] to-transparent" />
       <div className="relative mx-auto max-w-4xl px-4 pt-8 pb-20 sm:px-6">
-        <p className="eyebrow">{t('submit.eyebrow')}</p>
         <h1 className="mt-1.5 text-3xl font-semibold sm:text-4xl">{t('submit.title')}</h1>
         {draft && !result && (
           <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-gold/35 bg-gold/[0.08] px-4 py-3 text-sm" role="status">
             <Save className="size-4 shrink-0 text-gold" />
-            <span className="min-w-0 flex-1"><span className="font-medium">{t('submit.draftFound')}</span> <span className="text-muted">“{(draft.f.title || draft.f.text).slice(0, 60)}” · {timeAgo(draft.at)}</span><span className="block text-xs text-dim">{t('submit.draftNote')}</span></span>
+            <span className="min-w-0 flex-1"><span className="font-medium">{t('submit.draftFound')}</span> <span className="text-muted">“{(draft.f.title || draft.f.text).slice(0, 60)}”, {timeAgo(draft.at)}</span><span className="block text-xs text-dim">{t('submit.draftNote')}</span></span>
             <button type="button" onClick={restoreDraft} className="btn btn-primary btn-sm">{t('submit.draftRestore')}</button>
             <button type="button" onClick={() => { clearDraft(); setDraft(null) }} className="btn btn-ghost btn-sm">{t('submit.draftDiscard')}</button>
           </div>
@@ -261,14 +259,14 @@ export default function SubmitPetition() {
                 <p className="mt-1 text-sm text-muted">{t('submit.typeHint')}</p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="radiogroup" aria-label={t('submit.typeTitle')}>
                   {[...DEPARTMENTS, 'unknown' as const].map((d) => {
-                    const m = d === 'unknown' ? { icon: CircleHelp, color: '#92A4B8' } : DEPT_META[d]
+                    const m = d === 'unknown' ? { icon: CircleHelp, color: 'var(--cp-dim)' } : DEPT_META[d]
                     const on = f.dept === d
                     return (
                       <button key={d} type="button" role="radio" aria-checked={on} onClick={() => set('dept', d)}
-                        className={clsx('group flex items-start gap-3 rounded-2xl border p-4 text-left transition-all', on ? 'border-cyan bg-cyan/[0.07] shadow-sm' : 'border-line-2 hover:border-cyan/40 hover:bg-tint/[0.02]')}>
+                        className={clsx('group flex items-start gap-3 rounded-2xl border p-4 text-left transition-colors', on ? 'border-cyan bg-cyan/[0.07] shadow-sm' : 'border-line-2 hover:border-cyan/40 hover:bg-tint/[0.02]')}>
                         <span className="grid size-11 shrink-0 place-items-center rounded-xl transition-transform group-hover:scale-105" style={{ background: `${m.color}1f`, color: m.color }}><m.icon className="size-5" /></span>
                         <span className="min-w-0">
-                          <span className="flex items-center gap-2 font-semibold">{t(`dept.${d}`)}{on && <Check className="size-4 text-cyan" />}</span>
+                          <span className="flex items-center gap-2 font-semibold">{t(`dept.${d}`)}{on && <Check className="size-4 text-fg" />}</span>
                           <span className="mt-0.5 block text-xs leading-snug text-muted">{t(`deptBlurb.${d}`)}</span>
                         </span>
                       </button>
@@ -290,7 +288,7 @@ export default function SubmitPetition() {
                   <div>
                     <label htmlFor="lang" className="label flex items-center gap-1.5"><Globe className="size-3.5" />{t('submit.langLabel')}</label>
                     <select id="lang" className="field" value={f.language} onChange={(e) => set('language', e.target.value)}>
-                      {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native} · {l.english}</option>)}
+                      {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}, {l.english}</option>)}
                     </select>
                   </div>
                 </div>
@@ -301,11 +299,11 @@ export default function SubmitPetition() {
                       <button type="button" onClick={speech.listening ? speech.stop : speech.start} className={clsx('btn btn-sm', speech.listening ? 'btn-danger' : 'btn-ghost')} aria-pressed={speech.listening}>
                         {speech.listening ? <><MicOff className="size-3.5" />{t('submit.voiceStop')}</> : <><Mic className="size-3.5" />{t('submit.voice')}</>}
                       </button>
-                    ) : <span className="text-[11px] text-dim">{t('submit.voiceUnsupported')}</span>}
+                    ) : <span className="text-[12px] text-dim">{t('submit.voiceUnsupported')}</span>}
                   </div>
                   <div className="relative">
                     <textarea id="text" rows={7} dir="auto" lang={f.language} className={clsx('field resize-y leading-relaxed', touched[1] && errs.text && 'border-crit/60', speech.listening && 'ring-2 ring-crit/30')} value={f.text} onChange={(e) => set('text', e.target.value)} placeholder={t('submit.descPh')} />
-                    {speech.listening && <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-crit/15 px-2.5 py-1 text-[11px] text-crit"><span className="size-1.5 animate-pulse rounded-full bg-crit" />{t('submit.listening')}</span>}
+                    {speech.listening && <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-crit/15 px-2.5 py-1 text-[12px] text-crit"><span className="size-1.5 rounded-full bg-crit" />{t('submit.listening')}</span>}
                   </div>
                   <div className="mt-1.5 flex items-start justify-between gap-3 text-xs">
                     <span>{touched[1] && <Err msg={errs.text} />}{speech.error && <Err msg={speech.error} />}</span>
@@ -328,7 +326,7 @@ export default function SubmitPetition() {
 
             {step === 2 && (
               <div className="panel p-5 sm:p-7">
-                <h2 className="flex items-center gap-2 text-lg font-semibold"><ImageIcon className="size-5 text-cyan" />{t('submit.evidenceTitle')}</h2>
+                <h2 className="flex items-center gap-2 text-lg font-semibold"><ImageIcon className="size-5 text-fg" />{t('submit.evidenceTitle')}</h2>
                 <p className="mt-1 mb-5 text-sm text-muted">{t('submit.evidenceHint')}</p>
                 <EvidenceUploader photos={photos} setPhotos={setPhotos} video={video} setVideo={setVideo} />
               </div>
@@ -369,7 +367,7 @@ export default function SubmitPetition() {
                       <label className="text-xs text-muted">Lat<input type="number" step="0.00001" className="field mt-1 py-1.5 font-mono text-xs" value={f.latitude ?? ''} onChange={(e) => e.target.value && pick(f.location_name || 'Manual location', Number(e.target.value), f.longitude ?? 76.96, false)} /></label>
                       <label className="text-xs text-muted">Lng<input type="number" step="0.00001" className="field mt-1 py-1.5 font-mono text-xs" value={f.longitude ?? ''} onChange={(e) => e.target.value && pick(f.location_name || 'Manual location', f.latitude ?? 11.01, Number(e.target.value), false)} /></label>
                     </div>
-                    <p className="text-[11px] text-dim">{t('submit.demoLocNote')}</p>
+                    <p className="text-[12px] text-dim">{t('submit.demoLocNote')}</p>
                   </div>
                   <div className="flex flex-col">
                     <div className="h-[340px] lg:h-auto lg:min-h-[420px] lg:flex-1">
@@ -378,11 +376,11 @@ export default function SubmitPetition() {
                     {f.latitude != null ? (
                       <div className="flex items-center gap-3 border-t border-ok/30 bg-ok/[0.07] p-4 text-sm">
                         <CheckCircle2 className="size-5 shrink-0 text-ok" />
-                        <span className="min-w-0 flex-1"><span className="font-medium">{t('submit.locSelected')}: {f.location_name}</span><span className="ml-2 font-mono text-xs text-dim">{f.latitude.toFixed(5)}, {f.longitude!.toFixed(5)}</span><span className="block text-xs text-muted">{t('submit.locAdjust')}</span></span>
+                        <span className="min-w-0 flex-1"><span className="font-medium">{t('submit.locSelected')}: {f.location_name}</span><span className="ml-2 tabular-nums text-xs text-dim">{f.latitude.toFixed(5)}, {f.longitude!.toFixed(5)}</span><span className="block text-xs text-muted">{t('submit.locAdjust')}</span></span>
                         <button type="button" onClick={() => setF((x) => ({ ...x, latitude: null, longitude: null, location_name: '', locConfirmed: false }))} className="btn btn-quiet btn-sm">{t('submit.locClear')}</button>
                       </div>
                     ) : (
-                      <p className="flex items-center gap-2 border-t border-line p-4 text-sm text-muted"><MapPin className="size-4 text-cyan" />{t('submit.locHint')}</p>
+                      <p className="flex items-center gap-2 border-t border-line p-4 text-sm text-muted"><MapPin className="size-4 text-fg" />{t('submit.locHint')}</p>
                     )}
                   </div>
                 </div>
@@ -402,12 +400,12 @@ export default function SubmitPetition() {
                     { k: t('submit.steps.evidence'), v: photos.length || video ? (
                       <span className="flex flex-wrap gap-2">{photos.map((p) => <img key={p.id} src={p.url} alt={p.file.name} className="size-14 rounded-lg object-cover" />)}{video && <span className="rounded-lg border border-line px-2 py-1 text-xs">Video: {video.file.name}</span>}</span>
                     ) : '—', s: 2 },
-                    { k: t('submit.steps.location'), v: <>{f.location_name}{f.address && <span className="block text-xs text-muted">{f.address}</span>}<span className="block font-mono text-xs text-dim">{f.latitude?.toFixed(5)}, {f.longitude?.toFixed(5)}</span></>, s: 3 },
+                    { k: t('submit.steps.location'), v: <>{f.location_name}{f.address && <span className="block text-xs text-muted">{f.address}</span>}<span className="block tabular-nums text-xs text-dim">{f.latitude?.toFixed(5)}, {f.longitude?.toFixed(5)}</span></>, s: 3 },
                   ].map((r) => (
                     <div key={r.k} className="grid gap-1 p-4 sm:grid-cols-[150px_1fr_auto] sm:gap-4">
                       <dt className="text-sm text-muted">{r.k}</dt>
                       <dd className="min-w-0 text-sm break-words">{r.v}</dd>
-                      <dd><button type="button" onClick={() => setStep(r.s)} className="text-xs font-medium text-cyan hover:underline">{t('common.edit')}</button></dd>
+                      <dd><button type="button" onClick={() => setStep(r.s)} className="text-xs font-medium text-fg hover:underline">{t('common.edit')}</button></dd>
                     </div>
                   ))}
                 </dl>
@@ -419,7 +417,7 @@ export default function SubmitPetition() {
                 {phase === 'uploading' && (
                   <div className="mt-4" role="status">
                     <div className="flex justify-between text-xs text-muted"><span>{t('submit.uploading')}</span><span className="tabular-nums">{progress}%</span></div>
-                    <div className="mt-1 h-1.5 rounded-full bg-tint/10"><div className="h-full rounded-full bg-cyan transition-all" style={{ width: `${progress}%` }} /></div>
+                    <div className="mt-1 h-1.5 rounded-full bg-tint/10"><div className="h-full rounded-full bg-cyan transition-colors" style={{ width: `${progress}%` }} /></div>
                   </div>
                 )}
                 {error && <p className="mt-4 rounded-xl border border-crit/30 bg-crit/10 px-4 py-3 text-sm text-crit">{error}</p>}
@@ -454,8 +452,7 @@ function Success({ p, matches, uploadNote, onReset }: { p: Petition; matches: Du
   return (
     <div className="space-y-5">
       <div className="panel relative overflow-hidden p-6 text-center sm:p-8">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,color-mix(in_srgb,var(--cp-ok)_18%,transparent),transparent_60%)]" />
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 16 }} className="relative mx-auto grid size-16 place-items-center rounded-full bg-ok/15 ring-1 ring-ok/40">
+        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 16 }} className="relative mx-auto grid size-16 place-items-center rounded-full bg-ok/15 ">
           <motion.svg viewBox="0 0 24 24" className="size-8 text-ok" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.25, duration: 0.45 }} />
           </motion.svg>
@@ -463,7 +460,7 @@ function Success({ p, matches, uploadNote, onReset }: { p: Petition; matches: Du
         <h2 className="relative mt-4 text-2xl font-semibold">{t('submit.successTitle')}</h2>
         <p className="relative mt-1 text-muted">{t('submit.successLead')}</p>
         <div className="relative mt-4 inline-flex items-center gap-3 rounded-xl border border-line-2 bg-bg-2 px-4 py-2.5">
-          <span className="font-mono text-xl font-medium tracking-wider text-cyan" data-testid="ref">{p.reference_code}</span>
+          <span className="font-mono text-xl font-medium text-fg" data-testid="ref">{p.reference_code}</span>
           <button onClick={copy} className="text-dim hover:text-fg" aria-label={t('common.copy')}><Copy className="size-4" /></button>
         </div>
         <div className="relative mt-3 flex justify-center"><StatusBadge status={p.status} /></div>
@@ -472,7 +469,7 @@ function Success({ p, matches, uploadNote, onReset }: { p: Petition; matches: Du
 
       <div className="panel p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center gap-2">
-          <Sparkles className="size-4 text-cyan" />
+          <Sparkles className="size-4 text-fg" />
           <h3 className="font-semibold">{t('submit.analysis')}</h3>
           {p.simulated && <DemoTag label="Demo simulation" title="Keyword rules running in the browser in demo mode, not the CivicPulse AI model." />}
         </div>
@@ -493,7 +490,7 @@ function Success({ p, matches, uploadNote, onReset }: { p: Petition; matches: Du
           <div className="mt-4 flex flex-wrap gap-2">{p.evidence!.filter((e) => e.kind === 'image').map((e) => <img key={e.id} src={e.url} alt={e.file_name} className="size-16 rounded-lg object-cover ring-1 ring-line" />)}</div>
         )}
         <div className="mt-5 rounded-xl border border-line bg-bg-2/50 p-4">
-          <p className="flex items-center gap-2 text-sm font-medium"><GitMerge className="size-4 text-cyan" /> {t('submit.similarTitle')}</p>
+          <p className="flex items-center gap-2 text-sm font-medium"><GitMerge className="size-4 text-fg" /> {t('submit.similarTitle')}</p>
           {matches == null ? (
             <p className="mt-2 flex items-center gap-2 text-sm text-muted"><Loader2 className="size-3.5 animate-spin" />{t('common.loading')}</p>
           ) : matches.length ? (
@@ -501,7 +498,7 @@ function Success({ p, matches, uploadNote, onReset }: { p: Petition; matches: Du
               {matches.slice(0, 5).map((m) => (
                 <li key={m.reference_code} className="flex items-center justify-between gap-3 text-sm">
                   <span className="min-w-0"><span className="font-mono text-xs text-dim">{m.reference_code}</span> <span className="ml-1">{m.summary}</span></span>
-                  <span className="shrink-0 font-mono text-xs text-cyan">{Math.round(m.similarity * 100)}%</span>
+                  <span className="shrink-0 tabular-nums text-xs text-fg">{Math.round(m.similarity * 100)}%</span>
                 </li>
               ))}
               <li className="pt-1 text-xs text-muted">{t('submit.similarLinked')}</li>

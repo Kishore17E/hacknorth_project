@@ -16,12 +16,12 @@ export function HeroVisual() {
       <svg viewBox="0 0 560 440" className="absolute inset-0 size-full">
         <defs>
           <radialGradient id="core-glow">
-            <stop offset="0" stopColor="#2E9E75" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#2E9E75" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--cp-ok)" stopOpacity="0.55" />
+            <stop offset="1" stopColor="var(--cp-ok)" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="in-line" x1="0" x2="1">
-            <stop offset="0" stopColor="#92A4B8" stopOpacity="0.05" />
-            <stop offset="1" stopColor="#2E9E75" stopOpacity="0.45" />
+            <stop offset="0" stopColor="var(--cp-dim)" stopOpacity="0.05" />
+            <stop offset="1" stopColor="var(--cp-ok)" stopOpacity="0.45" />
           </linearGradient>
           {inputs.map((y, i) => (
             <path key={i} id={`in-${i}`} d={`M 74 ${y} C 170 ${y}, 190 ${CORE.y}, ${CORE.x - 34} ${CORE.y}`} />
@@ -63,14 +63,14 @@ export function HeroVisual() {
         {/* core */}
         <circle cx={CORE.x} cy={CORE.y} r="92" fill="url(#core-glow)" />
         <motion.g style={{ transformBox: 'fill-box', transformOrigin: 'center' }} animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}>
-          <circle cx={CORE.x} cy={CORE.y} r="62" fill="none" stroke="#2E9E75" strokeOpacity=".35" strokeDasharray="2 7" />
+          <circle cx={CORE.x} cy={CORE.y} r="62" fill="none" stroke="var(--cp-ok)" strokeOpacity=".35" strokeDasharray="2 7" />
         </motion.g>
         <motion.g style={{ transformBox: 'fill-box', transformOrigin: 'center' }} animate={{ rotate: -360 }} transition={{ duration: 26, repeat: Infinity, ease: 'linear' }}>
-          <circle cx={CORE.x} cy={CORE.y} r="48" fill="none" stroke="#D08A2C" strokeOpacity=".5" strokeDasharray="40 14 6 14" />
+          <circle cx={CORE.x} cy={CORE.y} r="48" fill="none" stroke="var(--cp-muted)" strokeOpacity=".5" strokeDasharray="40 14 6 14" />
         </motion.g>
         <circle cx={CORE.x} cy={CORE.y} r="34" className="fill-bg-2 stroke-cyan" strokeOpacity=".7" />
-        <path d={`M ${CORE.x - 18} ${CORE.y + 1} h7 l4 -9 l6 18 l4 -11 l3 2 h6`} fill="none" stroke="#2E9E75" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <text x={CORE.x} y={CORE.y + 56} textAnchor="middle" className="fill-muted font-mono" fontSize="9" letterSpacing="2">AI TRIAGE</text>
+        <path d={`M ${CORE.x - 18} ${CORE.y + 1} h7 l4 -9 l6 18 l4 -11 l3 2 h6`} fill="none" stroke="var(--cp-ok)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <text x={CORE.x} y={CORE.y + 56} textAnchor="middle" className="fill-muted tabular-nums" fontSize="9" letterSpacing="2">AI TRIAGE</text>
 
         {/* departments */}
         {depts.map(({ d, y }) => (

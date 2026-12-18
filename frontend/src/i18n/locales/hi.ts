@@ -165,7 +165,7 @@ const t = {
     "footerOfficials": "अधिकारी",
     "footerContact": "संपर्क",
     "footerContactText": "शिकायत हेल्पलाइन (डेमो): 1800-000-0000",
-    "footerBuilt": "टीम CODENOVA द्वारा निर्मित · HackNorth: Polar Edition · Track 1, PS 1.3",
+    "footerBuilt": "टीम CODENOVA द्वारा निर्मित, HackNorth: Polar Edition, Track 1, PS 1.3",
     "footerDemo": "कृत्रिम डेमो डेटा पर चल रहा है।",
     "footerLive": "CivicPulse बैकएंड से जुड़ा है।"
   },
@@ -203,7 +203,7 @@ const t = {
     "evidenceHint": "फ़ोटो से कर्मचारी समस्या समझ पाते हैं। इनका स्वचालित विश्लेषण नहीं होता।",
     "dropHere": "फ़ोटो यहाँ खींचें, या",
     "browse": "चुनें",
-    "photosRule": "JPG, PNG, WebP या HEIC · अधिकतम {{max}} फ़ोटो · प्रत्येक {{size}} MB (बड़ी फ़ोटो अपने आप छोटी हो जाती हैं)",
+    "photosRule": "JPG, PNG, WebP या HEIC, अधिकतम {{max}} फ़ोटो, प्रत्येक {{size}} MB (बड़ी फ़ोटो अपने आप छोटी हो जाती हैं)",
     "choosePhotos": "फ़ोटो चुनें",
     "takePhoto": "फ़ोटो लें",
     "preparing": "फ़ोटो तैयार हो रही हैं…",

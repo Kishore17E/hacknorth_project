@@ -36,7 +36,7 @@ export function EvidencePanel({ p, onAdded }: { p: Petition; onAdded: (ev: Evide
   }
 
   return (
-    <Panel title="Evidence" icon={<Images className="size-4 text-cyan" />} subtitle="Visible to authorised staff only. Images are not analysed automatically."
+    <Panel title="Evidence" icon={<Images className="size-4 text-fg" />} subtitle="Visible to authorised staff only. Images are not analysed automatically."
       actions={<button onClick={() => input.current?.click()} disabled={progress != null} className="btn btn-ghost btn-sm"><ImagePlus className="size-3.5" /> Add</button>}>
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(e) => { if (e.target.files) void upload([...e.target.files]); e.target.value = '' }} />
       {progress != null && (
@@ -47,9 +47,9 @@ export function EvidencePanel({ p, onAdded }: { p: Petition; onAdded: (ev: Evide
         <div className="grid grid-cols-3 gap-2">
           {items.map((e, i) => (
             <button key={e.id} onClick={() => setOpen(i)} className="group relative overflow-hidden rounded-xl ring-1 ring-line focus-visible:ring-2 focus-visible:ring-cyan" aria-label={`Open ${e.file_name}`}>
-              <img src={e.thumb_url ?? e.url} alt={e.file_name} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform group-hover:scale-105" />
-              {e.illustrative && <span className="absolute inset-x-0 bottom-0 bg-black/65 py-0.5 text-center text-[9px] font-medium text-yellow-300">ILLUSTRATIVE</span>}
-              {e.local_only && <span className="absolute top-1 left-1 rounded bg-sky-500/80 px-1 text-[9px] text-white">local</span>}
+              <img src={e.thumb_url ?? e.url} alt={e.file_name} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform" />
+              {e.illustrative && <span className="absolute inset-x-0 bottom-0 bg-scrim/65 py-0.5 text-center text-[12px] font-medium text-yellow-300">ILLUSTRATIVE</span>}
+              {e.local_only && <span className="absolute top-1 left-1 rounded bg-scrim/80 px-1 text-[12px] text-bg">local</span>}
             </button>
           ))}
         </div>

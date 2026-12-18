@@ -1,0 +1,33 @@
+[
+ {
+  "shape": "map-diagram",
+  "theme": "ink",
+  "axes": "light/grotesk-sans/chromatic-teal",
+  "hero": "corridor",
+  "nav": "edge-aligned",
+  "footer": "colophon-block",
+  "imagery": "the product",
+  "photos": [],
+  "entry": "redesign full",
+  "sections": [
+   "hero",
+   "route",
+   "figures",
+   "map",
+   "departments",
+   "recent",
+   "faq",
+   "close"
+  ],
+  "signature": "one real petition route drawn as a map",
+  "waived": [
+   "22",
+   "7b",
+   "37",
+   "28b"
+  ],
+  "prompt": "redesign civicpulse frontend",
+  "date": "2026-12-18",
+  "mode": "build"
+ }
+]
