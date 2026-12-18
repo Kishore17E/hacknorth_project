@@ -38,11 +38,55 @@ class StatusEvent(StatusChange):
     at: datetime
 
 
+Department = Literal["Water", "Roads", "Electricity", "Sanitation", "Health", "Police"]
+Urgency = Literal["low", "medium", "high", "critical", "unassessed"]
+Decision = Literal["confirmed", "rejected"]
+
+
+class ReviewChange(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    author: str = Field("Officer", min_length=1, max_length=120)
+    department: Department | None = None
+    urgency: Urgency | None = None
+    status: Status | None = None
+    note: str | None = Field(None, min_length=1, max_length=1000)
+    assignee: str | None = Field(None, min_length=1, max_length=200)
+    duplicate_reference: str | None = Field(None, pattern=r"^CP-[0-9]{4,18}$")
+    duplicate_decision: Decision | None = None
+    escalation_acknowledged: Literal[True] | None = None
+
+    @model_validator(mode="after")
+    def check_changes(self):
+        if (self.duplicate_reference is None) != (self.duplicate_decision is None):
+            raise ValueError("Provide both duplicate reference and decision.")
+        if not self.model_dump(exclude_none=True, exclude={"author"}):
+            raise ValueError("At least one change is required.")
+        return self
+
+
+class Review(BaseModel):
+    reviewed_at: datetime
+    department: Department | None = None
+    urgency: Urgency | None = None
+    duplicate_decisions: dict[str, Decision] = Field(default_factory=dict)
+    escalation_ack_at: datetime | None = None
+    escalation_ack_by: str | None = None
+
+
+class OfficerNote(BaseModel):
+    text: str
+    author: str
+    at: datetime
+
+
 class Petition(Submission):
+    review: Review | None = None
+    notes: list[OfficerNote] = Field(default_factory=list)
+    assignee: str | None = None
     id: str
     reference_code: str
-    department: Literal["Water", "Roads", "Electricity", "Sanitation", "Health", "Police"] | None
-    urgency: Literal["low", "medium", "high", "critical", "unassessed"]
+    department: Department | None
+    urgency: Urgency
     urgency_reason: str
     summary: str
     status: Status

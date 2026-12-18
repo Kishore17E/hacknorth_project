@@ -40,9 +40,24 @@ HTTP 200 returns the updated record. An identical retry adds no extra event. Reo
 
 Returns HTTP 200 with the same array as the record's similar field, or 404 for a missing record. Only earlier IDs in the same language and normalised locality qualify. The baseline uses character TF-IDF (3–5 character n-grams) and cosine similarity of at least 0.55. Scores are sorted highest first. They can change as the corpus grows. This threshold is provisional.
 
+## PATCH /api/petitions/{code}/review
+
+Send a partial officer decision, for example
+`{"department":"Water","urgency":"high","status":"assigned","assignee":"Demo team","note":"Verify supply","author":"Demo officer"}`.
+
+All fields are optional. Include at least one change beyond author (defaults to Officer).
+Use the six department names, lowercase urgency and the same status values as the status endpoint.
+Send duplicate_reference and duplicate_decision (confirmed or rejected) together for another existing petition.
+Send escalation_acknowledged=true to record acknowledgement. Omitted and null fields preserve prior values.
+
+HTTP 200 returns the updated petition. List and detail include the original triage, separate review overrides,
+reviewed_at and duplicate_decisions inside review, top-level assignee and notes (text, at, author).
+Status changes and review edits commit together. Review notes stay out of the citizen status timeline.
+The demo API has no access control. Anyone with API access can read notes. Use only synthetic data.
+Missing references return 404. Invalid payloads and self-references return 422.
+
 ## Planned routes
 
-- PATCH /api/petitions/{id}/review
 - GET /api/dashboard/stats
 
 Mock mode is the default. API mode supports submission, listing, tracking, status history and similarity search.

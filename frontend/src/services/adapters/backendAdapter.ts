@@ -56,6 +56,7 @@ function confidence(v: unknown) {
 }
 
 export function adaptPetition(r: Raw): Petition {
+  const review = r.review as Raw | null | undefined
   const timelineRaw = (r.timeline ?? r.history) as Raw[] | undefined
   const timeline: TimelineEvent[] | undefined = Array.isArray(timelineRaw)
     ? timelineRaw.map((e) => ({ status: toStatus(e.status), at: str(e.at ?? e.timestamp ?? e.created_at), note: e.note ? str(e.note) : undefined }))
@@ -69,6 +70,14 @@ export function adaptPetition(r: Raw): Petition {
     language: r.language ? str(r.language) : null,
     translated_text: r.translated_text || r.text_en ? str(r.translated_text ?? r.text_en) : null,
     category: r.category ? str(r.category) : null,
+    review: review ? {
+      department: toDepartment(review.department) ?? undefined,
+      urgency: review.urgency ? toUrgency(review.urgency) : undefined,
+      reviewed_at: str(review.reviewed_at),
+      duplicate_decisions: review.duplicate_decisions as Record<string, 'confirmed' | 'rejected'>,
+      escalation_ack_at: review.escalation_ack_at ? str(review.escalation_ack_at) : undefined,
+      escalation_ack_by: review.escalation_ack_by ? str(review.escalation_ack_by) : undefined,
+    } : undefined,
     assignee: r.assignee || r.assigned_to ? str(r.assignee ?? r.assigned_to) : null,
     address: r.address ? str(r.address) : null,
     evidence: Array.isArray(r.evidence ?? r.attachments) ? ((r.evidence ?? r.attachments) as Raw[]).map((e, i) => ({

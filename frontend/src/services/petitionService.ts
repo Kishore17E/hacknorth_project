@@ -64,12 +64,6 @@ export const petitionService = {
   },
 
   /**
-   * Officer decisions. Status uses PATCH /api/petitions/{id}/status (initial contract).
-   * Department / urgency overrides, duplicate decisions and notes use the proposed
-   * PATCH /api/petitions/{id}/review; if the backend lacks it, the change is applied
-   * for this session only and `persisted` is false so the UI can say so.
-   */
-  /**
    * Officer decision on one petition. When the petition belongs to a merged incident,
    * team and status changes are applied to every petition in that incident too.
    */
@@ -86,38 +80,18 @@ export const petitionService = {
   async reviewOne(p: Petition, input: ReviewInput, author: string): Promise<ReviewResult> {
     if (IS_MOCK) return { petition: await mockBackend.review(p.reference_code, input, author), persisted: true }
 
-    let current = p
-    if (input.status && input.status !== p.status) {
-      const res = await http.patch(`/api/petitions/${enc(String(p.id))}/status`, { status: toBackendStatus(input.status), note: input.note })
-      current = { ...adaptPetition(res.data), review: p.review, notes: p.notes }
-    }
-    const extra = input.department || input.urgency || input.duplicate || input.assignee || input.ackEscalation || (input.note && !input.status)
-    if (!extra) return { petition: current, persisted: true }
-
-    try {
-      const res = await http.patch(`/api/petitions/${enc(String(p.id))}/review`, {
-        department: input.department,
-        urgency: input.urgency?.toLowerCase(),
-        note: input.note,
-        duplicate_reference: input.duplicate?.reference_code,
-        duplicate_decision: input.duplicate?.decision,
-        assignee: input.assignee,
-        escalation_acknowledged: input.ackEscalation || undefined,
-        author,
-      })
-      return { petition: adaptPetition(res.data), persisted: true }
-    } catch (e) {
-      if (!isMissingEndpoint(e)) throw e
-      const now = new Date().toISOString()
-      const review = { ...current.review, reviewed_at: now }
-      if (input.department) review.department = input.department
-      if (input.urgency) review.urgency = input.urgency
-      if (input.assignee) current = { ...current, assignee: input.assignee }
-      if (input.duplicate) review.duplicate_decisions = { ...review.duplicate_decisions, [input.duplicate.reference_code]: input.duplicate.decision }
-      if (input.ackEscalation) { review.escalation_ack_at = now; review.escalation_ack_by = author }
-      const notes = input.note ? [...(current.notes ?? []), { text: input.note, at: now, author }] : current.notes
-      return { petition: { ...current, review, notes }, persisted: false }
-    }
+    const res = await http.patch(`/api/petitions/${enc(String(p.id))}/review`, {
+      status: input.status ? toBackendStatus(input.status) : undefined,
+      department: input.department,
+      urgency: input.urgency?.toLowerCase(),
+      note: input.note,
+      duplicate_reference: input.duplicate?.reference_code,
+      duplicate_decision: input.duplicate?.decision,
+      assignee: input.assignee,
+      escalation_acknowledged: input.ackEscalation || undefined,
+      author,
+    })
+    return { petition: adaptPetition(res.data), persisted: true }
   },
 
   /**

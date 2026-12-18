@@ -101,7 +101,7 @@ export function HumanReviewPanel({ p, onSave, saving }: { p: Petition; onSave: (
           </select>
         </div>
 
-        <label htmlFor="note" className="label mt-4 flex items-center gap-1.5"><StickyNote className="size-3.5" /> Internal note <span className="font-normal text-dim">(not visible to the citizen)</span></label>
+        <label htmlFor="note" className="label mt-4 flex items-center gap-1.5"><StickyNote className="size-3.5" /> Internal note <span className="font-normal text-dim">(synthetic demo only, accessible via API)</span></label>
         <textarea id="note" rows={3} className="field resize-none" value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Forwarded to Zone 3 water engineer; site visit tomorrow." />
 
         <div className="mt-4 flex flex-col gap-2 sm:flex-row">

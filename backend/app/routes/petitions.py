@@ -5,8 +5,8 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, HTTPException, Query, Request
 from sqlalchemy import select, update
 
-from app.database.store import events, petitions
-from app.models.petition import Petition, StatusChange, StatusEvent, Submission
+from app.database.store import events, petitions, reviews
+from app.models.petition import OfficerNote, Review, ReviewChange, Petition, StatusChange, StatusEvent, Submission
 from app.services.matching import matches_by_id
 from app.services.triage import analyse
 
@@ -48,6 +48,28 @@ def present(row, history=()):
     )
 
 
+def apply_review(item, event):
+    change = event["changes"]
+    at = datetime.fromisoformat(event["at"])
+    review = item.review or Review(reviewed_at=at)
+    review.reviewed_at = at
+    if "department" in change:
+        review.department = change["department"]
+    if "urgency" in change:
+        review.urgency = change["urgency"]
+    if "assignee" in change:
+        item.assignee = change["assignee"]
+    if "note" in change:
+        item.notes.append(OfficerNote(text=change["note"], author=event["author"], at=at))
+    if "duplicate_reference" in change:
+        review.duplicate_decisions[change["duplicate_reference"]] = change["duplicate_decision"]
+    if change.get("escalation_acknowledged"):
+        review.escalation_ack_at = at
+        review.escalation_ack_by = event["author"]
+    item.review = review
+    item.updated_at = max(item.updated_at or at, at)
+
+
 def read_records(conn, query):
     rows = conn.execute(query).mappings().all()
     if not rows:
@@ -61,9 +83,17 @@ def read_records(conn, query):
             status=change["status"], note=change["note"], at=change["at"]
         ))
     matches = matches_by_id(conn.execute(select(petitions)).mappings(), {r["id"] for r in rows})
+    decisions = defaultdict(list)
+    query_reviews = select(reviews).where(
+        reviews.c.petition_id.in_([row["id"] for row in rows])
+    ).order_by(reviews.c.id)
+    for event in conn.execute(query_reviews).mappings():
+        decisions[event["petition_id"]].append(event)
     records = []
     for row in rows:
         item = present(row, history[row["id"]])
+        for event in decisions[row["id"]]:
+            apply_review(item, event)
         item.similar = matches[row["id"]]
         item.duplicate_count = len(item.similar)
         records.append(item)
@@ -128,4 +158,29 @@ def change_status(code: str, data: StatusChange, request: Request) -> Petition:
             return current
         conn.execute(update(petitions).where(petitions.c.id == number).values(status=status))
         conn.execute(events.insert().values(petition_id=number, status=status, note=note, at=now()))
+        return find_one(conn, number)
+
+
+@router.patch("/{code}/review")
+def review_petition(code: str, data: ReviewChange, request: Request) -> Petition:
+    """Append a partial officer review without replacing the original triage."""
+    number = parse_code(code)
+    with request.app.state.db.begin() as conn:
+        conn.exec_driver_sql("BEGIN IMMEDIATE")
+        current = find_one(conn, number)
+        if data.duplicate_reference:
+            other = parse_code(data.duplicate_reference)
+            if other == number:
+                raise HTTPException(422, "Cannot mark a petition as its own duplicate")
+            if conn.scalar(select(petitions.c.id).where(petitions.c.id == other)) is None:
+                raise HTTPException(404, "Duplicate reference not found")
+        at = now()
+        status = "pending" if data.status == "submitted" else data.status
+        if status and status != current.status:
+            conn.execute(update(petitions).where(petitions.c.id == number).values(status=status))
+            conn.execute(events.insert().values(petition_id=number, status=status, at=at))
+        conn.execute(reviews.insert().values(
+            petition_id=number, at=at, author=data.author,
+            changes=data.model_dump(exclude_none=True, exclude={"author"}),
+        ))
         return find_one(conn, number)

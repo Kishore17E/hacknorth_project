@@ -144,3 +144,41 @@ def test_closed_preserves_resolution(tmp_path):
     assert closed["status"] == "closed"
     assert closed["resolution_note"] == "Fixed"
     assert closed["resolved_at"] == resolved["resolved_at"]
+
+
+def test_review_survives_restart_and_partial_updates(tmp_path):
+    db = tmp_path / "review.db"
+    first = call(db, json=sample).json()
+    second = call(db, json=sample).json()
+    path = "/" + second["id"]
+    response = call(db, "PATCH", path + "/review", json={
+        "department": "Roads", "urgency": "low", "status": "assigned",
+        "assignee": "Demo team", "note": "Verify routing", "author": "Demo",
+        "duplicate_reference": first["id"], "duplicate_decision": "confirmed",
+    })
+    assert response.status_code == 200
+    assert call(db, "PATCH", path + "/review", json={
+        "escalation_acknowledged": True, "author": "Supervisor", "note": "Checked",
+    }).status_code == 200
+    p = call(db, "GET", path).json()
+    assert call(db, "GET").json()[0] == p
+    assert p["department"] == "Water" and p["urgency"] == "high"
+    assert p["review"]["department"] == "Roads" and p["review"]["urgency"] == "low"
+    assert p["review"]["duplicate_decisions"] == {first["id"]: "confirmed"}
+    assert p["review"]["escalation_ack_by"] == "Supervisor"
+    assert p["assignee"] == "Demo team" and p["status"] == "assigned"
+    assert p["timeline"][-1]["note"] is None
+    assert [n["text"] for n in p["notes"]] == ["Verify routing", "Checked"]
+
+
+@pytest.mark.parametrize("payload,expected", [
+    ({}, 422), ({"author": "Officer"}, 422), ({"department": "Other"}, 422),
+    ({"note": "  "}, 422), ({"duplicate_decision": "confirmed"}, 422),
+    ({"duplicate_reference": "CP-0001", "duplicate_decision": "confirmed"}, 422),
+    ({"duplicate_reference": "CP-9876", "duplicate_decision": "rejected", "status": "closed"}, 404),
+])
+def test_review_invalid_is_atomic(tmp_path, payload, expected):
+    db = tmp_path / "invalid-review.db"
+    before = call(db, json=sample).json()
+    assert call(db, "PATCH", "/CP-0001/review", json=payload).status_code == expected
+    assert call(db, "GET", "/CP-0001").json() == before

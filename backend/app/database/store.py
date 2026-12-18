@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from sqlalchemy import Column, Float, Integer, MetaData, Table, Text, URL, create_engine, ForeignKey, inspect
+from sqlalchemy import JSON, Column, Float, Integer, MetaData, Table, Text, URL, create_engine, ForeignKey, inspect
 
 DEFAULT_DB = Path(__file__).resolve().parents[2] / "civicpulse.sqlite3"
 metadata = MetaData()
@@ -37,3 +37,13 @@ def open_store(path):
         if not any(column["name"] == "address" for column in columns):
             conn.exec_driver_sql("ALTER TABLE petitions ADD COLUMN address TEXT")
     return engine
+
+
+reviews = Table(
+    "review_events", metadata,
+    Column("id", Integer, primary_key=True),
+    Column("petition_id", ForeignKey("petitions.id"), nullable=False, index=True),
+    Column("at", Text, nullable=False),
+    Column("author", Text, nullable=False),
+    Column("changes", JSON, nullable=False),
+)
