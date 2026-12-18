@@ -16,7 +16,7 @@ import { Modal } from '../ui/Modal'
  * Each citizen keeps their own reference and sees the shared progress.
  */
 export function IncidentPanel({ p, matches, onChanged }: { p: Petition; matches: DuplicateMatch[] | null; onChanged: (lead: Petition) => void }) {
-  const { allPetitions, upsert } = usePetitions()
+  const { allPetitions, upsert, reload } = usePetitions()
   const { settings } = useSettings()
   const toast = useToast()
   const [open, setOpen] = useState(false)
@@ -28,7 +28,7 @@ export function IncidentPanel({ p, matches, onChanged }: { p: Petition; matches:
   const lead = allPetitions.find((x) => x.reference_code === leadRef) ?? p
 
   const openMerge = () => {
-    setPick(new Set(candidates.filter((m) => p.review?.duplicate_decisions?.[m.reference_code] === 'confirmed' || m.similarity >= 0.7).map((m) => m.reference_code)))
+    setPick(new Set(candidates.filter((m) => p.review?.duplicate_decisions?.[m.reference_code] === 'confirmed').map((m) => m.reference_code)))
     setOpen(true)
   }
 
@@ -55,6 +55,8 @@ export function IncidentPanel({ p, matches, onChanged }: { p: Petition; matches:
       const res = await petitionService.unlinkIncident(m, settings.name)
       upsert(res.petition)
       if (m.reference_code === p.reference_code) onChanged(res.petition)
+      else if (res.persisted) onChanged(await petitionService.get(p.reference_code))
+      if (res.persisted) reload()
       toast(res.persisted ? 'success' : 'warn', `${m.reference_code} removed from the incident`, res.persisted ? undefined : 'Session only.')
     } catch (e) {
       toast('error', 'Could not remove', getErrorMessage(e))

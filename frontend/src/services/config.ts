@@ -13,13 +13,14 @@ function readOverride(): { mode?: DataSource; url?: string } {
     return {}
   }
 }
-const ov = readOverride()
+const standalone = import.meta.env.MODE === 'demo'
+const ov = standalone ? {} : readOverride()
 export const ENV_API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000').replace(/\/$/, '')
-export const API_BASE_URL = (ov.url || ENV_API_BASE_URL).replace(/\/$/, '')
+export const API_BASE_URL = standalone ? window.location.origin : (ov.url || ENV_API_BASE_URL).replace(/\/$/, '')
 
 /** "mock" unless set to "api" (in .env or in Settings). */
-export const DATA_MODE: DataSource = ov.mode ?? (import.meta.env.VITE_DATA_MODE === 'api' ? 'api' : 'mock')
-export const HAS_OVERRIDE = !!(ov.mode || ov.url)
+export const DATA_MODE: DataSource = standalone ? 'api' : ov.mode ?? (import.meta.env.VITE_DATA_MODE === 'api' ? 'api' : 'mock')
+export const HAS_OVERRIDE = !standalone && !!(ov.mode || ov.url)
 
 export function saveConnection(next: { mode?: DataSource; url?: string } | null) {
   try {

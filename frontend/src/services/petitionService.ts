@@ -4,7 +4,7 @@
  */
 import { AxiosError } from 'axios'
 import type { DuplicateMatch, Evidence, NewPetitionInput, Petition, ReviewInput } from '../types/petition'
-import { adaptDuplicates, adaptPetition, adaptPetitionList, toBackendStatus } from './adapters/backendAdapter'
+import { adaptDuplicates, adaptPetition, adaptPetitionList, mediaUrl, toBackendStatus } from './adapters/backendAdapter'
 import { EndpointUnavailableError, http, IS_MOCK, isMissingEndpoint, optional } from './config'
 import { mockBackend, mockUploadEvidence } from './mockBackend'
 
@@ -68,10 +68,14 @@ export const petitionService = {
    * team and status changes are applied to every petition in that incident too.
    */
   async review(p: Petition, input: ReviewInput, author: string, siblings: Petition[] = []): Promise<ReviewResult> {
-    const res = await this.reviewOne(p, input, author)
+    const res = await this.reviewOne(p, input, author.trim() || 'Demo officer')
     const shared = input.status || input.assignee
     const members = p.incident_id && shared ? siblings.filter((x) => x.incident_id === p.incident_id && x.reference_code !== p.reference_code && !['Resolved', 'Closed'].includes(x.status)) : []
     if (!members.length) return res
+    if (!IS_MOCK) {
+      const refs = new Set(members.map(m => m.reference_code))
+      return { ...res, related: (await this.list()).filter(item => refs.has(item.reference_code)) }
+    }
     const sub: ReviewInput = { status: input.status, assignee: input.assignee, note: `${input.note ?? 'Updated'} (via incident ${p.incident_id}, lead ${p.reference_code})` }
     const related = await Promise.all(members.map((m) => this.reviewOne(m, sub, author)))
     return { ...res, related: related.map((r) => r.petition), persisted: res.persisted && related.every((r) => r.persisted) }
@@ -95,14 +99,14 @@ export const petitionService = {
   },
 
   /**
-   * Merge confirmed duplicates into one incident. API mode uses the PROPOSED
+   * Merge confirmed duplicates into one incident. API mode uses
    * POST /api/incidents { lead_reference, member_references }. Without it the link is kept
    * for this session only.
    */
   async mergeIncident(lead: Petition, members: Petition[], author: string): Promise<{ petitions: Petition[]; persisted: boolean }> {
     if (IS_MOCK) return { petitions: await mockBackend.mergeIncident(lead.reference_code, members.map((m) => m.reference_code), author), persisted: true }
     try {
-      const res = await optional('POST /api/incidents', () => http.post('/api/incidents', { lead_reference: lead.reference_code, member_references: members.map((m) => m.reference_code), author }))
+      const res = await optional('POST /api/incidents', () => http.post('/api/incidents', { lead_reference: lead.reference_code, member_references: members.map((m) => m.reference_code), author: author || 'Demo officer' }))
       const arr = (Array.isArray(res.data) ? res.data : res.data?.petitions) as unknown[] | undefined
       if (arr?.length) return { petitions: arr.map((x) => adaptPetition(x as Parameters<typeof adaptPetition>[0])), persisted: true }
     } catch (e) {
@@ -126,7 +130,7 @@ export const petitionService = {
     }
   },
 
-  /** Citizen feedback / reopen. API mode: PROPOSED POST /api/petitions/{id}/feedback. */
+  /** Citizen feedback / reopen. API mode: POST /api/petitions/{id}/feedback. */
   async feedback(p: Petition, rating: 1 | 2 | 3 | 4 | 5, comment: string, reopen: boolean): Promise<{ petition: Petition; persisted: boolean }> {
     if (IS_MOCK) return { petition: await mockBackend.feedback(p.reference_code, rating, comment, reopen), persisted: true }
     try {
@@ -143,7 +147,7 @@ export const petitionService = {
   },
 
   /**
-   * Evidence upload. API mode: multipart/form-data to the PROPOSED
+   * Evidence upload. API mode: multipart/form-data to
    * POST /api/petitions/{id}/evidence (field "files"). If the backend has not implemented it,
    * files are kept in this browser only (local_only) and `persisted` is false.
    */
@@ -159,7 +163,7 @@ export const petitionService = {
       })
       const arr = (Array.isArray(res.data) ? res.data : res.data?.evidence ?? []) as Record<string, unknown>[]
       return {
-        evidence: arr.map((r, i) => ({ id: String(r.id ?? i), kind: String(r.kind ?? 'image') === 'video' ? 'video' : 'image', url: String(r.url), thumb_url: r.thumb_url ? String(r.thumb_url) : undefined, file_name: String(r.file_name ?? files[i]?.name ?? 'file'), size_bytes: Number(r.size_bytes ?? files[i]?.size) || null, uploaded_at: String(r.uploaded_at ?? new Date().toISOString()) })),
+        evidence: arr.map((r, i) => ({ id: String(r.id ?? i), kind: String(r.kind ?? 'image') === 'video' ? 'video' : 'image', url: mediaUrl(r.url), thumb_url: r.thumb_url ? String(r.thumb_url) : undefined, file_name: String(r.file_name ?? files[i]?.name ?? 'file'), size_bytes: Number(r.size_bytes ?? files[i]?.size) || null, uploaded_at: String(r.uploaded_at ?? new Date().toISOString()) })),
         persisted: true,
       }
     } catch (e) {

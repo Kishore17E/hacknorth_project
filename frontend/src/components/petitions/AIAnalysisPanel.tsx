@@ -29,7 +29,7 @@ export function AIAnalysisPanel({ p, loading, nextAction }: { p: Petition | null
         <Sparkles className="size-4 text-cyan" />
         <h2 className="text-[15px] font-semibold">AI analysis</h2>
         <span className="rounded-md bg-cyan/10 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-cyan uppercase">Suggestion</span>
-        {source ? <DemoTag label={source.label} title={source.tip} /> : p && <span className="rounded-md bg-ok/10 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-ok uppercase">Model output</span>}
+        {source ? <DemoTag label={source.label} title={source.tip} /> : p && <span className="rounded-md bg-ok/10 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-ok uppercase">Backend analysis</span>}
         <span className="ml-auto text-[11px] text-dim">Requires officer confirmation</span>
       </header>
       {loading || !p ? (
@@ -48,7 +48,7 @@ export function AIAnalysisPanel({ p, loading, nextAction }: { p: Petition | null
                 <p className="mt-1 flex items-center gap-2 font-display text-xl font-semibold" style={{ color: p.department ? DEPT_META[p.department].color : undefined }}>
                   {p.department ? <>{(() => { const I = DEPT_META[p.department].icon; return <I className="size-5" /> })()}{p.department}</> : <span className="text-dim">Unclassified</span>}
                 </p>
-                <p className="text-xs text-dim">{p.department_confidence != null ? 'Classifier confidence' : 'No confidence score provided'}</p>
+                <p className="text-xs text-dim">{p.department_confidence != null ? 'Classifier confidence' : p.analysis_method === 'tfidf_logistic' ? 'TF-IDF + logistic regression' : p.analysis_method === 'manual_review' ? 'Officer routing required' : p.analysis_method ? 'Rule-based routing' : 'No confidence score provided'}</p>
               </div>
             </div>
             <div className="rounded-xl border border-line bg-bg-2/60 p-4">
@@ -58,7 +58,7 @@ export function AIAnalysisPanel({ p, loading, nextAction }: { p: Petition | null
             </div>
           </div>
           <div className="rounded-xl border-l-2 border-cyan/60 bg-cyan/[0.04] py-3 pr-4 pl-4">
-            <p className="kicker">Why this urgency</p>
+            <p className="kicker">Why this urgency · rules</p>
             <p className="mt-1 text-sm leading-relaxed text-fg/90">{p.urgency_reason || 'Unavailable: no explanation was provided by the backend.'}</p>
           </div>
           <div className="rounded-xl border border-line bg-bg-2/60 p-4">

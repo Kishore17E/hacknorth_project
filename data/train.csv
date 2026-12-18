@@ -1,0 +1,1201 @@
+incident_id,scenario,locality,text,department
+S35-2,S35,Cedar Park,Please look into this in Cedar Park. The electricity pole is leaning towards a house around the playground.,Electricity
+S47-10,S47,Maple Cross,Sewage is overflowing onto the pavement. This is happening near the bus stand in Maple Cross.,Sanitation
+S66-10,S66,Maple Cross,No ambulance arrived after our call along the service lane in Maple Cross.,Health
+S09-9,S09,Garden Hill,"Reporting from Garden Hill, near the corner shop. A leaking supply valve is wasting drinking water.",Water
+S20-5,S20,Hill Gardens,"In Hill Gardens, behind the depot, the road resurfacing crew left loose gravel behind.",Roads
+S67-8,S67,Palm Court,Can someone check by the old library in Palm Court? Stray dog bites are increasing.,Health
+S46-10,S46,Maple Cross,Maple Cross residents need help. The waste collection truck keeps missing our street opposite the park.,Sanitation
+S47-3,S47,Lake View,"Reporting from Lake View, by the old library. Wastewater is spilling out of a sewer.",Sanitation
+S65-5,S65,Hill Gardens,I am writing about Hill Gardens. The vaccination centre cancelled its session behind the depot.,Health
+S38-5,S38,Hill Gardens,"The street lamp timer leaves the lights on at noon. Location is Hill Gardens, beside the main gate.",Electricity
+S31-10,S31,Maple Cross,Maple Cross residents need help. An exposed power cable is dangling within reach opposite the park.,Electricity
+S70-6,S70,East Meadows,The public hospital has stopped offering blood tests along the service lane in East Meadows.,Health
+S65-1,S65,Meadow Gate,"The vaccination centre cancelled its session. Location is Meadow Gate, along the service lane.",Health
+S01-5,S01,Hill Gardens,"A water main has split and is flooding the lane. Location is Hill Gardens, along the service lane.",Water
+S81-10,S81,Maple Cross,"There was an assault in the lane. Location is Maple Cross, along the service lane.",Police
+S25-4,S25,Orchid Lane,Orchid Lane residents need help. A trench remains open after pipeline repairs outside the market.,Roads
+S31-3,S31,Lake View,Lake View residents need help. A live wire is hanging above the footpath outside the market.,Electricity
+S39-3,S39,Lake View,Can someone check near the bus stand in Lake View? The power distribution cabinet is open.,Electricity
+S39-6,S39,East Meadows,Can someone check by the old library in East Meadows? The electrical junction box has no cover.,Electricity
+S19-5,S19,Hill Gardens,The zebra crossing has faded away close to the school in Hill Gardens.,Roads
+S81-8,S81,Palm Court,Please look into this in Palm Court. A pedestrian was attacked by a group outside the market.,Police
+S17-3,S17,Lake View,"Reporting from Lake View, by the old library. There is a gap in the footpath where tiles broke away.",Roads
+S36-8,S36,Palm Court,Palm Court residents need help. Our lights flicker whenever the voltage drops outside the market.,Electricity
+S06-8,S06,Palm Court,Please look into this in Palm Court. Our drinking water truck never arrived outside the market.,Water
+S19-2,S19,Cedar Park,Please repaint the pedestrian crossing on the road along the service lane in Cedar Park.,Roads
+S54-10,S54,Maple Cross,The sewer cover has gone missing close to the school in Maple Cross.,Sanitation
+S48-1,S48,Meadow Gate,Please look into this in Meadow Gate. The storm drain is clogged with leaves outside the market.,Sanitation
+S51-7,S51,Canal Square,"In Canal Square, beside the main gate, people are dumping construction debris on the footpath.",Sanitation
+S20-1,S20,Meadow Gate,The road resurfacing crew left loose gravel behind along the service lane in Meadow Gate.,Roads
+S25-7,S25,Canal Square,I am writing about Canal Square. Please resurface the road dug up for water work around the playground.,Roads
+S37-10,S37,Maple Cross,Please look into this in Maple Cross. The electricity meter display is blank around the playground.,Electricity
+S82-2,S82,Cedar Park,Someone broke into a locked shop close to the school in Cedar Park.,Police
+S52-3,S52,Lake View,I am writing about Lake View. Workers are burning garbage beside the road behind the depot.,Sanitation
+S82-7,S82,Canal Square,Canal Square residents need help. Someone broke into a locked shop outside the market.,Police
+S33-2,S33,Cedar Park,Can someone check by the old library in Cedar Park? We have had a power cut all night.,Electricity
+S83-5,S83,Hill Gardens,"In Hill Gardens, beside the main gate, reckless riders race through the street.",Police
+S19-2,S19,Cedar Park,"The zebra crossing has faded away. Location is Cedar Park, along the service lane.",Roads
+S09-3,S09,Lake View,A leaking supply valve is wasting drinking water. This is happening near the bus stand in Lake View.,Water
+S78-5,S78,Hill Gardens,"Hill Gardens, near the corner shop. A rider grabbed a pedestrian's necklace and fled.",Police
+S70-7,S70,Canal Square,Please look into this in Canal Square. The hospital laboratory is closed during working hours around the playground.,Health
+S16-10,S16,Maple Cross,"Maple Cross, opposite the park. A deep pothole is damaging vehicles.",Roads
+S19-4,S19,Orchid Lane,"Reporting from Orchid Lane, near the corner shop. The zebra crossing has faded away.",Roads
+S53-4,S53,Orchid Lane,The waste bin is overflowing. This is happening near the bus stand in Orchid Lane.,Sanitation
+S85-10,S85,Maple Cross,I am writing about Maple Cross. Someone is demanding money by pretending to be an officer behind the depot.,Police
+S80-5,S80,Hill Gardens,I am writing about Hill Gardens. A group is making threats against shopkeepers behind the depot.,Police
+S23-5,S23,Hill Gardens,"Wheelchairs cannot use the damaged footpath ramp. Location is Hill Gardens, beside the main gate.",Roads
+S17-1,S17,Meadow Gate,"There is a gap in the footpath where tiles broke away. Location is Meadow Gate, beside the main gate.",Roads
+S35-4,S35,Orchid Lane,The electricity pole is leaning towards a house close to the school in Orchid Lane.,Electricity
+S69-2,S69,Cedar Park,"Cedar Park, opposite the park. A food stall is serving spoiled meals.",Health
+S47-5,S47,Hill Gardens,Please look into this in Hill Gardens. Sewage is overflowing onto the pavement around the playground.,Sanitation
+S22-9,S22,Garden Hill,"The road shoulder collapsed after rain. Location is Garden Hill, along the service lane.",Roads
+S76-7,S76,Canal Square,"Reporting from Canal Square, near the corner shop. A thief stole a parked bicycle.",Police
+S65-8,S65,Palm Court,"The public clinic did not provide scheduled vaccinations. Location is Palm Court, beside the main gate.",Health
+S17-4,S17,Orchid Lane,There is a gap in the footpath where tiles broke away along the service lane in Orchid Lane.,Roads
+S37-1,S37,Meadow Gate,"Meadow Gate, near the corner shop. Our power meter no longer shows readings.",Electricity
+S78-3,S78,Lake View,A rider grabbed a pedestrian's necklace and fled along the service lane in Lake View.,Police
+S01-9,S01,Garden Hill,I am writing about Garden Hill. A water main has split and is flooding the lane behind the depot.,Water
+S78-7,S78,Canal Square,"In Canal Square, behind the depot, a rider grabbed a pedestrian's necklace and fled.",Police
+S69-1,S69,Meadow Gate,I am writing about Meadow Gate. A food stall is serving spoiled meals behind the depot.,Health
+S63-10,S63,Maple Cross,"In Maple Cross, beside the main gate, the hospital pharmacy has run out of medicines.",Health
+S53-3,S53,Lake View,"Lake View, opposite the park. The waste bin is overflowing.",Sanitation
+S65-3,S65,Lake View,"Lake View, near the corner shop. The public clinic did not provide scheduled vaccinations.",Health
+S50-3,S50,Lake View,"Reporting from Lake View, near the corner shop. The public toilet has not been cleaned.",Sanitation
+S46-2,S46,Cedar Park,"The waste collection truck keeps missing our street. Location is Cedar Park, beside the main gate.",Sanitation
+S32-9,S32,Garden Hill,"Garden Hill, opposite the park. Three streetlights are dark.",Electricity
+S63-9,S63,Garden Hill,Can someone check near the bus stand in Garden Hill? Prescribed medicines are unavailable at the public hospital.,Health
+S33-4,S33,Orchid Lane,Please look into this in Orchid Lane. We have had a power cut all night around the playground.,Electricity
+S46-5,S46,Hill Gardens,"Garbage has not been collected in a week. Location is Hill Gardens, along the service lane.",Sanitation
+S03-10,S03,Maple Cross,"In Maple Cross, beside the main gate, the drinking water smells of sewage.",Water
+S84-6,S84,East Meadows,Can someone check by the old library in East Meadows? Loud music continues well past midnight.,Police
+S70-6,S70,East Meadows,"The hospital laboratory is closed during working hours. Location is East Meadows, along the service lane.",Health
+S70-2,S70,Cedar Park,Can someone check near the bus stand in Cedar Park? The public hospital has stopped offering blood tests.,Health
+S25-10,S25,Maple Cross,"In Maple Cross, behind the depot, please resurface the road dug up for water work.",Roads
+S81-7,S81,Canal Square,"A pedestrian was attacked by a group. Location is Canal Square, beside the main gate.",Police
+S04-10,S04,Maple Cross,Maple Cross residents need help. Water pressure is too low to reach the first floor outside the market.,Water
+S65-10,S65,Maple Cross,Can someone check by the old library in Maple Cross? The vaccination centre cancelled its session.,Health
+S36-3,S36,Lake View,Our lights flicker whenever the voltage drops close to the school in Lake View.,Electricity
+S08-10,S08,Maple Cross,"Maple Cross, near the corner shop. The water meter is recording use even when everything is shut.",Water
+S08-5,S08,Hill Gardens,"The water meter is recording use even when everything is shut. Location is Hill Gardens, beside the main gate.",Water
+S16-8,S16,Palm Court,A deep pothole is damaging vehicles close to the school in Palm Court.,Roads
+S83-6,S83,East Meadows,Please look into this in East Meadows. Please send a patrol to stop illegal bike racing outside the market.,Police
+S61-10,S61,Maple Cross,"Maple Cross, opposite the park. Mosquitoes are breeding in standing water.",Health
+S66-5,S66,Hill Gardens,"Hill Gardens, opposite the park. The ambulance service never responded.",Health
+S55-6,S55,East Meadows,"Food waste is rotting behind the shops. Location is East Meadows, along the service lane.",Sanitation
+S33-4,S33,Orchid Lane,I am writing about Orchid Lane. The electricity supply stopped last evening around the playground.,Electricity
+S20-8,S20,Palm Court,"In Palm Court, beside the main gate, the contractor left the road half paved.",Roads
+S65-5,S65,Hill Gardens,"In Hill Gardens, behind the depot, the public clinic did not provide scheduled vaccinations.",Health
+S62-10,S62,Maple Cross,Can someone check near the bus stand in Maple Cross? The municipal health centre lacks medical staff.,Health
+S48-10,S48,Maple Cross,"In Maple Cross, beside the main gate, a blocked drain fills the lane during rain.",Sanitation
+S07-9,S07,Garden Hill,"The overhead drinking water tank has a broken lid. Location is Garden Hill, along the service lane.",Water
+S53-2,S53,Cedar Park,I am writing about Cedar Park. The waste bin is overflowing behind the depot.,Sanitation
+S79-8,S79,Palm Court,Can someone check near the bus stand in Palm Court? Vehicles parked in a restricted zone block access.,Police
+S62-7,S62,Canal Square,The municipal health centre lacks medical staff. This is happening close to the school in Canal Square.,Health
+S06-1,S06,Meadow Gate,I am writing about Meadow Gate. Our drinking water truck never arrived around the playground.,Water
+S63-6,S63,East Meadows,The hospital pharmacy has run out of medicines close to the school in East Meadows.,Health
+S64-8,S64,Palm Court,Can someone check near the bus stand in Palm Court? There is a local cluster of dengue cases.,Health
+S68-1,S68,Meadow Gate,The clinic has no working vaccine refrigerator close to the school in Meadow Gate.,Health
+S39-6,S39,East Meadows,"Reporting from East Meadows, by the old library. The power distribution cabinet is open.",Electricity
+S33-2,S33,Cedar Park,"Reporting from Cedar Park, by the old library. The electricity supply stopped last evening.",Electricity
+S37-10,S37,Maple Cross,I am writing about Maple Cross. Our power meter no longer shows readings around the playground.,Electricity
+S55-8,S55,Palm Court,"Reporting from Palm Court, near the corner shop. Food waste is rotting behind the shops.",Sanitation
+S82-10,S82,Maple Cross,I am writing about Maple Cross. A shop burglary happened overnight around the playground.,Police
+S79-4,S79,Orchid Lane,"Orchid Lane, near the corner shop. Vehicles parked in a restricted zone block access.",Police
+S36-6,S36,East Meadows,Our lights flicker whenever the voltage drops. This is happening near the bus stand in East Meadows.,Electricity
+S40-10,S40,Maple Cross,"In Maple Cross, behind the depot, a tree is pressing against overhead electrical cables.",Electricity
+S62-4,S62,Orchid Lane,"The clinic has no doctor on duty. Location is Orchid Lane, along the service lane.",Health
+S06-9,S06,Garden Hill,"Reporting from Garden Hill, by the old library. Our drinking water truck never arrived.",Water
+S04-3,S04,Lake View,Please look into this in Lake View. Water pressure is too low to reach the first floor around the playground.,Water
+S18-7,S18,Canal Square,I am writing about Canal Square. The traffic signal stays red all day behind the depot.,Roads
+S48-5,S48,Hill Gardens,"Reporting from Hill Gardens, near the corner shop. A blocked drain fills the lane during rain.",Sanitation
+S63-8,S63,Palm Court,"Palm Court, opposite the park. The hospital pharmacy has run out of medicines.",Health
+S82-2,S82,Cedar Park,A shop burglary happened overnight. This is happening close to the school in Cedar Park.,Police
+S63-7,S63,Canal Square,"In Canal Square, behind the depot, prescribed medicines are unavailable at the public hospital.",Health
+S84-2,S84,Cedar Park,"Cedar Park, opposite the park. Loud music continues well past midnight.",Police
+S54-2,S54,Cedar Park,"Cedar Park, opposite the park. The sewer cover has gone missing.",Sanitation
+S03-7,S03,Canal Square,I am writing about Canal Square. The drinking water smells of sewage behind the depot.,Water
+S20-1,S20,Meadow Gate,"The contractor left the road half paved. Location is Meadow Gate, along the service lane.",Roads
+S24-6,S24,East Meadows,Can someone check by the old library in East Meadows? The road sign has fallen across the path.,Roads
+S21-4,S21,Orchid Lane,I am writing about Orchid Lane. A speed breaker has no warning paint behind the depot.,Roads
+S62-2,S62,Cedar Park,Cedar Park residents need help. The clinic has no doctor on duty outside the market.,Health
+S48-6,S48,East Meadows,The storm drain is clogged with leaves. This is happening close to the school in East Meadows.,Sanitation
+S76-2,S76,Cedar Park,"In Cedar Park, beside the main gate, a thief stole a parked bicycle.",Police
+S37-9,S37,Garden Hill,Our power meter no longer shows readings along the service lane in Garden Hill.,Electricity
+S84-7,S84,Canal Square,A late night noise nuisance needs police attention along the service lane in Canal Square.,Police
+S22-4,S22,Orchid Lane,"Orchid Lane, opposite the park. The road shoulder collapsed after rain.",Roads
+S54-2,S54,Cedar Park,Cedar Park residents need help. An open sewer manhole needs a new lid opposite the park.,Sanitation
+S85-1,S85,Meadow Gate,Meadow Gate residents need help. A person posing as police is collecting fake fines opposite the park.,Police
+S81-9,S81,Garden Hill,"Reporting from Garden Hill, by the old library. A pedestrian was attacked by a group.",Police
+S10-3,S10,Lake View,"Please extend the drinking water pipeline to our lane. Location is Lake View, beside the main gate.",Water
+S20-6,S20,East Meadows,"East Meadows, opposite the park. The contractor left the road half paved.",Roads
+S78-6,S78,East Meadows,A rider grabbed a pedestrian's necklace and fled. This is happening close to the school in East Meadows.,Police
+S22-6,S22,East Meadows,"In East Meadows, beside the main gate, the road shoulder collapsed after rain.",Roads
+S08-3,S08,Lake View,"Lake View, opposite the park. My water meter keeps running with all taps closed.",Water
+S05-5,S05,Hill Gardens,"In Hill Gardens, behind the depot, a damaged tap at the public standpost wastes water all day.",Water
+S80-9,S80,Garden Hill,Garden Hill residents need help. A group is making threats against shopkeepers outside the market.,Police
+S07-2,S07,Cedar Park,The overhead drinking water tank has a broken lid close to the school in Cedar Park.,Water
+S06-6,S06,East Meadows,The water tanker skipped our scheduled delivery. This is happening near the bus stand in East Meadows.,Water
+S54-10,S54,Maple Cross,An open sewer manhole needs a new lid. This is happening close to the school in Maple Cross.,Sanitation
+S01-10,S01,Maple Cross,"Maple Cross, opposite the park. A water main has split and is flooding the lane.",Water
+S23-6,S23,East Meadows,East Meadows residents need help. The pedestrian ramp is broken outside the market.,Roads
+S25-2,S25,Cedar Park,Can someone check near the bus stand in Cedar Park? Please resurface the road dug up for water work.,Roads
+S84-3,S84,Lake View,Loud music continues well past midnight. This is happening near the bus stand in Lake View.,Police
+S83-6,S83,East Meadows,East Meadows residents need help. Reckless riders race through the street outside the market.,Police
+S06-6,S06,East Meadows,Can someone check near the bus stand in East Meadows? Our drinking water truck never arrived.,Water
+S21-10,S21,Maple Cross,"A speed breaker has no warning paint. Location is Maple Cross, along the service lane.",Roads
+S23-1,S23,Meadow Gate,Wheelchairs cannot use the damaged footpath ramp. This is happening close to the school in Meadow Gate.,Roads
+S80-3,S80,Lake View,"Lake View, near the corner shop. Traders are being intimidated by a gang.",Police
+S48-6,S48,East Meadows,A blocked drain fills the lane during rain close to the school in East Meadows.,Sanitation
+S66-1,S66,Meadow Gate,I am writing about Meadow Gate. No ambulance arrived after our call around the playground.,Health
+S80-7,S80,Canal Square,Can someone check near the bus stand in Canal Square? Traders are being intimidated by a gang.,Police
+S65-8,S65,Palm Court,"In Palm Court, beside the main gate, the vaccination centre cancelled its session.",Health
+S24-1,S24,Meadow Gate,I am writing about Meadow Gate. The road sign has fallen across the path behind the depot.,Roads
+S63-4,S63,Orchid Lane,I am writing about Orchid Lane. Prescribed medicines are unavailable at the public hospital around the playground.,Health
+S18-6,S18,East Meadows,The traffic signal stays red all day close to the school in East Meadows.,Roads
+S03-2,S03,Cedar Park,Can someone check by the old library in Cedar Park? The drinking water smells of sewage.,Water
+S62-8,S62,Palm Court,"In Palm Court, behind the depot, the municipal health centre lacks medical staff.",Health
+S31-7,S31,Canal Square,"Canal Square, near the corner shop. An exposed power cable is dangling within reach.",Electricity
+S54-1,S54,Meadow Gate,"In Meadow Gate, behind the depot, an open sewer manhole needs a new lid.",Sanitation
+S06-5,S06,Hill Gardens,Hill Gardens residents need help. Our drinking water truck never arrived opposite the park.,Water
+S66-2,S66,Cedar Park,"Cedar Park, near the corner shop. No ambulance arrived after our call.",Health
+S17-2,S17,Cedar Park,Please look into this in Cedar Park. There is a gap in the footpath where tiles broke away outside the market.,Roads
+S01-2,S01,Cedar Park,"Clean water is pouring out of a broken supply pipe. Location is Cedar Park, beside the main gate.",Water
+S67-6,S67,East Meadows,"In East Meadows, beside the main gate, stray dog bites are increasing.",Health
+S01-3,S01,Lake View,Please look into this in Lake View. Clean water is pouring out of a broken supply pipe outside the market.,Water
+S50-8,S50,Palm Court,"The municipal toilets are filthy. Location is Palm Court, beside the main gate.",Sanitation
+S35-8,S35,Palm Court,"In Palm Court, beside the main gate, the electricity pole is leaning towards a house.",Electricity
+S50-7,S50,Canal Square,Can someone check near the bus stand in Canal Square? The municipal toilets are filthy.,Sanitation
+S78-10,S78,Maple Cross,"A rider grabbed a pedestrian's necklace and fled. Location is Maple Cross, beside the main gate.",Police
+S68-10,S68,Maple Cross,"Reporting from Maple Cross, near the corner shop. The clinic has no working vaccine refrigerator.",Health
+S18-7,S18,Canal Square,"In Canal Square, behind the depot, the junction lights are stuck on red.",Roads
+S05-5,S05,Hill Gardens,I am writing about Hill Gardens. The public tap will not shut off behind the depot.,Water
+S37-7,S37,Canal Square,Canal Square residents need help. The electricity meter display is blank outside the market.,Electricity
+S25-8,S25,Palm Court,"Reporting from Palm Court, near the corner shop. A trench remains open after pipeline repairs.",Roads
+S16-3,S16,Lake View,Please look into this in Lake View. The road has a large hole that traps scooter wheels outside the market.,Roads
+S61-9,S61,Garden Hill,I am writing about Garden Hill. Mosquitoes are breeding in standing water behind the depot.,Health
+S18-9,S18,Garden Hill,The traffic signal stays red all day. This is happening near the bus stand in Garden Hill.,Roads
+S50-8,S50,Palm Court,"In Palm Court, beside the main gate, the public toilet has not been cleaned.",Sanitation
+S02-6,S02,East Meadows,"Reporting from East Meadows, near the corner shop. Our taps have been dry for three days.",Water
+S20-10,S20,Maple Cross,"Reporting from Maple Cross, by the old library. The road resurfacing crew left loose gravel behind.",Roads
+S01-10,S01,Maple Cross,Maple Cross residents need help. Clean water is pouring out of a broken supply pipe opposite the park.,Water
+S16-1,S16,Meadow Gate,A deep pothole is damaging vehicles. This is happening near the bus stand in Meadow Gate.,Roads
+S17-7,S17,Canal Square,Several pavement slabs are missing close to the school in Canal Square.,Roads
+S33-6,S33,East Meadows,We have had a power cut all night close to the school in East Meadows.,Electricity
+S38-2,S38,Cedar Park,I am writing about Cedar Park. The streetlights stay on in daylight behind the depot.,Electricity
+S64-3,S64,Lake View,I am writing about Lake View. There is a local cluster of dengue cases around the playground.,Health
+S21-10,S21,Maple Cross,The unmarked road hump is hard to see along the service lane in Maple Cross.,Roads
+S46-1,S46,Meadow Gate,Can someone check near the bus stand in Meadow Gate? The waste collection truck keeps missing our street.,Sanitation
+S07-10,S07,Maple Cross,Please look into this in Maple Cross. The overhead drinking water tank has a broken lid around the playground.,Water
+S83-2,S83,Cedar Park,"In Cedar Park, behind the depot, please send a patrol to stop illegal bike racing.",Police
+S02-8,S02,Palm Court,I am writing about Palm Court. Our taps have been dry for three days behind the depot.,Water
+S79-6,S79,East Meadows,I am writing about East Meadows. Illegal parking blocks the emergency gate behind the depot.,Police
+S54-8,S54,Palm Court,Please look into this in Palm Court. The sewer cover has gone missing around the playground.,Sanitation
+S79-1,S79,Meadow Gate,"Reporting from Meadow Gate, by the old library. Vehicles parked in a restricted zone block access.",Police
+S61-9,S61,Garden Hill,"In Garden Hill, behind the depot, please send a mosquito control team to the stagnant pool.",Health
+S35-3,S35,Lake View,"Reporting from Lake View, near the corner shop. The electricity pole is leaning towards a house.",Electricity
+S50-6,S50,East Meadows,East Meadows residents need help. The municipal toilets are filthy opposite the park.,Sanitation
+S35-6,S35,East Meadows,East Meadows residents need help. A tilted power pole looks ready to fall opposite the park.,Electricity
+S84-5,S84,Hill Gardens,Hill Gardens residents need help. Loud music continues well past midnight outside the market.,Police
+S68-5,S68,Hill Gardens,"In Hill Gardens, beside the main gate, the clinic has no working vaccine refrigerator.",Health
+S66-5,S66,Hill Gardens,Hill Gardens residents need help. No ambulance arrived after our call opposite the park.,Health
+S52-5,S52,Hill Gardens,Workers are burning garbage beside the road. This is happening near the bus stand in Hill Gardens.,Sanitation
+S50-5,S50,Hill Gardens,I am writing about Hill Gardens. The public toilet has not been cleaned behind the depot.,Sanitation
+S55-9,S55,Garden Hill,Please remove the pile of discarded vegetable scraps. This is happening close to the school in Garden Hill.,Sanitation
+S84-2,S84,Cedar Park,Cedar Park residents need help. A late night noise nuisance needs police attention opposite the park.,Police
+S85-6,S85,East Meadows,A person posing as police is collecting fake fines along the service lane in East Meadows.,Police
+S23-10,S23,Maple Cross,"Reporting from Maple Cross, near the corner shop. The pedestrian ramp is broken.",Roads
+S69-7,S69,Canal Square,"A food stall is serving spoiled meals. Location is Canal Square, along the service lane.",Health
+S09-3,S09,Lake View,Can someone check near the bus stand in Lake View? The water line valve is dripping onto the pavement.,Water
+S50-4,S50,Orchid Lane,The public toilet has not been cleaned close to the school in Orchid Lane.,Sanitation
+S53-4,S53,Orchid Lane,Can someone check near the bus stand in Orchid Lane? Trash is spilling from a full container.,Sanitation
+S61-1,S61,Meadow Gate,Can someone check near the bus stand in Meadow Gate? Please send a mosquito control team to the stagnant pool.,Health
+S34-2,S34,Cedar Park,"The transformer is sparking. Location is Cedar Park, along the service lane.",Electricity
+S17-6,S17,East Meadows,"Reporting from East Meadows, near the corner shop. Several pavement slabs are missing.",Roads
+S02-10,S02,Maple Cross,Can someone check near the bus stand in Maple Cross? There has been no water supply since Monday.,Water
+S80-6,S80,East Meadows,"East Meadows, opposite the park. A group is making threats against shopkeepers.",Police
+S53-8,S53,Palm Court,"The waste bin is overflowing. Location is Palm Court, along the service lane.",Sanitation
+S37-7,S37,Canal Square,Please look into this in Canal Square. Our power meter no longer shows readings outside the market.,Electricity
+S21-7,S21,Canal Square,"In Canal Square, beside the main gate, a speed breaker has no warning paint.",Roads
+S31-1,S31,Meadow Gate,A live wire is hanging above the footpath. This is happening near the bus stand in Meadow Gate.,Electricity
+S81-5,S81,Hill Gardens,Hill Gardens residents need help. A pedestrian was attacked by a group opposite the park.,Police
+S76-8,S76,Palm Court,I want to report bicycle theft. This is happening close to the school in Palm Court.,Police
+S16-2,S16,Cedar Park,"In Cedar Park, beside the main gate, a deep pothole is damaging vehicles.",Roads
+S80-2,S80,Cedar Park,Please look into this in Cedar Park. A group is making threats against shopkeepers around the playground.,Police
+S68-6,S68,East Meadows,East Meadows residents need help. The clinic has no working vaccine refrigerator outside the market.,Health
+S61-6,S61,East Meadows,Please look into this in East Meadows. Mosquitoes are breeding in standing water around the playground.,Health
+S31-3,S31,Lake View,Please look into this in Lake View. An exposed power cable is dangling within reach outside the market.,Electricity
+S25-9,S25,Garden Hill,A trench remains open after pipeline repairs close to the school in Garden Hill.,Roads
+S34-6,S34,East Meadows,I am writing about East Meadows. The transformer is sparking behind the depot.,Electricity
+S50-1,S50,Meadow Gate,The municipal toilets are filthy along the service lane in Meadow Gate.,Sanitation
+S82-8,S82,Palm Court,"Reporting from Palm Court, by the old library. A shop burglary happened overnight.",Police
+S01-7,S01,Canal Square,"Canal Square, near the corner shop. Clean water is pouring out of a broken supply pipe.",Water
+S83-10,S83,Maple Cross,"Maple Cross, near the corner shop. Please send a patrol to stop illegal bike racing.",Police
+S10-1,S10,Meadow Gate,Meadow Gate residents need help. Please extend the drinking water pipeline to our lane opposite the park.,Water
+S82-6,S82,East Meadows,"In East Meadows, beside the main gate, someone broke into a locked shop.",Police
+S31-4,S31,Orchid Lane,Can someone check by the old library in Orchid Lane? A live wire is hanging above the footpath.,Electricity
+S62-5,S62,Hill Gardens,Please look into this in Hill Gardens. The clinic has no doctor on duty around the playground.,Health
+S69-5,S69,Hill Gardens,Please look into this in Hill Gardens. Please arrange a food safety inspection for stale food outside the market.,Health
+S04-4,S04,Orchid Lane,"Reporting from Orchid Lane, near the corner shop. Water pressure is too low to reach the first floor.",Water
+S70-10,S70,Maple Cross,"In Maple Cross, behind the depot, the public hospital has stopped offering blood tests.",Health
+S51-5,S51,Hill Gardens,"Hill Gardens, opposite the park. People are dumping construction debris on the footpath.",Sanitation
+S66-2,S66,Cedar Park,"Reporting from Cedar Park, near the corner shop. The ambulance service never responded.",Health
+S68-2,S68,Cedar Park,"In Cedar Park, behind the depot, the health centre cannot keep vaccines cold.",Health
+S85-8,S85,Palm Court,"Palm Court, near the corner shop. A person posing as police is collecting fake fines.",Police
+S32-7,S32,Canal Square,Street lamps on the lane no longer turn on. This is happening close to the school in Canal Square.,Electricity
+S36-7,S36,Canal Square,"In Canal Square, beside the main gate, our lights flicker whenever the voltage drops.",Electricity
+S36-7,S36,Canal Square,"Unstable voltage is damaging electrical appliances. Location is Canal Square, beside the main gate.",Electricity
+S78-9,S78,Garden Hill,Can someone check near the bus stand in Garden Hill? A rider grabbed a pedestrian's necklace and fled.,Police
+S20-3,S20,Lake View,"Reporting from Lake View, near the corner shop. The contractor left the road half paved.",Roads
+S39-1,S39,Meadow Gate,I am writing about Meadow Gate. The electrical junction box has no cover behind the depot.,Electricity
+S62-4,S62,Orchid Lane,The municipal health centre lacks medical staff along the service lane in Orchid Lane.,Health
+S02-1,S02,Meadow Gate,"There has been no water supply since Monday. Location is Meadow Gate, beside the main gate.",Water
+S66-7,S66,Canal Square,"In Canal Square, beside the main gate, the ambulance service never responded.",Health
+S35-10,S35,Maple Cross,"Reporting from Maple Cross, by the old library. A tilted power pole looks ready to fall.",Electricity
+S49-7,S49,Canal Square,"Canal Square, opposite the park. We need a public dustbin for household waste.",Sanitation
+S82-4,S82,Orchid Lane,Orchid Lane residents need help. A shop burglary happened overnight opposite the park.,Police
+S05-2,S05,Cedar Park,I am writing about Cedar Park. A damaged tap at the public standpost wastes water all day around the playground.,Water
+S77-1,S77,Meadow Gate,"In Meadow Gate, beside the main gate, a group is harassing commuters.",Police
+S62-2,S62,Cedar Park,Please look into this in Cedar Park. The municipal health centre lacks medical staff outside the market.,Health
+S68-6,S68,East Meadows,Please look into this in East Meadows. The health centre cannot keep vaccines cold outside the market.,Health
+S22-10,S22,Maple Cross,I am writing about Maple Cross. The edge of the carriageway has fallen away around the playground.,Roads
+S34-7,S34,Canal Square,"Canal Square, opposite the park. The transformer is sparking.",Electricity
+S32-4,S32,Orchid Lane,"Three streetlights are dark. Location is Orchid Lane, along the service lane.",Electricity
+S85-6,S85,East Meadows,"Someone is demanding money by pretending to be an officer. Location is East Meadows, along the service lane.",Police
+S65-4,S65,Orchid Lane,The vaccination centre cancelled its session close to the school in Orchid Lane.,Health
+S68-4,S68,Orchid Lane,Can someone check near the bus stand in Orchid Lane? The health centre cannot keep vaccines cold.,Health
+S82-5,S82,Hill Gardens,Someone broke into a locked shop. This is happening near the bus stand in Hill Gardens.,Police
+S77-7,S77,Canal Square,Passengers face repeated harassment. This is happening close to the school in Canal Square.,Police
+S54-1,S54,Meadow Gate,I am writing about Meadow Gate. The sewer cover has gone missing behind the depot.,Sanitation
+S79-10,S79,Maple Cross,Maple Cross residents need help. Illegal parking blocks the emergency gate outside the market.,Police
+S23-4,S23,Orchid Lane,The pedestrian ramp is broken. This is happening near the bus stand in Orchid Lane.,Roads
+S78-8,S78,Palm Court,"Palm Court, opposite the park. A chain snatching occurred at the bus stop.",Police
+S49-1,S49,Meadow Gate,Can someone check by the old library in Meadow Gate? We need a public dustbin for household waste.,Sanitation
+S20-9,S20,Garden Hill,Please look into this in Garden Hill. The road resurfacing crew left loose gravel behind outside the market.,Roads
+S40-1,S40,Meadow Gate,"Meadow Gate, opposite the park. Tree branches are touching the power line.",Electricity
+S02-3,S02,Lake View,"Reporting from Lake View, by the old library. There has been no water supply since Monday.",Water
+S53-9,S53,Garden Hill,Please look into this in Garden Hill. The waste bin is overflowing around the playground.,Sanitation
+S76-9,S76,Garden Hill,I am writing about Garden Hill. A thief stole a parked bicycle behind the depot.,Police
+S77-7,S77,Canal Square,A group is harassing commuters close to the school in Canal Square.,Police
+S23-8,S23,Palm Court,Wheelchairs cannot use the damaged footpath ramp along the service lane in Palm Court.,Roads
+S01-4,S01,Orchid Lane,"Reporting from Orchid Lane, by the old library. Clean water is pouring out of a broken supply pipe.",Water
+S10-8,S10,Palm Court,"Palm Court, near the corner shop. Please extend the drinking water pipeline to our lane.",Water
+S17-3,S17,Lake View,Can someone check by the old library in Lake View? Several pavement slabs are missing.,Roads
+S79-10,S79,Maple Cross,Please look into this in Maple Cross. Vehicles parked in a restricted zone block access outside the market.,Police
+S06-8,S06,Palm Court,Palm Court residents need help. The water tanker skipped our scheduled delivery outside the market.,Water
+S80-1,S80,Meadow Gate,"A group is making threats against shopkeepers. Location is Meadow Gate, along the service lane.",Police
+S54-4,S54,Orchid Lane,"An open sewer manhole needs a new lid. Location is Orchid Lane, beside the main gate.",Sanitation
+S81-1,S81,Meadow Gate,I am writing about Meadow Gate. A pedestrian was attacked by a group around the playground.,Police
+S24-3,S24,Lake View,The road sign has fallen across the path. This is happening near the bus stand in Lake View.,Roads
+S23-7,S23,Canal Square,"Reporting from Canal Square, by the old library. Wheelchairs cannot use the damaged footpath ramp.",Roads
+S84-1,S84,Meadow Gate,I am writing about Meadow Gate. Loud music continues well past midnight behind the depot.,Police
+S32-6,S32,East Meadows,"East Meadows, near the corner shop. Street lamps on the lane no longer turn on.",Electricity
+S63-2,S63,Cedar Park,"Reporting from Cedar Park, by the old library. Prescribed medicines are unavailable at the public hospital.",Health
+S19-10,S19,Maple Cross,Maple Cross residents need help. The zebra crossing has faded away outside the market.,Roads
+S76-8,S76,Palm Court,A thief stole a parked bicycle close to the school in Palm Court.,Police
+S82-7,S82,Canal Square,Please look into this in Canal Square. A shop burglary happened overnight outside the market.,Police
+S66-6,S66,East Meadows,The ambulance service never responded. This is happening near the bus stand in East Meadows.,Health
+S64-8,S64,Palm Court,Several residents have reported dengue. This is happening near the bus stand in Palm Court.,Health
+S52-2,S52,Cedar Park,Workers are burning garbage beside the road close to the school in Cedar Park.,Sanitation
+S33-8,S33,Palm Court,"Palm Court, opposite the park. We have had a power cut all night.",Electricity
+S18-1,S18,Meadow Gate,Meadow Gate residents need help. The traffic signal stays red all day outside the market.,Roads
+S77-4,S77,Orchid Lane,"A group is harassing commuters. Location is Orchid Lane, along the service lane.",Police
+S05-9,S05,Garden Hill,Please look into this in Garden Hill. A damaged tap at the public standpost wastes water all day outside the market.,Water
+S61-5,S61,Hill Gardens,Please send a mosquito control team to the stagnant pool along the service lane in Hill Gardens.,Health
+S68-10,S68,Maple Cross,"Maple Cross, near the corner shop. The health centre cannot keep vaccines cold.",Health
+S21-4,S21,Orchid Lane,"In Orchid Lane, behind the depot, the unmarked road hump is hard to see.",Roads
+S82-1,S82,Meadow Gate,"Meadow Gate, near the corner shop. A shop burglary happened overnight.",Police
+S49-10,S49,Maple Cross,Maple Cross residents need help. We need a public dustbin for household waste outside the market.,Sanitation
+S48-3,S48,Lake View,"A blocked drain fills the lane during rain. Location is Lake View, along the service lane.",Sanitation
+S33-6,S33,East Meadows,The electricity supply stopped last evening. This is happening close to the school in East Meadows.,Electricity
+S80-7,S80,Canal Square,A group is making threats against shopkeepers. This is happening near the bus stand in Canal Square.,Police
+S81-3,S81,Lake View,A pedestrian was attacked by a group. This is happening close to the school in Lake View.,Police
+S24-5,S24,Hill Gardens,Please look into this in Hill Gardens. A broken direction sign blocks the pavement outside the market.,Roads
+S20-7,S20,Canal Square,The contractor left the road half paved. This is happening near the bus stand in Canal Square.,Roads
+S31-8,S31,Palm Court,A live wire is hanging above the footpath close to the school in Palm Court.,Electricity
+S24-8,S24,Palm Court,I am writing about Palm Court. A broken direction sign blocks the pavement around the playground.,Roads
+S36-10,S36,Maple Cross,"Our lights flicker whenever the voltage drops. Location is Maple Cross, along the service lane.",Electricity
+S67-10,S67,Maple Cross,Please look into this in Maple Cross. Stray dog bites are increasing around the playground.,Health
+S61-8,S61,Palm Court,Mosquitoes are breeding in standing water close to the school in Palm Court.,Health
+S25-9,S25,Garden Hill,Please resurface the road dug up for water work. This is happening close to the school in Garden Hill.,Roads
+S04-9,S04,Garden Hill,"Only a trickle comes out when we open the taps. Location is Garden Hill, beside the main gate.",Water
+S06-1,S06,Meadow Gate,Please look into this in Meadow Gate. The water tanker skipped our scheduled delivery around the playground.,Water
+S69-4,S69,Orchid Lane,"Please arrange a food safety inspection for stale food. Location is Orchid Lane, beside the main gate.",Health
+S55-8,S55,Palm Court,"Palm Court, near the corner shop. Please remove the pile of discarded vegetable scraps.",Sanitation
+S35-9,S35,Garden Hill,Garden Hill residents need help. The electricity pole is leaning towards a house outside the market.,Electricity
+S36-8,S36,Palm Court,Please look into this in Palm Court. Unstable voltage is damaging electrical appliances outside the market.,Electricity
+S04-7,S04,Canal Square,Canal Square residents need help. Only a trickle comes out when we open the taps opposite the park.,Water
+S05-1,S05,Meadow Gate,A damaged tap at the public standpost wastes water all day along the service lane in Meadow Gate.,Water
+S66-8,S66,Palm Court,Palm Court residents need help. The ambulance service never responded outside the market.,Health
+S51-2,S51,Cedar Park,"Cedar Park, near the corner shop. Please clear the rubble dumped on the pavement.",Sanitation
+S47-6,S47,East Meadows,"Reporting from East Meadows, near the corner shop. Sewage is overflowing onto the pavement.",Sanitation
+S48-8,S48,Palm Court,"Palm Court, opposite the park. A blocked drain fills the lane during rain.",Sanitation
+S37-3,S37,Lake View,"In Lake View, behind the depot, our power meter no longer shows readings.",Electricity
+S38-10,S38,Maple Cross,"Reporting from Maple Cross, near the corner shop. The streetlights stay on in daylight.",Electricity
+S35-3,S35,Lake View,"Lake View, near the corner shop. A tilted power pole looks ready to fall.",Electricity
+S05-10,S05,Maple Cross,"Reporting from Maple Cross, by the old library. A damaged tap at the public standpost wastes water all day.",Water
+S47-1,S47,Meadow Gate,"Wastewater is spilling out of a sewer. Location is Meadow Gate, beside the main gate.",Sanitation
+S22-6,S22,East Meadows,"The edge of the carriageway has fallen away. Location is East Meadows, beside the main gate.",Roads
+S24-8,S24,Palm Court,Please look into this in Palm Court. The road sign has fallen across the path around the playground.,Roads
+S40-4,S40,Orchid Lane,Please look into this in Orchid Lane. A tree is pressing against overhead electrical cables outside the market.,Electricity
+S24-9,S24,Garden Hill,"Garden Hill, near the corner shop. A broken direction sign blocks the pavement.",Roads
+S17-1,S17,Meadow Gate,"In Meadow Gate, beside the main gate, several pavement slabs are missing.",Roads
+S63-3,S63,Lake View,"The hospital pharmacy has run out of medicines. Location is Lake View, along the service lane.",Health
+S65-2,S65,Cedar Park,Please look into this in Cedar Park. The vaccination centre cancelled its session around the playground.,Health
+S38-8,S38,Palm Court,"The streetlights stay on in daylight. Location is Palm Court, along the service lane.",Electricity
+S09-5,S09,Hill Gardens,Please look into this in Hill Gardens. The water line valve is dripping onto the pavement outside the market.,Water
+S04-1,S04,Meadow Gate,Can someone check by the old library in Meadow Gate? Water pressure is too low to reach the first floor.,Water
+S62-9,S62,Garden Hill,"Garden Hill, opposite the park. The clinic has no doctor on duty.",Health
+S65-9,S65,Garden Hill,Please look into this in Garden Hill. The public clinic did not provide scheduled vaccinations outside the market.,Health
+S70-5,S70,Hill Gardens,Can someone check by the old library in Hill Gardens? The hospital laboratory is closed during working hours.,Health
+S53-6,S53,East Meadows,Please look into this in East Meadows. Trash is spilling from a full container outside the market.,Sanitation
+S16-9,S16,Garden Hill,"In Garden Hill, behind the depot, the road has a large hole that traps scooter wheels.",Roads
+S46-5,S46,Hill Gardens,The waste collection truck keeps missing our street along the service lane in Hill Gardens.,Sanitation
+S65-6,S65,East Meadows,East Meadows residents need help. The public clinic did not provide scheduled vaccinations opposite the park.,Health
+S54-6,S54,East Meadows,"Reporting from East Meadows, by the old library. An open sewer manhole needs a new lid.",Sanitation
+S51-1,S51,Meadow Gate,I am writing about Meadow Gate. Please clear the rubble dumped on the pavement around the playground.,Sanitation
+S36-1,S36,Meadow Gate,Please look into this in Meadow Gate. Our lights flicker whenever the voltage drops around the playground.,Electricity
+S85-3,S85,Lake View,"In Lake View, beside the main gate, someone is demanding money by pretending to be an officer.",Police
+S20-2,S20,Cedar Park,I am writing about Cedar Park. The road resurfacing crew left loose gravel behind around the playground.,Roads
+S49-9,S49,Garden Hill,"There is no rubbish bin for residents. Location is Garden Hill, beside the main gate.",Sanitation
+S66-4,S66,Orchid Lane,I am writing about Orchid Lane. The ambulance service never responded behind the depot.,Health
+S39-9,S39,Garden Hill,"Garden Hill, near the corner shop. The power distribution cabinet is open.",Electricity
+S35-7,S35,Canal Square,Can someone check near the bus stand in Canal Square? A tilted power pole looks ready to fall.,Electricity
+S35-10,S35,Maple Cross,Can someone check by the old library in Maple Cross? The electricity pole is leaning towards a house.,Electricity
+S24-10,S24,Maple Cross,A broken direction sign blocks the pavement. This is happening close to the school in Maple Cross.,Roads
+S50-1,S50,Meadow Gate,"The public toilet has not been cleaned. Location is Meadow Gate, along the service lane.",Sanitation
+S10-7,S10,Canal Square,I am writing about Canal Square. Please extend the drinking water pipeline to our lane around the playground.,Water
+S09-5,S09,Hill Gardens,Hill Gardens residents need help. A leaking supply valve is wasting drinking water outside the market.,Water
+S23-1,S23,Meadow Gate,The pedestrian ramp is broken close to the school in Meadow Gate.,Roads
+S77-10,S77,Maple Cross,A group is harassing commuters. This is happening near the bus stand in Maple Cross.,Police
+S53-1,S53,Meadow Gate,Trash is spilling from a full container. This is happening close to the school in Meadow Gate.,Sanitation
+S40-8,S40,Palm Court,"Palm Court, near the corner shop. A tree is pressing against overhead electrical cables.",Electricity
+S70-2,S70,Cedar Park,The hospital laboratory is closed during working hours. This is happening near the bus stand in Cedar Park.,Health
+S82-9,S82,Garden Hill,"Someone broke into a locked shop. Location is Garden Hill, along the service lane.",Police
+S09-9,S09,Garden Hill,"Garden Hill, near the corner shop. The water line valve is dripping onto the pavement.",Water
+S77-4,S77,Orchid Lane,Passengers face repeated harassment along the service lane in Orchid Lane.,Police
+S70-8,S70,Palm Court,"Palm Court, near the corner shop. The public hospital has stopped offering blood tests.",Health
+S16-4,S16,Orchid Lane,"Reporting from Orchid Lane, by the old library. The road has a large hole that traps scooter wheels.",Roads
+S19-6,S19,East Meadows,"In East Meadows, behind the depot, please repaint the pedestrian crossing on the road.",Roads
+S49-10,S49,Maple Cross,Please look into this in Maple Cross. There is no rubbish bin for residents outside the market.,Sanitation
+S78-4,S78,Orchid Lane,Please look into this in Orchid Lane. A chain snatching occurred at the bus stop around the playground.,Police
+S07-4,S07,Orchid Lane,Orchid Lane residents need help. Please cover the municipal drinking water storage tank opposite the park.,Water
+S25-4,S25,Orchid Lane,Please look into this in Orchid Lane. Please resurface the road dug up for water work outside the market.,Roads
+S77-3,S77,Lake View,Can someone check by the old library in Lake View? A group is harassing commuters.,Police
+S38-6,S38,East Meadows,East Meadows residents need help. The streetlights stay on in daylight outside the market.,Electricity
+S38-9,S38,Garden Hill,I am writing about Garden Hill. The street lamp timer leaves the lights on at noon around the playground.,Electricity
+S10-2,S10,Cedar Park,Our street has no connection to the water network. This is happening near the bus stand in Cedar Park.,Water
+S03-6,S03,East Meadows,The drinking water smells of sewage close to the school in East Meadows.,Water
+S85-9,S85,Garden Hill,A person posing as police is collecting fake fines. This is happening close to the school in Garden Hill.,Police
+S22-2,S22,Cedar Park,The edge of the carriageway has fallen away. This is happening close to the school in Cedar Park.,Roads
+S66-8,S66,Palm Court,Please look into this in Palm Court. No ambulance arrived after our call outside the market.,Health
+S46-1,S46,Meadow Gate,Garbage has not been collected in a week. This is happening near the bus stand in Meadow Gate.,Sanitation
+S20-5,S20,Hill Gardens,I am writing about Hill Gardens. The contractor left the road half paved behind the depot.,Roads
+S62-8,S62,Palm Court,I am writing about Palm Court. The clinic has no doctor on duty behind the depot.,Health
+S78-2,S78,Cedar Park,"Reporting from Cedar Park, by the old library. A rider grabbed a pedestrian's necklace and fled.",Police
+S09-6,S09,East Meadows,"Reporting from East Meadows, by the old library. The water line valve is dripping onto the pavement.",Water
+S48-2,S48,Cedar Park,"Reporting from Cedar Park, by the old library. The storm drain is clogged with leaves.",Sanitation
+S32-5,S32,Hill Gardens,I am writing about Hill Gardens. Street lamps on the lane no longer turn on around the playground.,Electricity
+S46-6,S46,East Meadows,I am writing about East Meadows. The waste collection truck keeps missing our street around the playground.,Sanitation
+S85-7,S85,Canal Square,I am writing about Canal Square. A person posing as police is collecting fake fines around the playground.,Police
+S08-9,S08,Garden Hill,Please look into this in Garden Hill. My water meter keeps running with all taps closed around the playground.,Water
+S38-6,S38,East Meadows,Please look into this in East Meadows. The street lamp timer leaves the lights on at noon outside the market.,Electricity
+S47-3,S47,Lake View,Can someone check by the old library in Lake View? Sewage is overflowing onto the pavement.,Sanitation
+S55-6,S55,East Meadows,Please remove the pile of discarded vegetable scraps along the service lane in East Meadows.,Sanitation
+S54-4,S54,Orchid Lane,"In Orchid Lane, beside the main gate, the sewer cover has gone missing.",Sanitation
+S02-7,S02,Canal Square,There has been no water supply since Monday. This is happening close to the school in Canal Square.,Water
+S66-6,S66,East Meadows,Can someone check near the bus stand in East Meadows? No ambulance arrived after our call.,Health
+S67-9,S67,Garden Hill,"Stray dog bites are increasing. Location is Garden Hill, along the service lane.",Health
+S25-1,S25,Meadow Gate,Meadow Gate residents need help. Please resurface the road dug up for water work opposite the park.,Roads
+S76-1,S76,Meadow Gate,A thief stole a parked bicycle. This is happening near the bus stand in Meadow Gate.,Police
+S85-5,S85,Hill Gardens,Can someone check by the old library in Hill Gardens? Someone is demanding money by pretending to be an officer.,Police
+S18-8,S18,Palm Court,Palm Court residents need help. The junction lights are stuck on red opposite the park.,Roads
+S67-1,S67,Meadow Gate,"Meadow Gate, near the corner shop. Several people need care after dog bites.",Health
+S67-8,S67,Palm Court,"Reporting from Palm Court, by the old library. Several people need care after dog bites.",Health
+S23-8,S23,Palm Court,"The pedestrian ramp is broken. Location is Palm Court, along the service lane.",Roads
+S61-2,S61,Cedar Park,"In Cedar Park, beside the main gate, mosquitoes are breeding in standing water.",Health
+S67-6,S67,East Meadows,"Several people need care after dog bites. Location is East Meadows, beside the main gate.",Health
+S09-7,S09,Canal Square,"A leaking supply valve is wasting drinking water. Location is Canal Square, along the service lane.",Water
+S66-1,S66,Meadow Gate,Please look into this in Meadow Gate. The ambulance service never responded around the playground.,Health
+S53-7,S53,Canal Square,"Reporting from Canal Square, by the old library. Trash is spilling from a full container.",Sanitation
+S31-6,S31,East Meadows,I am writing about East Meadows. An exposed power cable is dangling within reach around the playground.,Electricity
+S07-2,S07,Cedar Park,Please cover the municipal drinking water storage tank. This is happening close to the school in Cedar Park.,Water
+S16-8,S16,Palm Court,The road has a large hole that traps scooter wheels. This is happening close to the school in Palm Court.,Roads
+S65-1,S65,Meadow Gate,The public clinic did not provide scheduled vaccinations along the service lane in Meadow Gate.,Health
+S48-9,S48,Garden Hill,Can someone check near the bus stand in Garden Hill? The storm drain is clogged with leaves.,Sanitation
+S53-5,S53,Hill Gardens,"Trash is spilling from a full container. Location is Hill Gardens, beside the main gate.",Sanitation
+S07-1,S07,Meadow Gate,"Meadow Gate, near the corner shop. Please cover the municipal drinking water storage tank.",Water
+S19-6,S19,East Meadows,I am writing about East Meadows. The zebra crossing has faded away behind the depot.,Roads
+S69-8,S69,Palm Court,Please look into this in Palm Court. A food stall is serving spoiled meals around the playground.,Health
+S79-9,S79,Garden Hill,"In Garden Hill, beside the main gate, illegal parking blocks the emergency gate.",Police
+S03-5,S03,Hill Gardens,"Hill Gardens, near the corner shop. Tap water comes out brown and smells foul.",Water
+S67-4,S67,Orchid Lane,"Orchid Lane, opposite the park. Stray dog bites are increasing.",Health
+S18-1,S18,Meadow Gate,Please look into this in Meadow Gate. The junction lights are stuck on red outside the market.,Roads
+S46-8,S46,Palm Court,The waste collection truck keeps missing our street. This is happening close to the school in Palm Court.,Sanitation
+S78-1,S78,Meadow Gate,Meadow Gate residents need help. A chain snatching occurred at the bus stop outside the market.,Police
+S06-4,S06,Orchid Lane,I am writing about Orchid Lane. The water tanker skipped our scheduled delivery behind the depot.,Water
+S81-5,S81,Hill Gardens,"Hill Gardens, opposite the park. There was an assault in the lane.",Police
+S16-5,S16,Hill Gardens,"A deep pothole is damaging vehicles. Location is Hill Gardens, along the service lane.",Roads
+S18-10,S18,Maple Cross,"The junction lights are stuck on red. Location is Maple Cross, beside the main gate.",Roads
+S39-3,S39,Lake View,The electrical junction box has no cover. This is happening near the bus stand in Lake View.,Electricity
+S03-3,S03,Lake View,Tap water comes out brown and smells foul along the service lane in Lake View.,Water
+S47-4,S47,Orchid Lane,Wastewater is spilling out of a sewer along the service lane in Orchid Lane.,Sanitation
+S66-3,S66,Lake View,The ambulance service never responded close to the school in Lake View.,Health
+S76-3,S76,Lake View,Please look into this in Lake View. I want to report bicycle theft outside the market.,Police
+S77-9,S77,Garden Hill,"Garden Hill, opposite the park. A group is harassing commuters.",Police
+S07-7,S07,Canal Square,Please look into this in Canal Square. Please cover the municipal drinking water storage tank outside the market.,Water
+S10-10,S10,Maple Cross,"In Maple Cross, behind the depot, please extend the drinking water pipeline to our lane.",Water
+S03-3,S03,Lake View,"The drinking water smells of sewage. Location is Lake View, along the service lane.",Water
+S68-8,S68,Palm Court,The health centre cannot keep vaccines cold along the service lane in Palm Court.,Health
+S79-7,S79,Canal Square,"Canal Square, opposite the park. Illegal parking blocks the emergency gate.",Police
+S55-4,S55,Orchid Lane,Orchid Lane residents need help. Food waste is rotting behind the shops outside the market.,Sanitation
+S01-1,S01,Meadow Gate,Can someone check near the bus stand in Meadow Gate? Clean water is pouring out of a broken supply pipe.,Water
+S63-10,S63,Maple Cross,"Prescribed medicines are unavailable at the public hospital. Location is Maple Cross, beside the main gate.",Health
+S02-4,S02,Orchid Lane,"Our taps have been dry for three days. Location is Orchid Lane, along the service lane.",Water
+S55-1,S55,Meadow Gate,Meadow Gate residents need help. Please remove the pile of discarded vegetable scraps opposite the park.,Sanitation
+S67-5,S67,Hill Gardens,Can someone check near the bus stand in Hill Gardens? Several people need care after dog bites.,Health
+S33-9,S33,Garden Hill,We have had a power cut all night. This is happening near the bus stand in Garden Hill.,Electricity
+S49-1,S49,Meadow Gate,"Reporting from Meadow Gate, by the old library. There is no rubbish bin for residents.",Sanitation
+S39-4,S39,Orchid Lane,"In Orchid Lane, beside the main gate, the electrical junction box has no cover.",Electricity
+S64-3,S64,Lake View,Please look into this in Lake View. Several residents have reported dengue around the playground.,Health
+S36-2,S36,Cedar Park,"Reporting from Cedar Park, near the corner shop. Our lights flicker whenever the voltage drops.",Electricity
+S51-8,S51,Palm Court,Please look into this in Palm Court. Please clear the rubble dumped on the pavement outside the market.,Sanitation
+S19-1,S19,Meadow Gate,"Reporting from Meadow Gate, by the old library. Please repaint the pedestrian crossing on the road.",Roads
+S34-5,S34,Hill Gardens,Sparks are coming from the power transformer. This is happening close to the school in Hill Gardens.,Electricity
+S09-10,S09,Maple Cross,A leaking supply valve is wasting drinking water close to the school in Maple Cross.,Water
+S52-10,S52,Maple Cross,I am writing about Maple Cross. Smoke from burning rubbish fills the street around the playground.,Sanitation
+S78-8,S78,Palm Court,Palm Court residents need help. A rider grabbed a pedestrian's necklace and fled opposite the park.,Police
+S48-8,S48,Palm Court,Palm Court residents need help. The storm drain is clogged with leaves opposite the park.,Sanitation
+S76-6,S76,East Meadows,Please look into this in East Meadows. A thief stole a parked bicycle around the playground.,Police
+S67-5,S67,Hill Gardens,Stray dog bites are increasing. This is happening near the bus stand in Hill Gardens.,Health
+S03-4,S03,Orchid Lane,I am writing about Orchid Lane. Tap water comes out brown and smells foul around the playground.,Water
+S19-3,S19,Lake View,Please look into this in Lake View. The zebra crossing has faded away around the playground.,Roads
+S37-5,S37,Hill Gardens,Can someone check near the bus stand in Hill Gardens? Our power meter no longer shows readings.,Electricity
+S24-7,S24,Canal Square,A broken direction sign blocks the pavement along the service lane in Canal Square.,Roads
+S34-8,S34,Palm Court,The transformer is sparking. This is happening near the bus stand in Palm Court.,Electricity
+S46-9,S46,Garden Hill,I am writing about Garden Hill. Garbage has not been collected in a week behind the depot.,Sanitation
+S40-2,S40,Cedar Park,Tree branches are touching the power line. This is happening near the bus stand in Cedar Park.,Electricity
+S84-5,S84,Hill Gardens,Please look into this in Hill Gardens. A late night noise nuisance needs police attention outside the market.,Police
+S64-4,S64,Orchid Lane,"Reporting from Orchid Lane, near the corner shop. Several residents have reported dengue.",Health
+S25-2,S25,Cedar Park,A trench remains open after pipeline repairs. This is happening near the bus stand in Cedar Park.,Roads
+S85-2,S85,Cedar Park,Someone is demanding money by pretending to be an officer. This is happening near the bus stand in Cedar Park.,Police
+S78-6,S78,East Meadows,A chain snatching occurred at the bus stop close to the school in East Meadows.,Police
+S82-4,S82,Orchid Lane,"Orchid Lane, opposite the park. Someone broke into a locked shop.",Police
+S09-10,S09,Maple Cross,The water line valve is dripping onto the pavement. This is happening close to the school in Maple Cross.,Water
+S22-7,S22,Canal Square,Canal Square residents need help. The road shoulder collapsed after rain outside the market.,Roads
+S64-6,S64,East Meadows,I am writing about East Meadows. Several residents have reported dengue behind the depot.,Health
+S09-4,S09,Orchid Lane,"In Orchid Lane, beside the main gate, a leaking supply valve is wasting drinking water.",Water
+S61-7,S61,Canal Square,"Reporting from Canal Square, near the corner shop. Mosquitoes are breeding in standing water.",Health
+S04-9,S04,Garden Hill,"In Garden Hill, beside the main gate, water pressure is too low to reach the first floor.",Water
+S65-10,S65,Maple Cross,"Reporting from Maple Cross, by the old library. The public clinic did not provide scheduled vaccinations.",Health
+S68-7,S68,Canal Square,"Reporting from Canal Square, by the old library. The health centre cannot keep vaccines cold.",Health
+S51-3,S51,Lake View,Please clear the rubble dumped on the pavement. This is happening close to the school in Lake View.,Sanitation
+S02-3,S02,Lake View,Can someone check by the old library in Lake View? Our taps have been dry for three days.,Water
+S54-8,S54,Palm Court,I am writing about Palm Court. An open sewer manhole needs a new lid around the playground.,Sanitation
+S24-4,S24,Orchid Lane,"A broken direction sign blocks the pavement. Location is Orchid Lane, beside the main gate.",Roads
+S32-6,S32,East Meadows,"Reporting from East Meadows, near the corner shop. Three streetlights are dark.",Electricity
+S20-9,S20,Garden Hill,Garden Hill residents need help. The contractor left the road half paved outside the market.,Roads
+S01-1,S01,Meadow Gate,A water main has split and is flooding the lane. This is happening near the bus stand in Meadow Gate.,Water
+S38-1,S38,Meadow Gate,The streetlights stay on in daylight close to the school in Meadow Gate.,Electricity
+S37-8,S37,Palm Court,"Reporting from Palm Court, by the old library. Our power meter no longer shows readings.",Electricity
+S70-8,S70,Palm Court,"Reporting from Palm Court, near the corner shop. The hospital laboratory is closed during working hours.",Health
+S05-10,S05,Maple Cross,Can someone check by the old library in Maple Cross? The public tap will not shut off.,Water
+S02-5,S02,Hill Gardens,I am writing about Hill Gardens. There has been no water supply since Monday around the playground.,Water
+S18-10,S18,Maple Cross,"In Maple Cross, beside the main gate, the traffic signal stays red all day.",Roads
+S85-9,S85,Garden Hill,Someone is demanding money by pretending to be an officer close to the school in Garden Hill.,Police
+S61-3,S61,Lake View,Lake View residents need help. Mosquitoes are breeding in standing water outside the market.,Health
+S05-3,S05,Lake View,"Lake View, near the corner shop. A damaged tap at the public standpost wastes water all day.",Water
+S16-7,S16,Canal Square,"Reporting from Canal Square, near the corner shop. A deep pothole is damaging vehicles.",Roads
+S78-5,S78,Hill Gardens,"Reporting from Hill Gardens, near the corner shop. A chain snatching occurred at the bus stop.",Police
+S24-9,S24,Garden Hill,"Reporting from Garden Hill, near the corner shop. The road sign has fallen across the path.",Roads
+S80-4,S80,Orchid Lane,A group is making threats against shopkeepers close to the school in Orchid Lane.,Police
+S21-3,S21,Lake View,The unmarked road hump is hard to see. This is happening close to the school in Lake View.,Roads
+S32-10,S32,Maple Cross,Can someone check near the bus stand in Maple Cross? Street lamps on the lane no longer turn on.,Electricity
+S06-3,S06,Lake View,Our drinking water truck never arrived. This is happening close to the school in Lake View.,Water
+S39-5,S39,Hill Gardens,Please look into this in Hill Gardens. The power distribution cabinet is open outside the market.,Electricity
+S38-5,S38,Hill Gardens,"In Hill Gardens, beside the main gate, the streetlights stay on in daylight.",Electricity
+S10-9,S10,Garden Hill,Please extend the drinking water pipeline to our lane. This is happening close to the school in Garden Hill.,Water
+S17-5,S17,Hill Gardens,Please look into this in Hill Gardens. Several pavement slabs are missing around the playground.,Roads
+S40-1,S40,Meadow Gate,Meadow Gate residents need help. A tree is pressing against overhead electrical cables opposite the park.,Electricity
+S85-1,S85,Meadow Gate,"Meadow Gate, opposite the park. Someone is demanding money by pretending to be an officer.",Police
+S23-7,S23,Canal Square,Can someone check by the old library in Canal Square? The pedestrian ramp is broken.,Roads
+S64-10,S64,Maple Cross,Please look into this in Maple Cross. There is a local cluster of dengue cases outside the market.,Health
+S70-3,S70,Lake View,"The public hospital has stopped offering blood tests. Location is Lake View, beside the main gate.",Health
+S21-6,S21,East Meadows,A speed breaker has no warning paint. This is happening near the bus stand in East Meadows.,Roads
+S31-2,S31,Cedar Park,"An exposed power cable is dangling within reach. Location is Cedar Park, beside the main gate.",Electricity
+S02-9,S02,Garden Hill,Garden Hill residents need help. There has been no water supply since Monday opposite the park.,Water
+S84-9,S84,Garden Hill,"Reporting from Garden Hill, near the corner shop. Loud music continues well past midnight.",Police
+S32-1,S32,Meadow Gate,"Street lamps on the lane no longer turn on. Location is Meadow Gate, beside the main gate.",Electricity
+S37-4,S37,Orchid Lane,"Orchid Lane, opposite the park. The electricity meter display is blank.",Electricity
+S34-10,S34,Maple Cross,Please look into this in Maple Cross. Sparks are coming from the power transformer outside the market.,Electricity
+S22-5,S22,Hill Gardens,The road shoulder collapsed after rain. This is happening near the bus stand in Hill Gardens.,Roads
+S04-7,S04,Canal Square,"Canal Square, opposite the park. Water pressure is too low to reach the first floor.",Water
+S55-3,S55,Lake View,"Please remove the pile of discarded vegetable scraps. Location is Lake View, beside the main gate.",Sanitation
+S08-6,S08,East Meadows,Please look into this in East Meadows. The water meter is recording use even when everything is shut outside the market.,Water
+S52-2,S52,Cedar Park,Smoke from burning rubbish fills the street. This is happening close to the school in Cedar Park.,Sanitation
+S46-4,S46,Orchid Lane,Can someone check by the old library in Orchid Lane? Garbage has not been collected in a week.,Sanitation
+S10-8,S10,Palm Court,"Reporting from Palm Court, near the corner shop. Our street has no connection to the water network.",Water
+S48-9,S48,Garden Hill,A blocked drain fills the lane during rain. This is happening near the bus stand in Garden Hill.,Sanitation
+S84-3,S84,Lake View,Can someone check near the bus stand in Lake View? A late night noise nuisance needs police attention.,Police
+S84-10,S84,Maple Cross,A late night noise nuisance needs police attention. This is happening close to the school in Maple Cross.,Police
+S24-3,S24,Lake View,Can someone check near the bus stand in Lake View? A broken direction sign blocks the pavement.,Roads
+S36-6,S36,East Meadows,Can someone check near the bus stand in East Meadows? Unstable voltage is damaging electrical appliances.,Electricity
+S01-2,S01,Cedar Park,"In Cedar Park, beside the main gate, a water main has split and is flooding the lane.",Water
+S49-2,S49,Cedar Park,There is no rubbish bin for residents along the service lane in Cedar Park.,Sanitation
+S64-9,S64,Garden Hill,"In Garden Hill, beside the main gate, several residents have reported dengue.",Health
+S50-9,S50,Garden Hill,Please look into this in Garden Hill. The municipal toilets are filthy outside the market.,Sanitation
+S16-5,S16,Hill Gardens,The road has a large hole that traps scooter wheels along the service lane in Hill Gardens.,Roads
+S68-7,S68,Canal Square,Can someone check by the old library in Canal Square? The clinic has no working vaccine refrigerator.,Health
+S19-7,S19,Canal Square,"Canal Square, opposite the park. The zebra crossing has faded away.",Roads
+S05-3,S05,Lake View,"Reporting from Lake View, near the corner shop. The public tap will not shut off.",Water
+S68-8,S68,Palm Court,"The clinic has no working vaccine refrigerator. Location is Palm Court, along the service lane.",Health
+S47-5,S47,Hill Gardens,I am writing about Hill Gardens. Wastewater is spilling out of a sewer around the playground.,Sanitation
+S83-4,S83,Orchid Lane,Can someone check near the bus stand in Orchid Lane? Please send a patrol to stop illegal bike racing.,Police
+S25-5,S25,Hill Gardens,Can someone check by the old library in Hill Gardens? A trench remains open after pipeline repairs.,Roads
+S22-5,S22,Hill Gardens,Can someone check near the bus stand in Hill Gardens? The edge of the carriageway has fallen away.,Roads
+S80-8,S80,Palm Court,"In Palm Court, beside the main gate, a group is making threats against shopkeepers.",Police
+S22-8,S22,Palm Court,Can someone check by the old library in Palm Court? The road shoulder collapsed after rain.,Roads
+S54-3,S54,Lake View,The sewer cover has gone missing. This is happening near the bus stand in Lake View.,Sanitation
+S82-3,S82,Lake View,"In Lake View, behind the depot, a shop burglary happened overnight.",Police
+S06-3,S06,Lake View,The water tanker skipped our scheduled delivery close to the school in Lake View.,Water
+S04-6,S04,East Meadows,I am writing about East Meadows. Water pressure is too low to reach the first floor behind the depot.,Water
+S32-8,S32,Palm Court,I am writing about Palm Court. Three streetlights are dark behind the depot.,Electricity
+S47-2,S47,Cedar Park,Please look into this in Cedar Park. Wastewater is spilling out of a sewer outside the market.,Sanitation
+S18-3,S18,Lake View,"The traffic signal stays red all day. Location is Lake View, along the service lane.",Roads
+S63-6,S63,East Meadows,Prescribed medicines are unavailable at the public hospital. This is happening close to the school in East Meadows.,Health
+S47-8,S47,Palm Court,"In Palm Court, behind the depot, wastewater is spilling out of a sewer.",Sanitation
+S82-10,S82,Maple Cross,Please look into this in Maple Cross. Someone broke into a locked shop around the playground.,Police
+S07-10,S07,Maple Cross,I am writing about Maple Cross. Please cover the municipal drinking water storage tank around the playground.,Water
+S20-10,S20,Maple Cross,Can someone check by the old library in Maple Cross? The contractor left the road half paved.,Roads
+S24-1,S24,Meadow Gate,"In Meadow Gate, behind the depot, a broken direction sign blocks the pavement.",Roads
+S78-4,S78,Orchid Lane,I am writing about Orchid Lane. A rider grabbed a pedestrian's necklace and fled around the playground.,Police
+S21-5,S21,Hill Gardens,"Hill Gardens, opposite the park. A speed breaker has no warning paint.",Roads
+S68-1,S68,Meadow Gate,The health centre cannot keep vaccines cold. This is happening close to the school in Meadow Gate.,Health
+S40-5,S40,Hill Gardens,Can someone check by the old library in Hill Gardens? Tree branches are touching the power line.,Electricity
+S32-7,S32,Canal Square,Three streetlights are dark close to the school in Canal Square.,Electricity
+S77-6,S77,East Meadows,"East Meadows, near the corner shop. Passengers face repeated harassment.",Police
+S22-4,S22,Orchid Lane,Orchid Lane residents need help. The edge of the carriageway has fallen away opposite the park.,Roads
+S18-5,S18,Hill Gardens,"Reporting from Hill Gardens, near the corner shop. The traffic signal stays red all day.",Roads
+S50-3,S50,Lake View,"Lake View, near the corner shop. The municipal toilets are filthy.",Sanitation
+S09-8,S09,Palm Court,Please look into this in Palm Court. A leaking supply valve is wasting drinking water around the playground.,Water
+S40-6,S40,East Meadows,"Tree branches are touching the power line. Location is East Meadows, along the service lane.",Electricity
+S53-3,S53,Lake View,Lake View residents need help. Trash is spilling from a full container opposite the park.,Sanitation
+S37-2,S37,Cedar Park,The electricity meter display is blank close to the school in Cedar Park.,Electricity
+S08-8,S08,Palm Court,The water meter is recording use even when everything is shut along the service lane in Palm Court.,Water
+S39-9,S39,Garden Hill,"Reporting from Garden Hill, near the corner shop. The electrical junction box has no cover.",Electricity
+S03-1,S03,Meadow Gate,Meadow Gate residents need help. The drinking water smells of sewage outside the market.,Water
+S19-5,S19,Hill Gardens,Please repaint the pedestrian crossing on the road. This is happening close to the school in Hill Gardens.,Roads
+S64-6,S64,East Meadows,"In East Meadows, behind the depot, there is a local cluster of dengue cases.",Health
+S36-9,S36,Garden Hill,"Reporting from Garden Hill, by the old library. Unstable voltage is damaging electrical appliances.",Electricity
+S84-4,S84,Orchid Lane,"In Orchid Lane, beside the main gate, loud music continues well past midnight.",Police
+S34-4,S34,Orchid Lane,"Reporting from Orchid Lane, near the corner shop. The transformer is sparking.",Electricity
+S33-5,S33,Hill Gardens,"Hill Gardens, near the corner shop. The electricity supply stopped last evening.",Electricity
+S62-7,S62,Canal Square,The clinic has no doctor on duty close to the school in Canal Square.,Health
+S50-7,S50,Canal Square,The public toilet has not been cleaned. This is happening near the bus stand in Canal Square.,Sanitation
+S09-1,S09,Meadow Gate,I am writing about Meadow Gate. A leaking supply valve is wasting drinking water behind the depot.,Water
+S24-2,S24,Cedar Park,"Cedar Park, opposite the park. The road sign has fallen across the path.",Roads
+S65-7,S65,Canal Square,The vaccination centre cancelled its session. This is happening near the bus stand in Canal Square.,Health
+S38-10,S38,Maple Cross,"Maple Cross, near the corner shop. The street lamp timer leaves the lights on at noon.",Electricity
+S03-1,S03,Meadow Gate,Please look into this in Meadow Gate. Tap water comes out brown and smells foul outside the market.,Water
+S40-9,S40,Garden Hill,Tree branches are touching the power line close to the school in Garden Hill.,Electricity
+S84-10,S84,Maple Cross,Loud music continues well past midnight close to the school in Maple Cross.,Police
+S10-5,S10,Hill Gardens,Can someone check by the old library in Hill Gardens? Our street has no connection to the water network.,Water
+S36-4,S36,Orchid Lane,I am writing about Orchid Lane. Our lights flicker whenever the voltage drops behind the depot.,Electricity
+S67-2,S67,Cedar Park,Stray dog bites are increasing close to the school in Cedar Park.,Health
+S01-3,S01,Lake View,Lake View residents need help. A water main has split and is flooding the lane outside the market.,Water
+S61-4,S61,Orchid Lane,"Reporting from Orchid Lane, by the old library. Please send a mosquito control team to the stagnant pool.",Health
+S83-1,S83,Meadow Gate,Please send a patrol to stop illegal bike racing. This is happening close to the school in Meadow Gate.,Police
+S09-7,S09,Canal Square,The water line valve is dripping onto the pavement along the service lane in Canal Square.,Water
+S33-5,S33,Hill Gardens,"Reporting from Hill Gardens, near the corner shop. We have had a power cut all night.",Electricity
+S19-9,S19,Garden Hill,"In Garden Hill, beside the main gate, the zebra crossing has faded away.",Roads
+S77-3,S77,Lake View,"Reporting from Lake View, by the old library. Passengers face repeated harassment.",Police
+S02-1,S02,Meadow Gate,"In Meadow Gate, beside the main gate, our taps have been dry for three days.",Water
+S52-9,S52,Garden Hill,"Workers are burning garbage beside the road. Location is Garden Hill, along the service lane.",Sanitation
+S62-10,S62,Maple Cross,The clinic has no doctor on duty. This is happening near the bus stand in Maple Cross.,Health
+S25-6,S25,East Meadows,"A trench remains open after pipeline repairs. Location is East Meadows, along the service lane.",Roads
+S85-4,S85,Orchid Lane,Please look into this in Orchid Lane. A person posing as police is collecting fake fines outside the market.,Police
+S65-2,S65,Cedar Park,I am writing about Cedar Park. The public clinic did not provide scheduled vaccinations around the playground.,Health
+S31-9,S31,Garden Hill,I am writing about Garden Hill. A live wire is hanging above the footpath behind the depot.,Electricity
+S06-2,S06,Cedar Park,"Reporting from Cedar Park, near the corner shop. The water tanker skipped our scheduled delivery.",Water
+S07-5,S07,Hill Gardens,Can someone check near the bus stand in Hill Gardens? Please cover the municipal drinking water storage tank.,Water
+S03-7,S03,Canal Square,"In Canal Square, behind the depot, tap water comes out brown and smells foul.",Water
+S39-8,S39,Palm Court,Please look into this in Palm Court. The electrical junction box has no cover around the playground.,Electricity
+S07-3,S07,Lake View,"In Lake View, behind the depot, please cover the municipal drinking water storage tank.",Water
+S47-4,S47,Orchid Lane,"Sewage is overflowing onto the pavement. Location is Orchid Lane, along the service lane.",Sanitation
+S76-9,S76,Garden Hill,"In Garden Hill, behind the depot, i want to report bicycle theft.",Police
+S16-3,S16,Lake View,Lake View residents need help. A deep pothole is damaging vehicles outside the market.,Roads
+S80-3,S80,Lake View,"Reporting from Lake View, near the corner shop. A group is making threats against shopkeepers.",Police
+S10-6,S10,East Meadows,Please extend the drinking water pipeline to our lane along the service lane in East Meadows.,Water
+S48-10,S48,Maple Cross,"The storm drain is clogged with leaves. Location is Maple Cross, beside the main gate.",Sanitation
+S69-5,S69,Hill Gardens,Hill Gardens residents need help. A food stall is serving spoiled meals outside the market.,Health
+S47-9,S47,Garden Hill,"Garden Hill, opposite the park. Sewage is overflowing onto the pavement.",Sanitation
+S46-8,S46,Palm Court,Garbage has not been collected in a week close to the school in Palm Court.,Sanitation
+S62-6,S62,East Meadows,"East Meadows, near the corner shop. The municipal health centre lacks medical staff.",Health
+S32-8,S32,Palm Court,"In Palm Court, behind the depot, street lamps on the lane no longer turn on.",Electricity
+S47-2,S47,Cedar Park,Cedar Park residents need help. Sewage is overflowing onto the pavement outside the market.,Sanitation
+S24-4,S24,Orchid Lane,"In Orchid Lane, beside the main gate, the road sign has fallen across the path.",Roads
+S85-2,S85,Cedar Park,Can someone check near the bus stand in Cedar Park? A person posing as police is collecting fake fines.,Police
+S10-9,S10,Garden Hill,Our street has no connection to the water network close to the school in Garden Hill.,Water
+S81-4,S81,Orchid Lane,I am writing about Orchid Lane. There was an assault in the lane behind the depot.,Police
+S47-6,S47,East Meadows,"East Meadows, near the corner shop. Wastewater is spilling out of a sewer.",Sanitation
+S48-2,S48,Cedar Park,Can someone check by the old library in Cedar Park? A blocked drain fills the lane during rain.,Sanitation
+S09-8,S09,Palm Court,I am writing about Palm Court. The water line valve is dripping onto the pavement around the playground.,Water
+S07-4,S07,Orchid Lane,"Orchid Lane, opposite the park. The overhead drinking water tank has a broken lid.",Water
+S49-4,S49,Orchid Lane,"Reporting from Orchid Lane, near the corner shop. We need a public dustbin for household waste.",Sanitation
+S07-6,S07,East Meadows,"In East Meadows, beside the main gate, the overhead drinking water tank has a broken lid.",Water
+S38-2,S38,Cedar Park,"In Cedar Park, behind the depot, the street lamp timer leaves the lights on at noon.",Electricity
+S81-6,S81,East Meadows,Can someone check near the bus stand in East Meadows? A pedestrian was attacked by a group.,Police
+S83-10,S83,Maple Cross,"Reporting from Maple Cross, near the corner shop. Reckless riders race through the street.",Police
+S66-3,S66,Lake View,No ambulance arrived after our call. This is happening close to the school in Lake View.,Health
+S08-8,S08,Palm Court,"My water meter keeps running with all taps closed. Location is Palm Court, along the service lane.",Water
+S39-7,S39,Canal Square,"The electrical junction box has no cover. Location is Canal Square, along the service lane.",Electricity
+S21-9,S21,Garden Hill,Can someone check by the old library in Garden Hill? A speed breaker has no warning paint.,Roads
+S40-7,S40,Canal Square,I am writing about Canal Square. A tree is pressing against overhead electrical cables around the playground.,Electricity
+S34-3,S34,Lake View,Please look into this in Lake View. The transformer is sparking around the playground.,Electricity
+S33-1,S33,Meadow Gate,Please look into this in Meadow Gate. The electricity supply stopped last evening outside the market.,Electricity
+S49-8,S49,Palm Court,We need a public dustbin for household waste. This is happening near the bus stand in Palm Court.,Sanitation
+S82-5,S82,Hill Gardens,Can someone check near the bus stand in Hill Gardens? A shop burglary happened overnight.,Police
+S38-8,S38,Palm Court,The street lamp timer leaves the lights on at noon along the service lane in Palm Court.,Electricity
+S32-2,S32,Cedar Park,Cedar Park residents need help. Three streetlights are dark outside the market.,Electricity
+S77-5,S77,Hill Gardens,Please look into this in Hill Gardens. A group is harassing commuters around the playground.,Police
+S63-2,S63,Cedar Park,Can someone check by the old library in Cedar Park? The hospital pharmacy has run out of medicines.,Health
+S05-7,S05,Canal Square,The public tap will not shut off. This is happening near the bus stand in Canal Square.,Water
+S31-9,S31,Garden Hill,"In Garden Hill, behind the depot, an exposed power cable is dangling within reach.",Electricity
+S33-3,S33,Lake View,The electricity supply stopped last evening along the service lane in Lake View.,Electricity
+S77-8,S77,Palm Court,"In Palm Court, behind the depot, passengers face repeated harassment.",Police
+S17-5,S17,Hill Gardens,I am writing about Hill Gardens. There is a gap in the footpath where tiles broke away around the playground.,Roads
+S22-7,S22,Canal Square,Please look into this in Canal Square. The edge of the carriageway has fallen away outside the market.,Roads
+S69-10,S69,Maple Cross,Please arrange a food safety inspection for stale food. This is happening close to the school in Maple Cross.,Health
+S77-6,S77,East Meadows,"Reporting from East Meadows, near the corner shop. A group is harassing commuters.",Police
+S50-2,S50,Cedar Park,I am writing about Cedar Park. The municipal toilets are filthy around the playground.,Sanitation
+S36-4,S36,Orchid Lane,"In Orchid Lane, behind the depot, unstable voltage is damaging electrical appliances.",Electricity
+S39-7,S39,Canal Square,The power distribution cabinet is open along the service lane in Canal Square.,Electricity
+S47-1,S47,Meadow Gate,"In Meadow Gate, beside the main gate, sewage is overflowing onto the pavement.",Sanitation
+S64-5,S64,Hill Gardens,Several residents have reported dengue close to the school in Hill Gardens.,Health
+S85-4,S85,Orchid Lane,Orchid Lane residents need help. Someone is demanding money by pretending to be an officer outside the market.,Police
+S51-1,S51,Meadow Gate,Please look into this in Meadow Gate. People are dumping construction debris on the footpath around the playground.,Sanitation
+S77-2,S77,Cedar Park,Cedar Park residents need help. A group is harassing commuters outside the market.,Police
+S64-9,S64,Garden Hill,"There is a local cluster of dengue cases. Location is Garden Hill, beside the main gate.",Health
+S17-9,S17,Garden Hill,"Garden Hill, opposite the park. Several pavement slabs are missing.",Roads
+S22-9,S22,Garden Hill,The edge of the carriageway has fallen away along the service lane in Garden Hill.,Roads
+S51-6,S51,East Meadows,People are dumping construction debris on the footpath. This is happening near the bus stand in East Meadows.,Sanitation
+S02-10,S02,Maple Cross,Our taps have been dry for three days. This is happening near the bus stand in Maple Cross.,Water
+S38-4,S38,Orchid Lane,Can someone check near the bus stand in Orchid Lane? The street lamp timer leaves the lights on at noon.,Electricity
+S70-7,S70,Canal Square,I am writing about Canal Square. The public hospital has stopped offering blood tests around the playground.,Health
+S23-10,S23,Maple Cross,"Maple Cross, near the corner shop. Wheelchairs cannot use the damaged footpath ramp.",Roads
+S49-2,S49,Cedar Park,"We need a public dustbin for household waste. Location is Cedar Park, along the service lane.",Sanitation
+S32-9,S32,Garden Hill,Garden Hill residents need help. Street lamps on the lane no longer turn on opposite the park.,Electricity
+S32-5,S32,Hill Gardens,Please look into this in Hill Gardens. Three streetlights are dark around the playground.,Electricity
+S39-5,S39,Hill Gardens,Hill Gardens residents need help. The electrical junction box has no cover outside the market.,Electricity
+S19-8,S19,Palm Court,The zebra crossing has faded away. This is happening near the bus stand in Palm Court.,Roads
+S53-9,S53,Garden Hill,I am writing about Garden Hill. Trash is spilling from a full container around the playground.,Sanitation
+S31-2,S31,Cedar Park,"In Cedar Park, beside the main gate, a live wire is hanging above the footpath.",Electricity
+S52-6,S52,East Meadows,"Smoke from burning rubbish fills the street. Location is East Meadows, beside the main gate.",Sanitation
+S53-7,S53,Canal Square,Can someone check by the old library in Canal Square? The waste bin is overflowing.,Sanitation
+S76-5,S76,Hill Gardens,I want to report bicycle theft along the service lane in Hill Gardens.,Police
+S50-10,S50,Maple Cross,Can someone check by the old library in Maple Cross? The public toilet has not been cleaned.,Sanitation
+S02-8,S02,Palm Court,"In Palm Court, behind the depot, there has been no water supply since Monday.",Water
+S64-1,S64,Meadow Gate,Can someone check by the old library in Meadow Gate? Several residents have reported dengue.,Health
+S69-7,S69,Canal Square,Please arrange a food safety inspection for stale food along the service lane in Canal Square.,Health
+S34-9,S34,Garden Hill,"In Garden Hill, beside the main gate, the transformer is sparking.",Electricity
+S47-9,S47,Garden Hill,Garden Hill residents need help. Wastewater is spilling out of a sewer opposite the park.,Sanitation
+S80-4,S80,Orchid Lane,Traders are being intimidated by a gang. This is happening close to the school in Orchid Lane.,Police
+S05-4,S05,Orchid Lane,The public tap will not shut off close to the school in Orchid Lane.,Water
+S32-10,S32,Maple Cross,Three streetlights are dark. This is happening near the bus stand in Maple Cross.,Electricity
+S31-4,S31,Orchid Lane,"Reporting from Orchid Lane, by the old library. An exposed power cable is dangling within reach.",Electricity
+S21-8,S21,Palm Court,Please look into this in Palm Court. The unmarked road hump is hard to see outside the market.,Roads
+S61-2,S61,Cedar Park,"Please send a mosquito control team to the stagnant pool. Location is Cedar Park, beside the main gate.",Health
+S67-2,S67,Cedar Park,Several people need care after dog bites. This is happening close to the school in Cedar Park.,Health
+S67-9,S67,Garden Hill,Several people need care after dog bites along the service lane in Garden Hill.,Health
+S10-2,S10,Cedar Park,Can someone check near the bus stand in Cedar Park? Please extend the drinking water pipeline to our lane.,Water
+S62-5,S62,Hill Gardens,I am writing about Hill Gardens. The municipal health centre lacks medical staff around the playground.,Health
+S40-3,S40,Lake View,"A tree is pressing against overhead electrical cables. Location is Lake View, beside the main gate.",Electricity
+S16-7,S16,Canal Square,"Canal Square, near the corner shop. The road has a large hole that traps scooter wheels.",Roads
+S40-7,S40,Canal Square,Please look into this in Canal Square. Tree branches are touching the power line around the playground.,Electricity
+S07-8,S07,Palm Court,"Reporting from Palm Court, by the old library. Please cover the municipal drinking water storage tank.",Water
+S51-7,S51,Canal Square,"Please clear the rubble dumped on the pavement. Location is Canal Square, beside the main gate.",Sanitation
+S10-6,S10,East Meadows,"Our street has no connection to the water network. Location is East Meadows, along the service lane.",Water
+S05-4,S05,Orchid Lane,A damaged tap at the public standpost wastes water all day. This is happening close to the school in Orchid Lane.,Water
+S49-6,S49,East Meadows,I am writing about East Meadows. We need a public dustbin for household waste behind the depot.,Sanitation
+S04-2,S04,Cedar Park,"Water pressure is too low to reach the first floor. Location is Cedar Park, along the service lane.",Water
+S83-7,S83,Canal Square,Can someone check by the old library in Canal Square? Reckless riders race through the street.,Police
+S83-8,S83,Palm Court,"Reckless riders race through the street. Location is Palm Court, along the service lane.",Police
+S04-10,S04,Maple Cross,Please look into this in Maple Cross. Only a trickle comes out when we open the taps outside the market.,Water
+S34-9,S34,Garden Hill,"Sparks are coming from the power transformer. Location is Garden Hill, beside the main gate.",Electricity
+S63-3,S63,Lake View,Prescribed medicines are unavailable at the public hospital along the service lane in Lake View.,Health
+S38-4,S38,Orchid Lane,The streetlights stay on in daylight. This is happening near the bus stand in Orchid Lane.,Electricity
+S66-9,S66,Garden Hill,"Reporting from Garden Hill, by the old library. No ambulance arrived after our call.",Health
+S52-4,S52,Orchid Lane,Orchid Lane residents need help. Smoke from burning rubbish fills the street opposite the park.,Sanitation
+S31-7,S31,Canal Square,"Reporting from Canal Square, near the corner shop. A live wire is hanging above the footpath.",Electricity
+S05-8,S05,Palm Court,"A damaged tap at the public standpost wastes water all day. Location is Palm Court, beside the main gate.",Water
+S77-5,S77,Hill Gardens,I am writing about Hill Gardens. Passengers face repeated harassment around the playground.,Police
+S22-10,S22,Maple Cross,Please look into this in Maple Cross. The road shoulder collapsed after rain around the playground.,Roads
+S37-1,S37,Meadow Gate,"Reporting from Meadow Gate, near the corner shop. The electricity meter display is blank.",Electricity
+S03-9,S03,Garden Hill,Can someone check near the bus stand in Garden Hill? Tap water comes out brown and smells foul.,Water
+S08-4,S08,Orchid Lane,Can someone check near the bus stand in Orchid Lane? The water meter is recording use even when everything is shut.,Water
+S68-9,S68,Garden Hill,Please look into this in Garden Hill. The clinic has no working vaccine refrigerator around the playground.,Health
+S52-8,S52,Palm Court,Can someone check by the old library in Palm Court? Workers are burning garbage beside the road.,Sanitation
+S67-3,S67,Lake View,I am writing about Lake View. Stray dog bites are increasing behind the depot.,Health
+S77-8,S77,Palm Court,I am writing about Palm Court. A group is harassing commuters behind the depot.,Police
+S82-9,S82,Garden Hill,A shop burglary happened overnight along the service lane in Garden Hill.,Police
+S83-8,S83,Palm Court,Please send a patrol to stop illegal bike racing along the service lane in Palm Court.,Police
+S52-3,S52,Lake View,"In Lake View, behind the depot, smoke from burning rubbish fills the street.",Sanitation
+S70-5,S70,Hill Gardens,"Reporting from Hill Gardens, by the old library. The public hospital has stopped offering blood tests.",Health
+S69-3,S69,Lake View,Can someone check near the bus stand in Lake View? Please arrange a food safety inspection for stale food.,Health
+S69-6,S69,East Meadows,"Reporting from East Meadows, by the old library. Please arrange a food safety inspection for stale food.",Health
+S69-8,S69,Palm Court,I am writing about Palm Court. Please arrange a food safety inspection for stale food around the playground.,Health
+S46-2,S46,Cedar Park,"In Cedar Park, beside the main gate, garbage has not been collected in a week.",Sanitation
+S08-1,S08,Meadow Gate,My water meter keeps running with all taps closed close to the school in Meadow Gate.,Water
+S55-5,S55,Hill Gardens,Can someone check by the old library in Hill Gardens? Food waste is rotting behind the shops.,Sanitation
+S62-6,S62,East Meadows,"Reporting from East Meadows, near the corner shop. The clinic has no doctor on duty.",Health
+S79-3,S79,Lake View,I am writing about Lake View. Vehicles parked in a restricted zone block access around the playground.,Police
+S02-2,S02,Cedar Park,Please look into this in Cedar Park. There has been no water supply since Monday outside the market.,Water
+S32-2,S32,Cedar Park,Please look into this in Cedar Park. Street lamps on the lane no longer turn on outside the market.,Electricity
+S51-3,S51,Lake View,People are dumping construction debris on the footpath close to the school in Lake View.,Sanitation
+S81-9,S81,Garden Hill,Can someone check by the old library in Garden Hill? There was an assault in the lane.,Police
+S04-4,S04,Orchid Lane,"Orchid Lane, near the corner shop. Only a trickle comes out when we open the taps.",Water
+S79-8,S79,Palm Court,Illegal parking blocks the emergency gate. This is happening near the bus stand in Palm Court.,Police
+S80-5,S80,Hill Gardens,"In Hill Gardens, behind the depot, traders are being intimidated by a gang.",Police
+S62-9,S62,Garden Hill,Garden Hill residents need help. The municipal health centre lacks medical staff opposite the park.,Health
+S54-3,S54,Lake View,Can someone check near the bus stand in Lake View? An open sewer manhole needs a new lid.,Sanitation
+S48-4,S48,Orchid Lane,Please look into this in Orchid Lane. A blocked drain fills the lane during rain around the playground.,Sanitation
+S18-5,S18,Hill Gardens,"Hill Gardens, near the corner shop. The junction lights are stuck on red.",Roads
+S20-4,S20,Orchid Lane,The road resurfacing crew left loose gravel behind. This is happening close to the school in Orchid Lane.,Roads
+S35-8,S35,Palm Court,"A tilted power pole looks ready to fall. Location is Palm Court, beside the main gate.",Electricity
+S76-6,S76,East Meadows,I am writing about East Meadows. I want to report bicycle theft around the playground.,Police
+S63-8,S63,Palm Court,Palm Court residents need help. Prescribed medicines are unavailable at the public hospital opposite the park.,Health
+S70-9,S70,Garden Hill,The public hospital has stopped offering blood tests. This is happening close to the school in Garden Hill.,Health
+S80-1,S80,Meadow Gate,Traders are being intimidated by a gang along the service lane in Meadow Gate.,Police
+S31-6,S31,East Meadows,Please look into this in East Meadows. A live wire is hanging above the footpath around the playground.,Electricity
+S70-1,S70,Meadow Gate,Meadow Gate residents need help. The public hospital has stopped offering blood tests opposite the park.,Health
+S04-3,S04,Lake View,I am writing about Lake View. Only a trickle comes out when we open the taps around the playground.,Water
+S34-8,S34,Palm Court,Can someone check near the bus stand in Palm Court? Sparks are coming from the power transformer.,Electricity
+S04-2,S04,Cedar Park,Only a trickle comes out when we open the taps along the service lane in Cedar Park.,Water
+S54-9,S54,Garden Hill,"Reporting from Garden Hill, near the corner shop. The sewer cover has gone missing.",Sanitation
+S55-9,S55,Garden Hill,Food waste is rotting behind the shops close to the school in Garden Hill.,Sanitation
+S35-4,S35,Orchid Lane,A tilted power pole looks ready to fall. This is happening close to the school in Orchid Lane.,Electricity
+S61-8,S61,Palm Court,Please send a mosquito control team to the stagnant pool. This is happening close to the school in Palm Court.,Health
+S52-5,S52,Hill Gardens,Can someone check near the bus stand in Hill Gardens? Smoke from burning rubbish fills the street.,Sanitation
+S10-10,S10,Maple Cross,I am writing about Maple Cross. Our street has no connection to the water network behind the depot.,Water
+S64-7,S64,Canal Square,"Canal Square, opposite the park. Several residents have reported dengue.",Health
+S53-1,S53,Meadow Gate,The waste bin is overflowing close to the school in Meadow Gate.,Sanitation
+S55-5,S55,Hill Gardens,"Reporting from Hill Gardens, by the old library. Please remove the pile of discarded vegetable scraps.",Sanitation
+S80-10,S80,Maple Cross,Can someone check by the old library in Maple Cross? A group is making threats against shopkeepers.,Police
+S65-7,S65,Canal Square,Can someone check near the bus stand in Canal Square? The public clinic did not provide scheduled vaccinations.,Health
+S32-3,S32,Lake View,Can someone check by the old library in Lake View? Three streetlights are dark.,Electricity
+S81-10,S81,Maple Cross,A pedestrian was attacked by a group along the service lane in Maple Cross.,Police
+S21-1,S21,Meadow Gate,I am writing about Meadow Gate. The unmarked road hump is hard to see around the playground.,Roads
+S03-10,S03,Maple Cross,"Tap water comes out brown and smells foul. Location is Maple Cross, beside the main gate.",Water
+S17-8,S17,Palm Court,"In Palm Court, behind the depot, there is a gap in the footpath where tiles broke away.",Roads
+S66-4,S66,Orchid Lane,"In Orchid Lane, behind the depot, no ambulance arrived after our call.",Health
+S37-4,S37,Orchid Lane,Orchid Lane residents need help. Our power meter no longer shows readings opposite the park.,Electricity
+S01-8,S01,Palm Court,A water main has split and is flooding the lane close to the school in Palm Court.,Water
+S35-5,S35,Hill Gardens,I am writing about Hill Gardens. The electricity pole is leaning towards a house behind the depot.,Electricity
+S83-3,S83,Lake View,Lake View residents need help. Please send a patrol to stop illegal bike racing opposite the park.,Police
+S08-2,S08,Cedar Park,I am writing about Cedar Park. My water meter keeps running with all taps closed behind the depot.,Water
+S36-1,S36,Meadow Gate,I am writing about Meadow Gate. Unstable voltage is damaging electrical appliances around the playground.,Electricity
+S48-1,S48,Meadow Gate,Meadow Gate residents need help. A blocked drain fills the lane during rain outside the market.,Sanitation
+S83-4,S83,Orchid Lane,Reckless riders race through the street. This is happening near the bus stand in Orchid Lane.,Police
+S34-10,S34,Maple Cross,Maple Cross residents need help. The transformer is sparking outside the market.,Electricity
+S77-10,S77,Maple Cross,Can someone check near the bus stand in Maple Cross? Passengers face repeated harassment.,Police
+S65-3,S65,Lake View,"Reporting from Lake View, near the corner shop. The vaccination centre cancelled its session.",Health
+S83-3,S83,Lake View,"Lake View, opposite the park. Reckless riders race through the street.",Police
+S55-2,S55,Cedar Park,Food waste is rotting behind the shops. This is happening near the bus stand in Cedar Park.,Sanitation
+S36-10,S36,Maple Cross,Unstable voltage is damaging electrical appliances along the service lane in Maple Cross.,Electricity
+S83-9,S83,Garden Hill,I am writing about Garden Hill. Please send a patrol to stop illegal bike racing around the playground.,Police
+S10-4,S10,Orchid Lane,Orchid Lane residents need help. Our street has no connection to the water network outside the market.,Water
+S55-7,S55,Canal Square,I am writing about Canal Square. Please remove the pile of discarded vegetable scraps around the playground.,Sanitation
+S04-1,S04,Meadow Gate,"Reporting from Meadow Gate, by the old library. Only a trickle comes out when we open the taps.",Water
+S03-4,S03,Orchid Lane,Please look into this in Orchid Lane. The drinking water smells of sewage around the playground.,Water
+S76-10,S76,Maple Cross,Maple Cross residents need help. I want to report bicycle theft opposite the park.,Police
+S21-2,S21,Cedar Park,"Reporting from Cedar Park, near the corner shop. A speed breaker has no warning paint.",Roads
+S34-6,S34,East Meadows,"In East Meadows, behind the depot, sparks are coming from the power transformer.",Electricity
+S46-3,S46,Lake View,Please look into this in Lake View. The waste collection truck keeps missing our street outside the market.,Sanitation
+S39-10,S39,Maple Cross,The power distribution cabinet is open. This is happening close to the school in Maple Cross.,Electricity
+S09-6,S09,East Meadows,Can someone check by the old library in East Meadows? A leaking supply valve is wasting drinking water.,Water
+S52-8,S52,Palm Court,"Reporting from Palm Court, by the old library. Smoke from burning rubbish fills the street.",Sanitation
+S20-3,S20,Lake View,"Lake View, near the corner shop. The road resurfacing crew left loose gravel behind.",Roads
+S22-3,S22,Lake View,"In Lake View, behind the depot, the edge of the carriageway has fallen away.",Roads
+S50-6,S50,East Meadows,"East Meadows, opposite the park. The public toilet has not been cleaned.",Sanitation
+S16-4,S16,Orchid Lane,Can someone check by the old library in Orchid Lane? A deep pothole is damaging vehicles.,Roads
+S79-6,S79,East Meadows,"In East Meadows, behind the depot, vehicles parked in a restricted zone block access.",Police
+S05-6,S05,East Meadows,"East Meadows, opposite the park. The public tap will not shut off.",Water
+S82-3,S82,Lake View,I am writing about Lake View. Someone broke into a locked shop behind the depot.,Police
+S54-7,S54,Canal Square,"The sewer cover has gone missing. Location is Canal Square, along the service lane.",Sanitation
+S69-6,S69,East Meadows,Can someone check by the old library in East Meadows? A food stall is serving spoiled meals.,Health
+S80-9,S80,Garden Hill,Please look into this in Garden Hill. Traders are being intimidated by a gang outside the market.,Police
+S78-3,S78,Lake View,"A chain snatching occurred at the bus stop. Location is Lake View, along the service lane.",Police
+S77-9,S77,Garden Hill,Garden Hill residents need help. Passengers face repeated harassment opposite the park.,Police
+S33-10,S33,Maple Cross,"The electricity supply stopped last evening. Location is Maple Cross, beside the main gate.",Electricity
+S40-3,S40,Lake View,"In Lake View, beside the main gate, tree branches are touching the power line.",Electricity
+S84-7,S84,Canal Square,"Loud music continues well past midnight. Location is Canal Square, along the service lane.",Police
+S54-9,S54,Garden Hill,"Garden Hill, near the corner shop. An open sewer manhole needs a new lid.",Sanitation
+S81-2,S81,Cedar Park,"Cedar Park, near the corner shop. A pedestrian was attacked by a group.",Police
+S40-5,S40,Hill Gardens,"Reporting from Hill Gardens, by the old library. A tree is pressing against overhead electrical cables.",Electricity
+S01-9,S01,Garden Hill,"In Garden Hill, behind the depot, clean water is pouring out of a broken supply pipe.",Water
+S19-8,S19,Palm Court,Can someone check near the bus stand in Palm Court? Please repaint the pedestrian crossing on the road.,Roads
+S67-7,S67,Canal Square,Please look into this in Canal Square. Several people need care after dog bites outside the market.,Health
+S03-8,S03,Palm Court,Palm Court residents need help. Tap water comes out brown and smells foul opposite the park.,Water
+S54-7,S54,Canal Square,An open sewer manhole needs a new lid along the service lane in Canal Square.,Sanitation
+S53-6,S53,East Meadows,East Meadows residents need help. The waste bin is overflowing outside the market.,Sanitation
+S81-1,S81,Meadow Gate,Please look into this in Meadow Gate. There was an assault in the lane around the playground.,Police
+S67-10,S67,Maple Cross,I am writing about Maple Cross. Several people need care after dog bites around the playground.,Health
+S02-4,S02,Orchid Lane,There has been no water supply since Monday along the service lane in Orchid Lane.,Water
+S22-2,S22,Cedar Park,The road shoulder collapsed after rain close to the school in Cedar Park.,Roads
+S54-5,S54,Hill Gardens,Please look into this in Hill Gardens. An open sewer manhole needs a new lid outside the market.,Sanitation
+S70-3,S70,Lake View,"In Lake View, beside the main gate, the hospital laboratory is closed during working hours.",Health
+S16-2,S16,Cedar Park,"The road has a large hole that traps scooter wheels. Location is Cedar Park, beside the main gate.",Roads
+S36-3,S36,Lake View,Unstable voltage is damaging electrical appliances. This is happening close to the school in Lake View.,Electricity
+S37-5,S37,Hill Gardens,The electricity meter display is blank. This is happening near the bus stand in Hill Gardens.,Electricity
+S34-2,S34,Cedar Park,Sparks are coming from the power transformer along the service lane in Cedar Park.,Electricity
+S23-6,S23,East Meadows,Please look into this in East Meadows. Wheelchairs cannot use the damaged footpath ramp outside the market.,Roads
+S47-7,S47,Canal Square,Wastewater is spilling out of a sewer. This is happening close to the school in Canal Square.,Sanitation
+S46-3,S46,Lake View,Lake View residents need help. Garbage has not been collected in a week outside the market.,Sanitation
+S49-5,S49,Hill Gardens,We need a public dustbin for household waste close to the school in Hill Gardens.,Sanitation
+S82-1,S82,Meadow Gate,"Reporting from Meadow Gate, near the corner shop. Someone broke into a locked shop.",Police
+S05-9,S05,Garden Hill,Garden Hill residents need help. The public tap will not shut off outside the market.,Water
+S09-2,S09,Cedar Park,Cedar Park residents need help. The water line valve is dripping onto the pavement opposite the park.,Water
+S63-5,S63,Hill Gardens,"Hill Gardens, near the corner shop. Prescribed medicines are unavailable at the public hospital.",Health
+S69-2,S69,Cedar Park,Cedar Park residents need help. Please arrange a food safety inspection for stale food opposite the park.,Health
+S17-2,S17,Cedar Park,Cedar Park residents need help. Several pavement slabs are missing outside the market.,Roads
+S39-8,S39,Palm Court,I am writing about Palm Court. The power distribution cabinet is open around the playground.,Electricity
+S17-10,S17,Maple Cross,Can someone check near the bus stand in Maple Cross? There is a gap in the footpath where tiles broke away.,Roads
+S08-5,S08,Hill Gardens,"In Hill Gardens, beside the main gate, my water meter keeps running with all taps closed.",Water
+S18-8,S18,Palm Court,"Palm Court, opposite the park. The traffic signal stays red all day.",Roads
+S03-5,S03,Hill Gardens,"Reporting from Hill Gardens, near the corner shop. The drinking water smells of sewage.",Water
+S69-9,S69,Garden Hill,"Reporting from Garden Hill, near the corner shop. A food stall is serving spoiled meals.",Health
+S37-8,S37,Palm Court,Can someone check by the old library in Palm Court? The electricity meter display is blank.,Electricity
+S83-2,S83,Cedar Park,I am writing about Cedar Park. Reckless riders race through the street behind the depot.,Police
+S79-7,S79,Canal Square,Canal Square residents need help. Vehicles parked in a restricted zone block access opposite the park.,Police
+S49-8,S49,Palm Court,Can someone check near the bus stand in Palm Court? There is no rubbish bin for residents.,Sanitation
+S62-3,S62,Lake View,"Reporting from Lake View, by the old library. The municipal health centre lacks medical staff.",Health
+S10-3,S10,Lake View,"In Lake View, beside the main gate, our street has no connection to the water network.",Water
+S40-10,S40,Maple Cross,I am writing about Maple Cross. Tree branches are touching the power line behind the depot.,Electricity
+S51-2,S51,Cedar Park,"Reporting from Cedar Park, near the corner shop. People are dumping construction debris on the footpath.",Sanitation
+S08-9,S08,Garden Hill,I am writing about Garden Hill. The water meter is recording use even when everything is shut around the playground.,Water
+S81-6,S81,East Meadows,There was an assault in the lane. This is happening near the bus stand in East Meadows.,Police
+S21-9,S21,Garden Hill,"Reporting from Garden Hill, by the old library. The unmarked road hump is hard to see.",Roads
+S67-7,S67,Canal Square,Canal Square residents need help. Stray dog bites are increasing outside the market.,Health
+S08-6,S08,East Meadows,East Meadows residents need help. My water meter keeps running with all taps closed outside the market.,Water
+S19-10,S19,Maple Cross,Please look into this in Maple Cross. Please repaint the pedestrian crossing on the road outside the market.,Roads
+S40-4,S40,Orchid Lane,Orchid Lane residents need help. Tree branches are touching the power line outside the market.,Electricity
+S34-5,S34,Hill Gardens,The transformer is sparking close to the school in Hill Gardens.,Electricity
+S35-1,S35,Meadow Gate,"The electricity pole is leaning towards a house. Location is Meadow Gate, along the service lane.",Electricity
+S25-8,S25,Palm Court,"Palm Court, near the corner shop. Please resurface the road dug up for water work.",Roads
+S17-4,S17,Orchid Lane,"Several pavement slabs are missing. Location is Orchid Lane, along the service lane.",Roads
+S54-6,S54,East Meadows,Can someone check by the old library in East Meadows? The sewer cover has gone missing.,Sanitation
+S09-2,S09,Cedar Park,"Cedar Park, opposite the park. A leaking supply valve is wasting drinking water.",Water
+S06-10,S06,Maple Cross,Our drinking water truck never arrived along the service lane in Maple Cross.,Water
+S63-9,S63,Garden Hill,The hospital pharmacy has run out of medicines. This is happening near the bus stand in Garden Hill.,Health
+S76-10,S76,Maple Cross,"Maple Cross, opposite the park. A thief stole a parked bicycle.",Police
+S35-5,S35,Hill Gardens,"In Hill Gardens, behind the depot, a tilted power pole looks ready to fall.",Electricity
+S50-9,S50,Garden Hill,Garden Hill residents need help. The public toilet has not been cleaned outside the market.,Sanitation
+S38-3,S38,Lake View,"Lake View, opposite the park. The streetlights stay on in daylight.",Electricity
+S04-8,S04,Palm Court,Can someone check near the bus stand in Palm Court? Only a trickle comes out when we open the taps.,Water
+S33-7,S33,Canal Square,"In Canal Square, behind the depot, the electricity supply stopped last evening.",Electricity
+S83-5,S83,Hill Gardens,"Please send a patrol to stop illegal bike racing. Location is Hill Gardens, beside the main gate.",Police
+S19-3,S19,Lake View,I am writing about Lake View. Please repaint the pedestrian crossing on the road around the playground.,Roads
+S02-2,S02,Cedar Park,Cedar Park residents need help. Our taps have been dry for three days outside the market.,Water
+S76-7,S76,Canal Square,"Canal Square, near the corner shop. I want to report bicycle theft.",Police
+S51-4,S51,Orchid Lane,"In Orchid Lane, behind the depot, please clear the rubble dumped on the pavement.",Sanitation
+S63-7,S63,Canal Square,I am writing about Canal Square. The hospital pharmacy has run out of medicines behind the depot.,Health
+S61-3,S61,Lake View,Please look into this in Lake View. Please send a mosquito control team to the stagnant pool outside the market.,Health
+S84-8,S84,Palm Court,I am writing about Palm Court. A late night noise nuisance needs police attention around the playground.,Police
+S46-10,S46,Maple Cross,"Maple Cross, opposite the park. Garbage has not been collected in a week.",Sanitation
+S33-8,S33,Palm Court,Palm Court residents need help. The electricity supply stopped last evening opposite the park.,Electricity
+S79-5,S79,Hill Gardens,Vehicles parked in a restricted zone block access. This is happening close to the school in Hill Gardens.,Police
+S31-10,S31,Maple Cross,"Maple Cross, opposite the park. A live wire is hanging above the footpath.",Electricity
+S85-5,S85,Hill Gardens,"Reporting from Hill Gardens, by the old library. A person posing as police is collecting fake fines.",Police
+S04-5,S04,Hill Gardens,Only a trickle comes out when we open the taps. This is happening close to the school in Hill Gardens.,Water
+S79-4,S79,Orchid Lane,"Reporting from Orchid Lane, near the corner shop. Illegal parking blocks the emergency gate.",Police
+S34-7,S34,Canal Square,Canal Square residents need help. Sparks are coming from the power transformer opposite the park.,Electricity
+S84-4,S84,Orchid Lane,"A late night noise nuisance needs police attention. Location is Orchid Lane, beside the main gate.",Police
+S49-9,S49,Garden Hill,"In Garden Hill, beside the main gate, we need a public dustbin for household waste.",Sanitation
+S79-2,S79,Cedar Park,"Illegal parking blocks the emergency gate. Location is Cedar Park, along the service lane.",Police
+S10-7,S10,Canal Square,Please look into this in Canal Square. Our street has no connection to the water network around the playground.,Water
+S63-4,S63,Orchid Lane,Please look into this in Orchid Lane. The hospital pharmacy has run out of medicines around the playground.,Health
+S37-9,S37,Garden Hill,"The electricity meter display is blank. Location is Garden Hill, along the service lane.",Electricity
+S67-1,S67,Meadow Gate,"Reporting from Meadow Gate, near the corner shop. Stray dog bites are increasing.",Health
+S38-7,S38,Canal Square,Can someone check by the old library in Canal Square? The streetlights stay on in daylight.,Electricity
+S17-7,S17,Canal Square,There is a gap in the footpath where tiles broke away. This is happening close to the school in Canal Square.,Roads
+S63-5,S63,Hill Gardens,"Reporting from Hill Gardens, near the corner shop. The hospital pharmacy has run out of medicines.",Health
+S85-10,S85,Maple Cross,"In Maple Cross, behind the depot, a person posing as police is collecting fake fines.",Police
+S18-6,S18,East Meadows,The junction lights are stuck on red. This is happening close to the school in East Meadows.,Roads
+S51-10,S51,Maple Cross,"People are dumping construction debris on the footpath. Location is Maple Cross, along the service lane.",Sanitation
+S16-9,S16,Garden Hill,I am writing about Garden Hill. A deep pothole is damaging vehicles behind the depot.,Roads
+S51-10,S51,Maple Cross,Please clear the rubble dumped on the pavement along the service lane in Maple Cross.,Sanitation
+S33-10,S33,Maple Cross,"In Maple Cross, beside the main gate, we have had a power cut all night.",Electricity
+S24-6,S24,East Meadows,"Reporting from East Meadows, by the old library. A broken direction sign blocks the pavement.",Roads
+S01-6,S01,East Meadows,I am writing about East Meadows. Clean water is pouring out of a broken supply pipe around the playground.,Water
+S24-7,S24,Canal Square,"The road sign has fallen across the path. Location is Canal Square, along the service lane.",Roads
+S36-5,S36,Hill Gardens,Hill Gardens residents need help. Unstable voltage is damaging electrical appliances opposite the park.,Electricity
+S48-3,S48,Lake View,The storm drain is clogged with leaves along the service lane in Lake View.,Sanitation
+S02-7,S02,Canal Square,Our taps have been dry for three days close to the school in Canal Square.,Water
+S07-5,S07,Hill Gardens,The overhead drinking water tank has a broken lid. This is happening near the bus stand in Hill Gardens.,Water
+S84-1,S84,Meadow Gate,"In Meadow Gate, behind the depot, a late night noise nuisance needs police attention.",Police
+S52-1,S52,Meadow Gate,"Meadow Gate, near the corner shop. Smoke from burning rubbish fills the street.",Sanitation
+S80-6,S80,East Meadows,East Meadows residents need help. Traders are being intimidated by a gang opposite the park.,Police
+S33-1,S33,Meadow Gate,Meadow Gate residents need help. We have had a power cut all night outside the market.,Electricity
+S70-9,S70,Garden Hill,The hospital laboratory is closed during working hours close to the school in Garden Hill.,Health
+S19-7,S19,Canal Square,Canal Square residents need help. Please repaint the pedestrian crossing on the road opposite the park.,Roads
+S19-1,S19,Meadow Gate,Can someone check by the old library in Meadow Gate? The zebra crossing has faded away.,Roads
+S23-2,S23,Cedar Park,I am writing about Cedar Park. The pedestrian ramp is broken behind the depot.,Roads
+S49-7,S49,Canal Square,Canal Square residents need help. There is no rubbish bin for residents opposite the park.,Sanitation
+S17-10,S17,Maple Cross,Several pavement slabs are missing. This is happening near the bus stand in Maple Cross.,Roads
+S80-2,S80,Cedar Park,I am writing about Cedar Park. Traders are being intimidated by a gang around the playground.,Police
+S35-2,S35,Cedar Park,I am writing about Cedar Park. A tilted power pole looks ready to fall around the playground.,Electricity
+S23-5,S23,Hill Gardens,"In Hill Gardens, beside the main gate, the pedestrian ramp is broken.",Roads
+S49-5,S49,Hill Gardens,There is no rubbish bin for residents. This is happening close to the school in Hill Gardens.,Sanitation
+S01-5,S01,Hill Gardens,Clean water is pouring out of a broken supply pipe along the service lane in Hill Gardens.,Water
+S68-2,S68,Cedar Park,I am writing about Cedar Park. The clinic has no working vaccine refrigerator behind the depot.,Health
+S64-4,S64,Orchid Lane,"Orchid Lane, near the corner shop. There is a local cluster of dengue cases.",Health
+S49-4,S49,Orchid Lane,"Orchid Lane, near the corner shop. There is no rubbish bin for residents.",Sanitation
+S25-1,S25,Meadow Gate,"Meadow Gate, opposite the park. A trench remains open after pipeline repairs.",Roads
+S65-6,S65,East Meadows,"East Meadows, opposite the park. The vaccination centre cancelled its session.",Health
+S49-3,S49,Lake View,Please look into this in Lake View. We need a public dustbin for household waste around the playground.,Sanitation
+S53-2,S53,Cedar Park,"In Cedar Park, behind the depot, trash is spilling from a full container.",Sanitation
+S37-3,S37,Lake View,I am writing about Lake View. The electricity meter display is blank behind the depot.,Electricity
+S78-9,S78,Garden Hill,A chain snatching occurred at the bus stop. This is happening near the bus stand in Garden Hill.,Police
+S52-6,S52,East Meadows,"In East Meadows, beside the main gate, workers are burning garbage beside the road.",Sanitation
+S66-9,S66,Garden Hill,Can someone check by the old library in Garden Hill? The ambulance service never responded.,Health
+S25-10,S25,Maple Cross,I am writing about Maple Cross. A trench remains open after pipeline repairs behind the depot.,Roads
+S83-1,S83,Meadow Gate,Reckless riders race through the street close to the school in Meadow Gate.,Police
+S85-8,S85,Palm Court,"Reporting from Palm Court, near the corner shop. Someone is demanding money by pretending to be an officer.",Police
+S39-4,S39,Orchid Lane,"The power distribution cabinet is open. Location is Orchid Lane, beside the main gate.",Electricity
+S21-7,S21,Canal Square,"The unmarked road hump is hard to see. Location is Canal Square, beside the main gate.",Roads
+S39-10,S39,Maple Cross,The electrical junction box has no cover close to the school in Maple Cross.,Electricity
+S70-10,S70,Maple Cross,I am writing about Maple Cross. The hospital laboratory is closed during working hours behind the depot.,Health
+S70-4,S70,Orchid Lane,Orchid Lane residents need help. The hospital laboratory is closed during working hours outside the market.,Health
+S46-9,S46,Garden Hill,"In Garden Hill, behind the depot, the waste collection truck keeps missing our street.",Sanitation
+S64-1,S64,Meadow Gate,"Reporting from Meadow Gate, by the old library. There is a local cluster of dengue cases.",Health
+S78-7,S78,Canal Square,I am writing about Canal Square. A chain snatching occurred at the bus stop behind the depot.,Police
+S46-4,S46,Orchid Lane,"Reporting from Orchid Lane, by the old library. The waste collection truck keeps missing our street.",Sanitation
+S25-7,S25,Canal Square,Please look into this in Canal Square. A trench remains open after pipeline repairs around the playground.,Roads
+S21-2,S21,Cedar Park,"Cedar Park, near the corner shop. The unmarked road hump is hard to see.",Roads
+S31-8,S31,Palm Court,An exposed power cable is dangling within reach. This is happening close to the school in Palm Court.,Electricity
+S68-4,S68,Orchid Lane,The clinic has no working vaccine refrigerator. This is happening near the bus stand in Orchid Lane.,Health
+S66-10,S66,Maple Cross,"The ambulance service never responded. Location is Maple Cross, along the service lane.",Health
+S82-8,S82,Palm Court,Can someone check by the old library in Palm Court? Someone broke into a locked shop.,Police
+S84-6,S84,East Meadows,"Reporting from East Meadows, by the old library. A late night noise nuisance needs police attention.",Police
+S23-3,S23,Lake View,Lake View residents need help. Wheelchairs cannot use the damaged footpath ramp opposite the park.,Roads
+S35-1,S35,Meadow Gate,A tilted power pole looks ready to fall along the service lane in Meadow Gate.,Electricity
+S06-7,S06,Canal Square,"Our drinking water truck never arrived. Location is Canal Square, beside the main gate.",Water
+S06-9,S06,Garden Hill,Can someone check by the old library in Garden Hill? The water tanker skipped our scheduled delivery.,Water
+S05-2,S05,Cedar Park,Please look into this in Cedar Park. The public tap will not shut off around the playground.,Water
+S68-3,S68,Lake View,Lake View residents need help. The health centre cannot keep vaccines cold opposite the park.,Health
+S16-1,S16,Meadow Gate,Can someone check near the bus stand in Meadow Gate? The road has a large hole that traps scooter wheels.,Roads
+S22-1,S22,Meadow Gate,"Reporting from Meadow Gate, near the corner shop. The road shoulder collapsed after rain.",Roads
+S77-2,S77,Cedar Park,Please look into this in Cedar Park. Passengers face repeated harassment outside the market.,Police
+S81-8,S81,Palm Court,Palm Court residents need help. There was an assault in the lane outside the market.,Police
+S65-4,S65,Orchid Lane,The public clinic did not provide scheduled vaccinations. This is happening close to the school in Orchid Lane.,Health
+S21-8,S21,Palm Court,Palm Court residents need help. A speed breaker has no warning paint outside the market.,Roads
+S25-3,S25,Lake View,"Please resurface the road dug up for water work. Location is Lake View, beside the main gate.",Roads
+S35-6,S35,East Meadows,"East Meadows, opposite the park. The electricity pole is leaning towards a house.",Electricity
+S24-10,S24,Maple Cross,The road sign has fallen across the path close to the school in Maple Cross.,Roads
+S51-5,S51,Hill Gardens,Hill Gardens residents need help. Please clear the rubble dumped on the pavement opposite the park.,Sanitation
+S02-6,S02,East Meadows,"East Meadows, near the corner shop. There has been no water supply since Monday.",Water
+S81-2,S81,Cedar Park,"Reporting from Cedar Park, near the corner shop. There was an assault in the lane.",Police
+S76-5,S76,Hill Gardens,"A thief stole a parked bicycle. Location is Hill Gardens, along the service lane.",Police
+S31-5,S31,Hill Gardens,An exposed power cable is dangling within reach along the service lane in Hill Gardens.,Electricity
+S06-2,S06,Cedar Park,"Cedar Park, near the corner shop. Our drinking water truck never arrived.",Water
+S34-3,S34,Lake View,I am writing about Lake View. Sparks are coming from the power transformer around the playground.,Electricity
+S31-1,S31,Meadow Gate,Can someone check near the bus stand in Meadow Gate? An exposed power cable is dangling within reach.,Electricity
+S53-10,S53,Maple Cross,"Maple Cross, near the corner shop. Trash is spilling from a full container.",Sanitation
+S80-10,S80,Maple Cross,"Reporting from Maple Cross, by the old library. Traders are being intimidated by a gang.",Police
+S18-3,S18,Lake View,The junction lights are stuck on red along the service lane in Lake View.,Roads
+S54-5,S54,Hill Gardens,Hill Gardens residents need help. The sewer cover has gone missing outside the market.,Sanitation
+S85-7,S85,Canal Square,Please look into this in Canal Square. Someone is demanding money by pretending to be an officer around the playground.,Police
+S37-2,S37,Cedar Park,Our power meter no longer shows readings. This is happening close to the school in Cedar Park.,Electricity
+S10-1,S10,Meadow Gate,"Meadow Gate, opposite the park. Our street has no connection to the water network.",Water
+S17-9,S17,Garden Hill,Garden Hill residents need help. There is a gap in the footpath where tiles broke away opposite the park.,Roads
+S20-6,S20,East Meadows,East Meadows residents need help. The road resurfacing crew left loose gravel behind opposite the park.,Roads
+S69-4,S69,Orchid Lane,"In Orchid Lane, beside the main gate, a food stall is serving spoiled meals.",Health
+S05-7,S05,Canal Square,Can someone check near the bus stand in Canal Square? A damaged tap at the public standpost wastes water all day.,Water
+S47-7,S47,Canal Square,Sewage is overflowing onto the pavement close to the school in Canal Square.,Sanitation
+S76-2,S76,Cedar Park,"I want to report bicycle theft. Location is Cedar Park, beside the main gate.",Police
+S36-9,S36,Garden Hill,Can someone check by the old library in Garden Hill? Our lights flicker whenever the voltage drops.,Electricity
+S03-6,S03,East Meadows,Tap water comes out brown and smells foul. This is happening close to the school in East Meadows.,Water
+S51-8,S51,Palm Court,Palm Court residents need help. People are dumping construction debris on the footpath outside the market.,Sanitation
+S66-7,S66,Canal Square,"No ambulance arrived after our call. Location is Canal Square, beside the main gate.",Health
+S22-8,S22,Palm Court,"Reporting from Palm Court, by the old library. The edge of the carriageway has fallen away.",Roads
+S79-1,S79,Meadow Gate,Can someone check by the old library in Meadow Gate? Illegal parking blocks the emergency gate.,Police
+S18-2,S18,Cedar Park,"Reporting from Cedar Park, by the old library. The junction lights are stuck on red.",Roads
+S07-8,S07,Palm Court,Can someone check by the old library in Palm Court? The overhead drinking water tank has a broken lid.,Water
+S49-3,S49,Lake View,I am writing about Lake View. There is no rubbish bin for residents around the playground.,Sanitation
+S52-7,S52,Canal Square,Canal Square residents need help. Workers are burning garbage beside the road outside the market.,Sanitation
+S63-1,S63,Meadow Gate,Meadow Gate residents need help. The hospital pharmacy has run out of medicines outside the market.,Health
+S07-1,S07,Meadow Gate,"Reporting from Meadow Gate, near the corner shop. The overhead drinking water tank has a broken lid.",Water
+S38-9,S38,Garden Hill,Please look into this in Garden Hill. The streetlights stay on in daylight around the playground.,Electricity
+S10-5,S10,Hill Gardens,"Reporting from Hill Gardens, by the old library. Please extend the drinking water pipeline to our lane.",Water
+S84-9,S84,Garden Hill,"Garden Hill, near the corner shop. A late night noise nuisance needs police attention.",Police
+S06-4,S06,Orchid Lane,"In Orchid Lane, behind the depot, our drinking water truck never arrived.",Water
+S55-10,S55,Maple Cross,I am writing about Maple Cross. Food waste is rotting behind the shops behind the depot.,Sanitation
+S50-4,S50,Orchid Lane,The municipal toilets are filthy. This is happening close to the school in Orchid Lane.,Sanitation
+S61-6,S61,East Meadows,I am writing about East Meadows. Please send a mosquito control team to the stagnant pool around the playground.,Health
+S67-4,S67,Orchid Lane,Orchid Lane residents need help. Several people need care after dog bites opposite the park.,Health
+S40-9,S40,Garden Hill,A tree is pressing against overhead electrical cables. This is happening close to the school in Garden Hill.,Electricity
+S55-1,S55,Meadow Gate,"Meadow Gate, opposite the park. Food waste is rotting behind the shops.",Sanitation
+S52-7,S52,Canal Square,Please look into this in Canal Square. Smoke from burning rubbish fills the street outside the market.,Sanitation
+S68-3,S68,Lake View,"Lake View, opposite the park. The clinic has no working vaccine refrigerator.",Health
+S01-4,S01,Orchid Lane,Can someone check by the old library in Orchid Lane? A water main has split and is flooding the lane.,Water
+S25-5,S25,Hill Gardens,"Reporting from Hill Gardens, by the old library. Please resurface the road dug up for water work.",Roads
+S02-5,S02,Hill Gardens,Please look into this in Hill Gardens. Our taps have been dry for three days around the playground.,Water
+S16-6,S16,East Meadows,I am writing about East Meadows. The road has a large hole that traps scooter wheels around the playground.,Roads
+S33-9,S33,Garden Hill,Can someone check near the bus stand in Garden Hill? The electricity supply stopped last evening.,Electricity
+S06-7,S06,Canal Square,"In Canal Square, beside the main gate, the water tanker skipped our scheduled delivery.",Water
+S34-4,S34,Orchid Lane,"Orchid Lane, near the corner shop. Sparks are coming from the power transformer.",Electricity
+S76-4,S76,Orchid Lane,Can someone check by the old library in Orchid Lane? A thief stole a parked bicycle.,Police
+S61-4,S61,Orchid Lane,Can someone check by the old library in Orchid Lane? Mosquitoes are breeding in standing water.,Health
+S68-5,S68,Hill Gardens,"The health centre cannot keep vaccines cold. Location is Hill Gardens, beside the main gate.",Health
+S64-2,S64,Cedar Park,"Several residents have reported dengue. Location is Cedar Park, along the service lane.",Health
+S69-3,S69,Lake View,A food stall is serving spoiled meals. This is happening near the bus stand in Lake View.,Health
+S50-5,S50,Hill Gardens,"In Hill Gardens, behind the depot, the municipal toilets are filthy.",Sanitation
+S78-2,S78,Cedar Park,Can someone check by the old library in Cedar Park? A chain snatching occurred at the bus stop.,Police
+S16-10,S16,Maple Cross,Maple Cross residents need help. The road has a large hole that traps scooter wheels opposite the park.,Roads
+S08-4,S08,Orchid Lane,My water meter keeps running with all taps closed. This is happening near the bus stand in Orchid Lane.,Water
+S22-1,S22,Meadow Gate,"Meadow Gate, near the corner shop. The edge of the carriageway has fallen away.",Roads
+S08-3,S08,Lake View,Lake View residents need help. The water meter is recording use even when everything is shut opposite the park.,Water
+S01-8,S01,Palm Court,Clean water is pouring out of a broken supply pipe. This is happening close to the school in Palm Court.,Water
+S23-4,S23,Orchid Lane,Can someone check near the bus stand in Orchid Lane? Wheelchairs cannot use the damaged footpath ramp.,Roads
+S34-1,S34,Meadow Gate,Can someone check by the old library in Meadow Gate? The transformer is sparking.,Electricity
+S06-5,S06,Hill Gardens,"Hill Gardens, opposite the park. The water tanker skipped our scheduled delivery.",Water
+S69-9,S69,Garden Hill,"Garden Hill, near the corner shop. Please arrange a food safety inspection for stale food.",Health
+S53-5,S53,Hill Gardens,"In Hill Gardens, beside the main gate, the waste bin is overflowing.",Sanitation
+S79-3,S79,Lake View,Please look into this in Lake View. Illegal parking blocks the emergency gate around the playground.,Police
+S61-7,S61,Canal Square,"Canal Square, near the corner shop. Please send a mosquito control team to the stagnant pool.",Health
+S39-2,S39,Cedar Park,"Cedar Park, opposite the park. The electrical junction box has no cover.",Electricity
+S23-3,S23,Lake View,"Lake View, opposite the park. The pedestrian ramp is broken.",Roads
+S32-3,S32,Lake View,"Reporting from Lake View, by the old library. Street lamps on the lane no longer turn on.",Electricity
+S40-6,S40,East Meadows,A tree is pressing against overhead electrical cables along the service lane in East Meadows.,Electricity
+S47-8,S47,Palm Court,I am writing about Palm Court. Sewage is overflowing onto the pavement behind the depot.,Sanitation
+S62-1,S62,Meadow Gate,"In Meadow Gate, beside the main gate, the clinic has no doctor on duty.",Health
+S18-9,S18,Garden Hill,Can someone check near the bus stand in Garden Hill? The junction lights are stuck on red.,Roads
+S21-6,S21,East Meadows,Can someone check near the bus stand in East Meadows? The unmarked road hump is hard to see.,Roads
+S36-2,S36,Cedar Park,"Cedar Park, near the corner shop. Unstable voltage is damaging electrical appliances.",Electricity
+S78-10,S78,Maple Cross,"In Maple Cross, beside the main gate, a chain snatching occurred at the bus stop.",Police
+S39-1,S39,Meadow Gate,"In Meadow Gate, behind the depot, the power distribution cabinet is open.",Electricity
+S08-7,S08,Canal Square,Can someone check by the old library in Canal Square? My water meter keeps running with all taps closed.,Water
+S18-4,S18,Orchid Lane,I am writing about Orchid Lane. The junction lights are stuck on red around the playground.,Roads
+S63-1,S63,Meadow Gate,Please look into this in Meadow Gate. Prescribed medicines are unavailable at the public hospital outside the market.,Health
+S01-6,S01,East Meadows,Please look into this in East Meadows. A water main has split and is flooding the lane around the playground.,Water
+S49-6,S49,East Meadows,"In East Meadows, behind the depot, there is no rubbish bin for residents.",Sanitation
+S48-5,S48,Hill Gardens,"Hill Gardens, near the corner shop. The storm drain is clogged with leaves.",Sanitation
+S09-4,S09,Orchid Lane,"The water line valve is dripping onto the pavement. Location is Orchid Lane, beside the main gate.",Water
+S07-9,S07,Garden Hill,Please cover the municipal drinking water storage tank along the service lane in Garden Hill.,Water
+S06-10,S06,Maple Cross,"The water tanker skipped our scheduled delivery. Location is Maple Cross, along the service lane.",Water
+S23-9,S23,Garden Hill,I am writing about Garden Hill. Wheelchairs cannot use the damaged footpath ramp around the playground.,Roads
+S51-9,S51,Garden Hill,Can someone check by the old library in Garden Hill? People are dumping construction debris on the footpath.,Sanitation
+S65-9,S65,Garden Hill,Garden Hill residents need help. The vaccination centre cancelled its session outside the market.,Health
+S55-7,S55,Canal Square,Please look into this in Canal Square. Food waste is rotting behind the shops around the playground.,Sanitation
+S01-7,S01,Canal Square,"Reporting from Canal Square, near the corner shop. A water main has split and is flooding the lane.",Water
+S62-1,S62,Meadow Gate,"The municipal health centre lacks medical staff. Location is Meadow Gate, beside the main gate.",Health
+S81-4,S81,Orchid Lane,"In Orchid Lane, behind the depot, a pedestrian was attacked by a group.",Police
+S07-6,S07,East Meadows,"Please cover the municipal drinking water storage tank. Location is East Meadows, beside the main gate.",Water
+S51-6,S51,East Meadows,Can someone check near the bus stand in East Meadows? Please clear the rubble dumped on the pavement.,Sanitation
+S21-5,S21,Hill Gardens,Hill Gardens residents need help. The unmarked road hump is hard to see opposite the park.,Roads
+S38-7,S38,Canal Square,"Reporting from Canal Square, by the old library. The street lamp timer leaves the lights on at noon.",Electricity
+S61-5,S61,Hill Gardens,"Mosquitoes are breeding in standing water. Location is Hill Gardens, along the service lane.",Health
+S68-9,S68,Garden Hill,I am writing about Garden Hill. The health centre cannot keep vaccines cold around the playground.,Health
+S55-4,S55,Orchid Lane,Please look into this in Orchid Lane. Please remove the pile of discarded vegetable scraps outside the market.,Sanitation
+S40-2,S40,Cedar Park,Can someone check near the bus stand in Cedar Park? A tree is pressing against overhead electrical cables.,Electricity
+S20-4,S20,Orchid Lane,The contractor left the road half paved close to the school in Orchid Lane.,Roads
+S81-7,S81,Canal Square,"In Canal Square, beside the main gate, there was an assault in the lane.",Police
+S61-10,S61,Maple Cross,Maple Cross residents need help. Please send a mosquito control team to the stagnant pool opposite the park.,Health
+S04-8,S04,Palm Court,Water pressure is too low to reach the first floor. This is happening near the bus stand in Palm Court.,Water
+S03-9,S03,Garden Hill,The drinking water smells of sewage. This is happening near the bus stand in Garden Hill.,Water
+S24-2,S24,Cedar Park,Cedar Park residents need help. A broken direction sign blocks the pavement opposite the park.,Roads
+S79-9,S79,Garden Hill,"Vehicles parked in a restricted zone block access. Location is Garden Hill, beside the main gate.",Police
+S64-10,S64,Maple Cross,Maple Cross residents need help. Several residents have reported dengue outside the market.,Health
+S33-3,S33,Lake View,"We have had a power cut all night. Location is Lake View, along the service lane.",Electricity
+S40-8,S40,Palm Court,"Reporting from Palm Court, near the corner shop. Tree branches are touching the power line.",Electricity
+S23-9,S23,Garden Hill,Please look into this in Garden Hill. The pedestrian ramp is broken around the playground.,Roads
+S81-3,S81,Lake View,There was an assault in the lane close to the school in Lake View.,Police
+S38-1,S38,Meadow Gate,The street lamp timer leaves the lights on at noon. This is happening close to the school in Meadow Gate.,Electricity
+S07-7,S07,Canal Square,Canal Square residents need help. The overhead drinking water tank has a broken lid outside the market.,Water
+S37-6,S37,East Meadows,"In East Meadows, beside the main gate, the electricity meter display is blank.",Electricity
+S76-1,S76,Meadow Gate,Can someone check near the bus stand in Meadow Gate? I want to report bicycle theft.,Police
+S47-10,S47,Maple Cross,Can someone check near the bus stand in Maple Cross? Wastewater is spilling out of a sewer.,Sanitation
+S53-10,S53,Maple Cross,"Reporting from Maple Cross, near the corner shop. The waste bin is overflowing.",Sanitation
+S76-3,S76,Lake View,Lake View residents need help. A thief stole a parked bicycle outside the market.,Police
+S05-6,S05,East Meadows,East Meadows residents need help. A damaged tap at the public standpost wastes water all day opposite the park.,Water
+S08-1,S08,Meadow Gate,The water meter is recording use even when everything is shut. This is happening close to the school in Meadow Gate.,Water
+S21-1,S21,Meadow Gate,Please look into this in Meadow Gate. A speed breaker has no warning paint around the playground.,Roads
+S18-2,S18,Cedar Park,Can someone check by the old library in Cedar Park? The traffic signal stays red all day.,Roads
+S82-6,S82,East Meadows,"A shop burglary happened overnight. Location is East Meadows, beside the main gate.",Police
+S53-8,S53,Palm Court,Trash is spilling from a full container along the service lane in Palm Court.,Sanitation
+S17-8,S17,Palm Court,I am writing about Palm Court. Several pavement slabs are missing behind the depot.,Roads
+S34-1,S34,Meadow Gate,"Reporting from Meadow Gate, by the old library. Sparks are coming from the power transformer.",Electricity
+S03-8,S03,Palm Court,"Palm Court, opposite the park. The drinking water smells of sewage.",Water
+S32-4,S32,Orchid Lane,Street lamps on the lane no longer turn on along the service lane in Orchid Lane.,Electricity
+S35-9,S35,Garden Hill,Please look into this in Garden Hill. A tilted power pole looks ready to fall outside the market.,Electricity
+S76-4,S76,Orchid Lane,"Reporting from Orchid Lane, by the old library. I want to report bicycle theft.",Police
+S46-6,S46,East Meadows,Please look into this in East Meadows. Garbage has not been collected in a week around the playground.,Sanitation
+S07-3,S07,Lake View,I am writing about Lake View. The overhead drinking water tank has a broken lid behind the depot.,Water
+S64-2,S64,Cedar Park,There is a local cluster of dengue cases along the service lane in Cedar Park.,Health
+S55-10,S55,Maple Cross,"In Maple Cross, behind the depot, please remove the pile of discarded vegetable scraps.",Sanitation
+S83-7,S83,Canal Square,"Reporting from Canal Square, by the old library. Please send a patrol to stop illegal bike racing.",Police
+S64-7,S64,Canal Square,Canal Square residents need help. There is a local cluster of dengue cases opposite the park.,Health
+S70-1,S70,Meadow Gate,"Meadow Gate, opposite the park. The hospital laboratory is closed during working hours.",Health
+S08-7,S08,Canal Square,"Reporting from Canal Square, by the old library. The water meter is recording use even when everything is shut.",Water
+S39-2,S39,Cedar Park,Cedar Park residents need help. The power distribution cabinet is open opposite the park.,Electricity
+S21-3,S21,Lake View,A speed breaker has no warning paint close to the school in Lake View.,Roads
+S38-3,S38,Lake View,Lake View residents need help. The street lamp timer leaves the lights on at noon opposite the park.,Electricity
+S69-1,S69,Meadow Gate,"In Meadow Gate, behind the depot, please arrange a food safety inspection for stale food.",Health
+S55-2,S55,Cedar Park,Can someone check near the bus stand in Cedar Park? Please remove the pile of discarded vegetable scraps.,Sanitation
+S25-3,S25,Lake View,"In Lake View, beside the main gate, a trench remains open after pipeline repairs.",Roads
+S67-3,S67,Lake View,"In Lake View, behind the depot, several people need care after dog bites.",Health
+S08-2,S08,Cedar Park,"In Cedar Park, behind the depot, the water meter is recording use even when everything is shut.",Water
+S22-3,S22,Lake View,I am writing about Lake View. The road shoulder collapsed after rain behind the depot.,Roads
+S04-6,S04,East Meadows,"In East Meadows, behind the depot, only a trickle comes out when we open the taps.",Water
+S46-7,S46,Canal Square,"Reporting from Canal Square, near the corner shop. Garbage has not been collected in a week.",Sanitation
+S51-9,S51,Garden Hill,"Reporting from Garden Hill, by the old library. Please clear the rubble dumped on the pavement.",Sanitation
+S23-2,S23,Cedar Park,"In Cedar Park, behind the depot, wheelchairs cannot use the damaged footpath ramp.",Roads
+S79-2,S79,Cedar Park,Vehicles parked in a restricted zone block access along the service lane in Cedar Park.,Police
+S52-4,S52,Orchid Lane,"Orchid Lane, opposite the park. Workers are burning garbage beside the road.",Sanitation
+S36-5,S36,Hill Gardens,"Hill Gardens, opposite the park. Our lights flicker whenever the voltage drops.",Electricity
+S52-9,S52,Garden Hill,Smoke from burning rubbish fills the street along the service lane in Garden Hill.,Sanitation
+S32-1,S32,Meadow Gate,"In Meadow Gate, beside the main gate, three streetlights are dark.",Electricity
+S04-5,S04,Hill Gardens,Water pressure is too low to reach the first floor close to the school in Hill Gardens.,Water
+S50-10,S50,Maple Cross,"Reporting from Maple Cross, by the old library. The municipal toilets are filthy.",Sanitation
+S05-1,S05,Meadow Gate,"The public tap will not shut off. Location is Meadow Gate, along the service lane.",Water
+S64-5,S64,Hill Gardens,There is a local cluster of dengue cases. This is happening close to the school in Hill Gardens.,Health
+S31-5,S31,Hill Gardens,"A live wire is hanging above the footpath. Location is Hill Gardens, along the service lane.",Electricity
+S37-6,S37,East Meadows,"Our power meter no longer shows readings. Location is East Meadows, beside the main gate.",Electricity
+S84-8,S84,Palm Court,Please look into this in Palm Court. Loud music continues well past midnight around the playground.,Police
+S55-3,S55,Lake View,"In Lake View, beside the main gate, food waste is rotting behind the shops.",Sanitation
+S33-7,S33,Canal Square,I am writing about Canal Square. We have had a power cut all night behind the depot.,Electricity
+S52-10,S52,Maple Cross,Please look into this in Maple Cross. Workers are burning garbage beside the road around the playground.,Sanitation
+S83-9,S83,Garden Hill,Please look into this in Garden Hill. Reckless riders race through the street around the playground.,Police
+S62-3,S62,Lake View,Can someone check by the old library in Lake View? The clinic has no doctor on duty.,Health
+S52-1,S52,Meadow Gate,"Reporting from Meadow Gate, near the corner shop. Workers are burning garbage beside the road.",Sanitation
+S17-6,S17,East Meadows,"East Meadows, near the corner shop. There is a gap in the footpath where tiles broke away.",Roads
+S18-4,S18,Orchid Lane,Please look into this in Orchid Lane. The traffic signal stays red all day around the playground.,Roads
+S46-7,S46,Canal Square,"Canal Square, near the corner shop. The waste collection truck keeps missing our street.",Sanitation
+S80-8,S80,Palm Court,"Traders are being intimidated by a gang. Location is Palm Court, beside the main gate.",Police
+S69-10,S69,Maple Cross,A food stall is serving spoiled meals close to the school in Maple Cross.,Health
+S70-4,S70,Orchid Lane,Please look into this in Orchid Lane. The public hospital has stopped offering blood tests outside the market.,Health
+S50-2,S50,Cedar Park,Please look into this in Cedar Park. The public toilet has not been cleaned around the playground.,Sanitation
+S09-1,S09,Meadow Gate,"In Meadow Gate, behind the depot, the water line valve is dripping onto the pavement.",Water
+S85-3,S85,Lake View,"A person posing as police is collecting fake fines. Location is Lake View, beside the main gate.",Police
+S61-1,S61,Meadow Gate,Mosquitoes are breeding in standing water. This is happening near the bus stand in Meadow Gate.,Health
+S08-10,S08,Maple Cross,"Reporting from Maple Cross, near the corner shop. My water meter keeps running with all taps closed.",Water
+S20-2,S20,Cedar Park,Please look into this in Cedar Park. The contractor left the road half paved around the playground.,Roads
+S79-5,S79,Hill Gardens,Illegal parking blocks the emergency gate close to the school in Hill Gardens.,Police
+S35-7,S35,Canal Square,The electricity pole is leaning towards a house. This is happening near the bus stand in Canal Square.,Electricity
+S03-2,S03,Cedar Park,"Reporting from Cedar Park, by the old library. Tap water comes out brown and smells foul.",Water
+S05-8,S05,Palm Court,"In Palm Court, beside the main gate, the public tap will not shut off.",Water
+S48-7,S48,Canal Square,"In Canal Square, behind the depot, the storm drain is clogged with leaves.",Sanitation
+S20-7,S20,Canal Square,Can someone check near the bus stand in Canal Square? The road resurfacing crew left loose gravel behind.,Roads
+S19-4,S19,Orchid Lane,"Orchid Lane, near the corner shop. Please repaint the pedestrian crossing on the road.",Roads
+S02-9,S02,Garden Hill,"Garden Hill, opposite the park. Our taps have been dry for three days.",Water
+S51-4,S51,Orchid Lane,I am writing about Orchid Lane. People are dumping construction debris on the footpath behind the depot.,Sanitation
+S19-9,S19,Garden Hill,"Please repaint the pedestrian crossing on the road. Location is Garden Hill, beside the main gate.",Roads
+S25-6,S25,East Meadows,Please resurface the road dug up for water work along the service lane in East Meadows.,Roads
+S78-1,S78,Meadow Gate,Please look into this in Meadow Gate. A rider grabbed a pedestrian's necklace and fled outside the market.,Police
+S20-8,S20,Palm Court,"The road resurfacing crew left loose gravel behind. Location is Palm Court, beside the main gate.",Roads
+S10-4,S10,Orchid Lane,Please look into this in Orchid Lane. Please extend the drinking water pipeline to our lane outside the market.,Water
+S77-1,S77,Meadow Gate,"Passengers face repeated harassment. Location is Meadow Gate, beside the main gate.",Police
+S24-5,S24,Hill Gardens,Hill Gardens residents need help. The road sign has fallen across the path outside the market.,Roads
+S16-6,S16,East Meadows,Please look into this in East Meadows. A deep pothole is damaging vehicles around the playground.,Roads
+S48-7,S48,Canal Square,I am writing about Canal Square. A blocked drain fills the lane during rain behind the depot.,Sanitation
+S48-4,S48,Orchid Lane,I am writing about Orchid Lane. The storm drain is clogged with leaves around the playground.,Sanitation

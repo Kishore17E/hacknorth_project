@@ -100,7 +100,7 @@ def test_bad_update(tmp_path):
 
 
 def test_manual_review(tmp_path):
-    data = dict(sample, language="ta", text="தண்ணீர் வரவில்லை", address=None)
+    data = dict(sample, language="ta", text="உதவி தேவை", address=None)
     result = call(tmp_path / "demo.db", json=data).json()
     assert result["text"] == data["text"]
     assert result["department"] is None and result["urgency"] == "unassessed"

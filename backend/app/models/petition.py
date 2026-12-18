@@ -80,6 +80,11 @@ class OfficerNote(BaseModel):
 
 
 class Petition(Submission):
+    incident_id: str | None = None
+    incident_primary: str | None = None
+    feedback: dict | None = None
+    reopened_count: int = 0
+    evidence: list[dict] = Field(default_factory=list)
     review: Review | None = None
     notes: list[OfficerNote] = Field(default_factory=list)
     assignee: str | None = None
@@ -95,7 +100,7 @@ class Petition(Submission):
     resolved_at: datetime | None = None
     resolution_note: str | None = None
     created_at: datetime
-    analysis_method: Literal["rules_v1", "manual_review"] = "rules_v1"
+    analysis_method: Literal["rules_v1", "manual_review", "regional_rules", "tfidf_logistic"] = "rules_v1"
     matching_available: bool = True
     matching_method: Literal["minilm", "tfidf"] = "tfidf"
     duplicate_count: int = 0

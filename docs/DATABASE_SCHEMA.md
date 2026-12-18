@@ -21,3 +21,7 @@ Additional fields include optional title and department_hint (TEXT), optional la
 ## Officer reviews
 
 SQLite stores each submitted review in `review_events` with integer primary key `id`, indexed foreign key `petition_id`, UTC timestamp `at`, synthetic `author` and JSON `changes`. Reads apply the events in ID order. Later decisions override only the fields supplied, and notes accumulate. The original department and urgency remain unchanged. A simultaneous status change updates the petition and appends a status event in the same transaction.
+
+## Incident links, citizen feedback and evidence
+
+incident_members maps each linked petition to a lead petition. feedback stores one rating per resolution with an optional reopen request. evidence stores bounded binary attachments by generated key, media type, size and timestamp. These tables are created automatically on startup. Access is unauthenticated and intended only for local synthetic demos.

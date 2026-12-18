@@ -9,6 +9,7 @@ from app.database.store import events, petitions, reviews
 from app.models.petition import OfficerNote, Review, ReviewChange, Petition, StatusChange, StatusEvent, Submission
 from app.services.matching import matches_by_id
 from app.services.triage import analyse
+from app.routes.workflows import enrich, members
 
 router = APIRouter(prefix="/api/petitions", tags=["Petitions"])
 
@@ -103,6 +104,7 @@ def read_records(conn, query):
         item.similar = matches[row["id"]]
         item.duplicate_count = len(item.similar)
         records.append(item)
+    enrich(conn, {row["id"]: item for row, item in zip(rows, records)})
     return records
 
 
@@ -115,15 +117,7 @@ def find_one(conn, number):
 
 @router.post("", status_code=201)
 def submit(data: Submission, request: Request) -> Petition:
-    """Save a synthetic petition. Only English text has automatic triage."""
-    if data.language == "en":
-        result = dict(**analyse(data.text), analysis_method="rules_v1")
-    else:
-        result = dict(
-            department=None, urgency="unassessed", analysis_method="manual_review",
-            urgency_reason="Manual review required. No automatic urgency assessment for this language.",
-            summary=" ".join(data.text.split())[:140],
-        )
+    result = analyse(data.text, data.language)
     values = dict(**data.model_dump(), **result, status="pending", created_at=now())
     with request.app.state.db.begin() as conn:
         record = conn.execute(petitions.insert().values(**values))
@@ -185,6 +179,19 @@ def review_petition(code: str, data: ReviewChange, request: Request) -> Petition
         if status and status != current.status:
             conn.execute(update(petitions).where(petitions.c.id == number).values(status=status))
             conn.execute(events.insert().values(petition_id=number, status=status, at=at))
+        if current.incident_id and (status or data.assignee):
+            lead = parse_code(current.incident_primary)
+            siblings = conn.execute(select(petitions.c.id, petitions.c.status)
+                .join(members, petitions.c.id == members.c.petition_id)
+                .where(members.c.lead == lead, petitions.c.id != number,
+                       petitions.c.status.not_in(["closed", "resolved"]))).all()
+            for sibling in siblings:
+                if status and sibling.status != status:
+                    conn.execute(update(petitions).where(petitions.c.id == sibling.id).values(status=status))
+                    conn.execute(events.insert().values(petition_id=sibling.id, status=status, at=at))
+                if data.assignee:
+                    conn.execute(reviews.insert().values(petition_id=sibling.id, at=at, author=data.author,
+                                                          changes={"assignee": data.assignee}))
         conn.execute(reviews.insert().values(
             petition_id=number, at=at, author=data.author,
             changes=data.model_dump(exclude_none=True, exclude={"author"}),

@@ -6,6 +6,13 @@
  */
 import { DEPARTMENTS, type Department, type DuplicateMatch, type Hotspot, type Petition, type Recommendation, type Status, type TimelineEvent, type Urgency } from '../../types/petition'
 
+import { API_BASE_URL } from '../config'
+
+export function mediaUrl(value: unknown) {
+  const url = String(value ?? '')
+  return url.startsWith('/api/evidence/') ? API_BASE_URL + url : url
+}
+
 type Raw = Record<string, unknown>
 const str = (v: unknown) => (v == null ? '' : String(v))
 const num = (v: unknown) => (v == null || v === '' || Number.isNaN(Number(v)) ? null : Number(v))
@@ -81,7 +88,7 @@ export function adaptPetition(r: Raw): Petition {
     assignee: r.assignee || r.assigned_to ? str(r.assignee ?? r.assigned_to) : null,
     address: r.address ? str(r.address) : null,
     evidence: Array.isArray(r.evidence ?? r.attachments) ? ((r.evidence ?? r.attachments) as Raw[]).map((e, i) => ({
-      id: str(e.id ?? i), kind: str(e.kind ?? e.type) === 'video' ? 'video' as const : 'image' as const, url: str(e.url), thumb_url: e.thumb_url ? str(e.thumb_url) : undefined,
+      id: str(e.id ?? i), kind: str(e.kind ?? e.type) === 'video' ? 'video' as const : 'image' as const, url: mediaUrl(e.url), thumb_url: e.thumb_url ? str(e.thumb_url) : undefined,
       file_name: str(e.file_name ?? e.name ?? 'file'), size_bytes: num(e.size_bytes ?? e.size), width: num(e.width), height: num(e.height), uploaded_at: str(e.uploaded_at ?? e.created_at),
     })) : [],
     department: toDepartment(r.department ?? r.predicted_department),
@@ -102,6 +109,11 @@ export function adaptPetition(r: Raw): Petition {
     timeline,
     resolution_note: r.resolution_note ? str(r.resolution_note) : null,
     notes: Array.isArray(r.notes) ? (r.notes as Raw[]).map((n) => ({ text: str(n.text ?? n.note), at: str(n.at ?? n.created_at), author: str(n.author ?? 'Officer') })) : [],
+    analysis_method: str(r.analysis_method),
+    incident_id: r.incident_id ? str(r.incident_id) : null,
+    incident_primary: r.incident_primary ? str(r.incident_primary) : null,
+    feedback: r.feedback as Petition['feedback'],
+    reopened_count: num(r.reopened_count) ?? 0,
     simulated: false,
   }
 }
