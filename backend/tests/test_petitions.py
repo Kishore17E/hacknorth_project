@@ -62,6 +62,18 @@ def test_routing(text, expected):
     assert analyse(text)["department"] == expected
 
 
+@pytest.mark.parametrize("text,language,department,urgency", [
+    ("మా వీధిలో మూడు రోజులుగా నీరు రావడం లేదు.", "te", "Water", "high"),
+    ("విద్యుత్ తీగ తెగి రోడ్డుపై పడి ఉంది.", "te", "Electricity", "critical"),
+    ("मुख्य सड़क पर ट्रैफिक सिग्नल बंद है।", "hi", "Roads", "unassessed"),
+    ("सीवर का पानी सड़क पर बह रहा है।", "hi", "Sanitation", "high"),
+    ("Street light ரெண்டு வாரமா work ஆகல.", "ta", "Electricity", "unassessed"),
+    ("Hamare area mein 2 din se paani nahi aa raha.", "en", "Water", "high")])
+def test_regional_routing(text, language, department, urgency):
+    result = analyse(text, language)
+    assert (result["department"], result["urgency"]) == (department, urgency)
+
+
 def test_v3_list_and_status_history(tmp_path):
     db = tmp_path / "demo.db"
     assert call(db, "GET").json() == []

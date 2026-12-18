@@ -1,0 +1,61 @@
+id,group,language,text,department,urgency
+TA-01,Tamil script,ta,எங்கள் தெருவில் மூன்று நாட்களாக குடிநீர் வரவில்லை.,Water,high
+TA-02,Tamil script,ta,குழாயில் வரும் தண்ணீர் கலங்கலாகவும் துர்நாற்றத்துடனும் உள்ளது.,Water,high
+TA-03,Tamil script,ta,"பள்ளி அருகே சாலையில் பெரிய பள்ளம் உள்ளது, வாகனங்கள் சிரமப்படுகின்றன.",Roads,medium
+TA-04,Tamil script,ta,மழைக்குப் பிறகு பாலத்தின் மேல் சாலை உடைந்து விட்டது.,Roads,medium
+TA-05,Tamil script,ta,"தெருவிளக்கு ஒரு வாரமாக எரியவில்லை, இரவில் இருட்டாக உள்ளது.",Electricity,medium
+TA-06,Tamil script,ta,"மின் கம்பி அறுந்து சாலையில் கிடக்கிறது, யாராவது தொட்டால் ஆபத்து.",Electricity,critical
+TA-07,Tamil script,ta,குப்பைத் தொட்டி நிரம்பி ஒரு வாரமாக அள்ளப்படவில்லை.,Sanitation,medium
+TA-08,Tamil script,ta,கழிவுநீர் வடிகால் அடைத்து தெருவில் வழிந்தோடுகிறது.,Sanitation,high
+TA-09,Tamil script,ta,எங்கள் பகுதியில் பலருக்கு டெங்கு காய்ச்சல் வந்துள்ளது.,Health,high
+TA-10,Tamil script,ta,அரசு மருத்துவமனையில் இரவில் மருத்துவர் இல்லை.,Health,medium
+TA-11,Tamil script,ta,நேற்று இரவு என் வீட்டின் முன் இருசக்கர வாகனம் திருடப்பட்டது.,Police,medium
+TA-12,Tamil script,ta,பேருந்து நிலையம் அருகே பெண்களை சிலர் தொடர்ந்து கேலி செய்கிறார்கள்.,Police,medium
+HI-01,Hindi script,hi,हमारे मोहल्ले में चार दिन से पानी नहीं आ रहा है।,Water,high
+HI-02,Hindi script,hi,नल से गंदा और बदबूदार पानी आ रहा है।,Water,high
+HI-03,Hindi script,hi,"स्कूल के पास सड़क पर बड़ा गड्ढा है, बाइक वाले गिर रहे हैं।",Roads,medium
+HI-04,Hindi script,hi,मुख्य सड़क पर ट्रैफिक सिग्नल दो दिन से बंद है।,Roads,medium
+HI-05,Hindi script,hi,हमारी गली में तीन दिन से बिजली नहीं है।,Electricity,high
+HI-06,Hindi script,hi,बिजली का तार टूटकर ज़मीन पर पड़ा है और उसमें करंट है।,Electricity,critical
+HI-07,Hindi script,hi,गली में कचरा पाँच दिन से नहीं उठाया गया।,Sanitation,medium
+HI-08,Hindi script,hi,सीवर का पानी सड़क पर बह रहा है और बदबू फैल रही है।,Sanitation,high
+HI-09,Hindi script,hi,मोहल्ले में कई बच्चों को डेंगू हो गया है।,Health,high
+HI-10,Hindi script,hi,सरकारी अस्पताल में दवाइयाँ नहीं मिल रहीं।,Health,medium
+HI-11,Hindi script,hi,बाज़ार में मेरा मोबाइल फ़ोन चोरी हो गया।,Police,medium
+HI-12,Hindi script,hi,कुछ लोग रात को घर के बाहर आकर धमकी दे रहे हैं।,Police,medium
+TE-01,Telugu script,te,మా వీధిలో మూడు రోజులుగా నీరు రావడం లేదు.,Water,high
+TE-02,Telugu script,te,కుళాయి నుండి మురికి నీరు వస్తోంది.,Water,high
+TE-03,Telugu script,te,పాఠశాల దగ్గర రోడ్డుపై పెద్ద గుంత ఉంది.,Roads,medium
+TE-04,Telugu script,te,వర్షం తర్వాత రోడ్డు పూర్తిగా దెబ్బతింది.,Roads,medium
+TE-05,Telugu script,te,రెండు రోజులుగా మా ప్రాంతంలో కరెంట్ లేదు.,Electricity,high
+TE-06,Telugu script,te,"విద్యుత్ తీగ తెగి రోడ్డుపై పడి ఉంది, చాలా ప్రమాదకరం.",Electricity,critical
+TE-07,Telugu script,te,చెత్త వారం రోజులుగా తీయలేదు.,Sanitation,medium
+TE-08,Telugu script,te,మురుగు నీరు వీధిలో పొంగి పొర్లుతోంది.,Sanitation,high
+TE-09,Telugu script,te,మా కాలనీలో చాలా మందికి డెంగ్యూ జ్వరం వచ్చింది.,Health,high
+TE-10,Telugu script,te,ప్రభుత్వ ఆసుపత్రిలో రాత్రి వైద్యుడు లేరు.,Health,medium
+TE-11,Telugu script,te,నా బైక్ ఇంటి ముందు నుండి దొంగిలించబడింది.,Police,medium
+TE-12,Telugu script,te,బస్టాండ్ దగ్గర కొందరు మహిళలను వేధిస్తున్నారు.,Police,medium
+TG-01,Tamil in Latin letters,en,"Enga street la 3 naala thanni varala, please help.",Water,high
+TG-02,Tamil in Latin letters,en,School pakkathula road la periya pallam irukku.,Roads,medium
+TG-03,Tamil in Latin letters,en,"Current illa since morning, transformer la sound varudhu.",Electricity,high
+TG-04,Tamil in Latin letters,en,"Kuppai one week ah edukkala, romba smell adikudhu.",Sanitation,medium
+TG-05,Tamil in Latin letters,en,Area la neraya peruku dengue fever vandhurukku.,Health,high
+TG-06,Tamil in Latin letters,en,Bus stand kitta en phone ah thirudittanga.,Police,medium
+TG-07,Tamil in Latin letters,en,"Street light eriyala, night full ah iruttu.",Electricity,medium
+TG-08,Tamil in Latin letters,en,Drainage block aagi sewage road la odudhu.,Sanitation,high
+TG-09,Tamil in Latin letters,en,Pipe udanju thanni waste aagudhu road la.,Water,medium
+HG-01,Hindi in Latin letters,en,Hamare area mein 2 din se paani nahi aa raha.,Water,high
+HG-02,Hindi in Latin letters,en,"Main road pe bahut bada gaddha hai, accident ho sakta hai.",Roads,medium
+HG-03,Hindi in Latin letters,en,Bijli ka taar gir gaya hai aur sparking ho rahi hai.,Electricity,critical
+HG-04,Hindi in Latin letters,en,"Gali mein kachra 4 din se pada hai, koi uthane nahi aaya.",Sanitation,medium
+HG-05,Hindi in Latin letters,en,"Mohalle mein machhar bahut hain, kai logon ko bukhar hai.",Health,high
+HG-06,Hindi in Latin letters,en,Raat ko gali mein chain snatching ho rahi hai.,Police,medium
+HG-07,Hindi in Latin letters,en,Sarkari hospital mein shaam ko doctor nahi milte.,Health,medium
+HG-08,Hindi in Latin letters,en,Kuch ladke roz college ke bahar ladkiyon ko pareshan karte hain.,Police,medium
+HG-09,Hindi in Latin letters,en,"Chauraha pe traffic signal kharab hai, jam lag raha hai.",Roads,medium
+MX-01,Tamil mixed with English,ta,எங்க area-ல road full-ஆ damage ஆகி இருக்கு.,Roads,medium
+MX-02,Tamil mixed with English,ta,Street light ரெண்டு வாரமா work ஆகல.,Electricity,medium
+MX-03,Tamil mixed with English,ta,நேத்து night என் bike-ஐ யாரோ திருடிட்டாங்க.,Police,medium
+MX-04,Tamil mixed with English,ta,"Govt hospital-ல doctor இல்லை, patients காத்திருக்காங்க.",Health,medium
+MX-05,Tamil mixed with English,ta,Water supply மூணு நாளா இல்லை.,Water,high
+MX-06,Tamil mixed with English,ta,Garbage எடுக்காம ஒரு வாரம் ஆச்சு.,Sanitation,medium

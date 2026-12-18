@@ -1,0 +1,31 @@
+id,group,language,text,department,urgency
+HT-01,Tamil script,ta,இரண்டு நாட்களாக எங்கள் வீட்டுக் குழாயில் ஒரு சொட்டு நீர் கூட வரவில்லை.,Water,high
+HT-02,Tamil script,ta,சாலை முழுவதும் குண்டும் குழியுமாக இருப்பதால் விபத்துகள் நடக்கின்றன.,Roads,medium
+HT-03,Tamil script,ta,"இரவு முழுவதும் மின்சாரம் இல்லை, குழந்தைகள் தூங்க முடியவில்லை.",Electricity,high
+HT-04,Tamil script,ta,சாக்கடை அடைப்பால் தெருவில் கழிவுநீர் தேங்கி நிற்கிறது.,Sanitation,high
+HT-05,Tamil script,ta,"எங்கள் தெருவில் கொசுக்கள் அதிகம், பலருக்கு காய்ச்சல்.",Health,high
+HT-06,Tamil script,ta,கடை பூட்டை உடைத்து பணம் கொள்ளையடிக்கப்பட்டது.,Police,medium
+HH-01,Hindi script,hi,पाइपलाइन फट गई है और सड़क पर पानी बह रहा है।,Water,medium
+HH-02,Hindi script,hi,पुल के पास सड़क धंस गई है।,Roads,medium
+HH-03,Hindi script,hi,ट्रांसफार्मर से धुआँ निकल रहा है और चिंगारियाँ उड़ रही हैं।,Electricity,critical
+HH-04,Hindi script,hi,नाली जाम है और गंदा पानी घरों में घुस रहा है।,Sanitation,high
+HH-05,Hindi script,hi,प्राथमिक स्वास्थ्य केंद्र में टीके खत्म हो गए हैं।,Health,medium
+HH-06,Hindi script,hi,रात में कुछ लोग शराब पीकर झगड़ा करते हैं।,Police,medium
+HE-01,Telugu script,te,"మంచినీటి పైపు పగిలిపోయింది, నీళ్ళు వృథా అవుతున్నాయి.",Water,medium
+HE-02,Telugu script,te,మా వీధిలో రోడ్డు గుంతలతో నిండిపోయింది.,Roads,medium
+HE-03,Telugu script,te,వీధి దీపాలు వారం రోజులుగా వెలగడం లేదు.,Electricity,medium
+HE-04,Telugu script,te,డ్రైనేజీ పొంగి వీధి అంతా దుర్వాసన.,Sanitation,high
+HE-05,Telugu script,te,ఆంబులెన్స్ కి ఫోన్ చేసినా గంట వరకు రాలేదు.,Health,high
+HE-06,Telugu script,te,రాత్రి ఇంట్లో దొంగతనం జరిగింది.,Police,medium
+HG-11,Tamil in Latin letters,en,"Main road la speed breaker romba uyarama irukku, bike skid aagudhu.",Roads,medium
+HG-12,Tamil in Latin letters,en,"Transformer pakkathula wire thongikittu irukku, current shock adikkum pola.",Electricity,critical
+HG-13,Tamil in Latin letters,en,"Public toilet romba azhukka irukku, yaarum clean pannala.",Sanitation,medium
+HG-14,Tamil in Latin letters,en,Night la sila pasanga ponnungala kindal panranga.,Police,medium
+HG-21,Hindi in Latin letters,en,"Tanki ka paani peene layak nahi hai, peela aa raha hai.",Water,high
+HG-22,Hindi in Latin letters,en,Naye bane road mein darare aa gayi hain.,Roads,medium
+HG-23,Hindi in Latin letters,en,Kachre ki gaadi teen din se nahi aayi.,Sanitation,medium
+HG-24,Hindi in Latin letters,en,Hospital mein raat ko emergency doctor nahi tha.,Health,medium
+HG-25,Hindi in Latin letters,en,Mere ghar ke bahar se cycle chori ho gayi.,Police,medium
+HM-01,Tamil mixed with English,ta,எங்க area-ல water tanker ஒரு வாரமா வரல.,Water,high
+HM-02,Tamil mixed with English,ta,"நேத்து இருந்து power cut, இன்னும் current வரல.",Electricity,high
+HM-03,Tamil mixed with English,ta,Clinic-ல மருந்து stock இல்லை.,Health,medium
