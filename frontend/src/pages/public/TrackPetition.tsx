@@ -50,7 +50,7 @@ function FeedbackCard({ p, onDone }: { p: Petition; onDone: (p: Petition) => voi
       <p className="label mt-4">{t('track.fbRate')}</p>
       <div className="flex gap-1" role="radiogroup" aria-label={t('track.fbRate')}>
         {[1, 2, 3, 4, 5].map((n) => (
-          <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} / 5`} onClick={() => setRating(n as 1)} className="rounded-lg p-1 transition hover:scale-110">
+          <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} / 5`} onClick={() => setRating(n as 1)} className="rounded-lg p-1 transition-colors hover:scale-110">
             <Star className={`size-7 ${n <= rating ? 'fill-current text-gold' : 'text-dim'}`} />
           </button>
         ))}
@@ -102,23 +102,21 @@ export default function TrackPetition() {
 
   return (
     <div className="relative">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-cyan/[0.07] to-transparent" />
       <div className="relative mx-auto max-w-4xl px-4 pt-8 pb-20 sm:px-6">
-        <p className="eyebrow">{t('track.eyebrow')}</p>
         <h1 className="mt-1.5 text-3xl font-semibold sm:text-4xl">{t('track.title')}</h1>
         <p className="mt-2 text-muted">{t('track.lead')}</p>
 
         <form onSubmit={submit} className="panel mt-8 flex flex-col gap-3 p-3 sm:flex-row">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-dim" />
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={t('track.placeholder')} aria-label="Reference number" className="field h-12 pl-10 font-mono tracking-wider uppercase placeholder:font-sans placeholder:tracking-normal placeholder:normal-case" />
+            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={t('track.placeholder')} aria-label="Reference number" className="field h-12 pl-10 font-mono  placeholder:font-sans placeholder:tracking-normal placeholder:normal-case" />
           </div>
           <button className="btn btn-primary h-12 px-6" disabled={!input.trim() || loading}>{loading ? <Loader2 className="size-4 animate-spin" /> : <>{t('track.button')} <ArrowRight className="size-4 rtl-flip" /></>}</button>
         </form>
         {IS_MOCK && samples.length > 0 && !ref && (
           <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-dim">
             <DemoTag /> {t('track.tryDemo')}
-            {samples.map((s) => <Link key={s} to={`/track/${s}`} className="font-mono text-cyan hover:underline">{s}</Link>)}
+            {samples.map((s) => <Link key={s} to={`/track/${s}`} className="font-mono text-fg hover:underline">{s}</Link>)}
           </p>
         )}
 
@@ -129,36 +127,36 @@ export default function TrackPetition() {
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-6 space-y-5">
             <div className="panel p-5 sm:p-6">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-sm text-cyan">{shown.reference_code}</span>
+                <span className="font-mono text-sm text-fg">{shown.reference_code}</span>
                 <StatusBadge status={shown.status} />
                 <UrgencyBadge urgency={officialUrgency(shown)} />
               </div>
               <h2 className="mt-3 text-xl font-semibold" dir="auto">{shown.summary}</h2>
               <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  { icon: MapPin, label: t('track.location'), value: shown.location_name ?? '—' },
+                  { icon: MapPin, label: t('track.location'), value: shown.location_name ?? 'Not given' },
                   { icon: CalendarDays, label: t('track.submitted'), value: fmtDate(shown.created_at) },
-                  { icon: MessageSquare, label: t('track.latest'), value: latest ? `${t(`status.${latest.status}`)} · ${timeAgo(latest.at)}` : t('track.received') },
+                  { icon: MessageSquare, label: t('track.latest'), value: latest ? `${t(`status.${latest.status}`)}, ${timeAgo(latest.at)}` : t('track.received') },
                   { icon: Building2, label: t('track.department'), value: null },
                 ].map((f) => (
-                  <div key={f.label} className="rounded-xl border border-line bg-bg-2/60 p-3">
-                    <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-dim uppercase"><f.icon className="size-3.5 text-cyan" />{f.label}</p>
+                  <div key={f.label} className="border-t border-line pt-3">
+                    <p className="flex items-center gap-1.5 text-[13px] font-medium text-dim"><f.icon className="size-3.5" />{f.label}</p>
                     {f.value != null ? <p className="mt-1.5 font-medium" dir="auto">{f.value}</p> : <div className="mt-1.5"><DepartmentBadge department={officialDepartment(shown)} /></div>}
                   </div>
                 ))}
               </div>
-              <div className="mt-3 rounded-xl border border-crit/25 bg-crit/[0.06] p-4">
-                <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-wide text-dim uppercase"><AlertTriangle className="size-3.5 text-crit" />{t('track.reason')} <UrgencyBadge urgency={officialUrgency(shown)} /></p>
+              <div className="mt-6 border-l-2 border-fg pl-4">
+                <p className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-dim"><AlertTriangle className="size-3.5" />{t('track.reason')} <UrgencyBadge urgency={officialUrgency(shown)} /></p>
                 <p className="mt-1.5 text-sm" dir="auto">{shown.urgency_reason || 'The urgency was set by the reviewing officer.'}</p>
-                {shown.simulated && <p className="mt-1 text-[11px] text-dim">Demo simulation: keyword rules in the browser, not the CivicPulse AI model.</p>}
+                {shown.simulated && <p className="mt-1 text-[12px] text-dim">Demo simulation: keyword rules in the browser, not the CivicPulse AI model.</p>}
               </div>
               <div className="mt-6 overflow-x-auto border-t border-line pt-6"><div className="min-w-[520px]"><StatusTimeline p={shown} orientation="horizontal" /></div></div>
             </div>
 
             <div className="grid gap-5 md:grid-cols-2">
               <div className="panel p-5">
-                <p className="flex items-center gap-2 text-sm font-semibold"><MessageSquare className="size-4 text-cyan" /> {t('track.latest')}</p>
-                {latest ? <><p className="mt-3 text-sm">{latest.note ?? t(`status.${latest.status}`)}</p><p className="mt-1 text-xs text-dim">{fmtDateTime(latest.at)} · {timeAgo(latest.at)}</p></> : <p className="mt-3 text-sm text-muted">{t('track.received')}</p>}
+                <p className="flex items-center gap-2 text-sm font-semibold"><MessageSquare className="size-4 text-fg" /> {t('track.latest')}</p>
+                {latest ? <><p className="mt-3 text-sm">{latest.note ?? t(`status.${latest.status}`)}</p><p className="mt-1 text-xs text-dim">{fmtDateTime(latest.at)}, {timeAgo(latest.at)}</p></> : <p className="mt-3 text-sm text-muted">{t('track.received')}</p>}
               </div>
               <div className="panel p-5">
                 <p className="flex items-center gap-2 text-sm font-semibold">{!isOpen(shown) ? <CheckCircle2 className="size-4 text-ok" /> : <Clock className="size-4 text-med" />} {t('track.resolution')}</p>
@@ -171,13 +169,13 @@ export default function TrackPetition() {
             {(!isOpen(shown) || shown.feedback) && <FeedbackCard p={shown} onDone={(np) => { setP(np); upsert(np) }} />}
 
             <div className="panel p-5">
-              <p className="flex items-center gap-2 text-sm font-semibold"><ImageIcon className="size-4 text-cyan" /> {t('track.evidence')}</p>
+              <p className="flex items-center gap-2 text-sm font-semibold"><ImageIcon className="size-4 text-fg" /> {t('track.evidence')}</p>
               {images.length ? (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {images.map((e, i) => (
                     <button key={e.id} onClick={() => setLightbox(i)} className="relative overflow-hidden rounded-xl ring-1 ring-line focus-visible:ring-2 focus-visible:ring-cyan" aria-label={`Open ${e.file_name}`}>
                       <img src={e.thumb_url ?? e.url} alt={e.file_name} className="size-24 object-cover" loading="lazy" />
-                      {e.illustrative && <span className="absolute inset-x-0 bottom-0 bg-black/60 px-1 py-0.5 text-center text-[9px] text-med">Illustrative</span>}
+                      {e.illustrative && <span className="absolute inset-x-0 bottom-0 bg-scrim/60 px-1 py-0.5 text-center text-[12px] text-med">Illustrative</span>}
                     </button>
                   ))}
                 </div>
@@ -188,7 +186,7 @@ export default function TrackPetition() {
               <summary className="cursor-pointer text-sm font-semibold">{t('track.history')}</summary>
               <div className="mt-5 grid gap-6 md:grid-cols-2">
                 <StatusTimeline p={shown} />
-                <p className="rounded-xl border border-line bg-bg-2/50 p-4 text-sm leading-relaxed whitespace-pre-line text-muted" dir="auto" lang={shown.language ?? undefined}>{shown.text}</p>
+                <p className="border-l-2 border-line pl-4 text-sm leading-relaxed whitespace-pre-line text-muted" dir="auto" lang={shown.language ?? undefined}>{shown.text}</p>
               </div>
             </details>
           </motion.div>

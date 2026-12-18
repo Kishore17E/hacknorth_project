@@ -21,33 +21,33 @@ export function Lightbox({ items, index, onClose, onIndex, meta }: { items: Evid
   return (
     <AnimatePresence>
       {e && (
-        <motion.div role="dialog" aria-modal="true" aria-label={e.file_name} className="fixed inset-0 z-[1700] flex flex-col bg-black/95 text-white lg:flex-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <motion.div role="dialog" aria-modal="true" aria-label={e.file_name} className="fixed inset-0 z-[1700] flex flex-col bg-scrim/95 text-on-scrim lg:flex-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <div className="relative flex min-h-0 flex-1 items-center justify-center p-4">
             <motion.img key={e.id} src={e.url} alt={e.file_name} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="max-h-full max-w-full rounded-lg object-contain" />
             {items.length > 1 && (
               <>
-                <button onClick={() => onIndex((index! - 1 + items.length) % items.length)} className="absolute left-3 grid size-11 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label="Previous"><ChevronLeft className="size-5" /></button>
-                <button onClick={() => onIndex((index! + 1) % items.length)} className="absolute right-3 grid size-11 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label="Next"><ChevronRight className="size-5" /></button>
+                <button onClick={() => onIndex((index! - 1 + items.length) % items.length)} className="absolute left-3 grid size-11 place-items-center rounded-full bg-on-scrim/10 hover:bg-on-scrim/20" aria-label="Previous"><ChevronLeft className="size-5" /></button>
+                <button onClick={() => onIndex((index! + 1) % items.length)} className="absolute right-3 grid size-11 place-items-center rounded-full bg-on-scrim/10 hover:bg-on-scrim/20" aria-label="Next"><ChevronRight className="size-5" /></button>
               </>
             )}
           </div>
-          <aside className="w-full shrink-0 space-y-4 border-t border-white/10 bg-[#0b1220] p-5 text-sm lg:w-80 lg:border-t-0 lg:border-l">
+          <aside className="w-full shrink-0 space-y-4 border-t border-on-scrim/10 bg-scrim p-5 text-sm lg:w-80 lg:border-t-0 lg:border-l">
             <div className="flex items-start justify-between gap-3">
               <p className="font-medium break-all">{e.file_name}</p>
-              <button onClick={onClose} className="text-white/60 hover:text-white" aria-label="Close"><X className="size-5" /></button>
+              <button onClick={onClose} className="text-on-scrim/60 hover:text-on-scrim" aria-label="Close"><X className="size-5" /></button>
             </div>
-            {e.illustrative && <p className="rounded-lg border border-yellow-400/30 bg-yellow-400/10 px-3 py-2 text-xs text-yellow-300">Illustrative placeholder generated for the demo dataset. Not a photograph.</p>}
-            {e.local_only && <p className="rounded-lg border border-sky-400/30 bg-sky-400/10 px-3 py-2 text-xs text-sky-300">Stored in this browser only. Not uploaded to a server.</p>}
+            {e.illustrative && <p className="rounded-lg border border-on-scrim/30 px-3 py-2 text-xs text-on-scrim">Illustrative placeholder generated for the demo dataset. Not a photograph.</p>}
+            {e.local_only && <p className="rounded-lg border border-on-scrim/30 px-3 py-2 text-xs text-on-scrim">Stored in this browser only. Not uploaded to a server.</p>}
             <dl className="grid grid-cols-[100px_1fr] gap-y-2 text-xs">
-              {ctx?.ref && <><dt className="text-white/50">Petition</dt><dd className="font-mono">{ctx.ref}</dd></>}
-              {ctx?.location && <><dt className="text-white/50">Location</dt><dd>{ctx.location}</dd></>}
-              <dt className="text-white/50">Uploaded</dt><dd>{fmtDateTime(e.uploaded_at)}</dd>
-              {e.width && <><dt className="text-white/50">Dimensions</dt><dd>{e.width} × {e.height}</dd></>}
-              {e.size_bytes ? <><dt className="text-white/50">Size</dt><dd>{(e.size_bytes / 1024).toFixed(0)} KB</dd></> : null}
-              <dt className="text-white/50">Type</dt><dd className="capitalize">{e.kind}</dd>
+              {ctx?.ref && <><dt className="text-on-scrim/50">Petition</dt><dd className="font-mono">{ctx.ref}</dd></>}
+              {ctx?.location && <><dt className="text-on-scrim/50">Location</dt><dd>{ctx.location}</dd></>}
+              <dt className="text-on-scrim/50">Uploaded</dt><dd>{fmtDateTime(e.uploaded_at)}</dd>
+              {e.width && <><dt className="text-on-scrim/50">Dimensions</dt><dd>{e.width} × {e.height}</dd></>}
+              {e.size_bytes ? <><dt className="text-on-scrim/50">Size</dt><dd>{(e.size_bytes / 1024).toFixed(0)} KB</dd></> : null}
+              <dt className="text-on-scrim/50">Type</dt><dd className="capitalize">{e.kind}</dd>
             </dl>
-            <p className="text-xs text-white/40">{index! + 1} of {items.length} · ← → to browse · Esc to close</p>
-            <a href={e.url} download={e.file_name} className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs hover:bg-white/20"><Download className="size-3.5" /> Download</a>
+            <p className="text-xs text-on-scrim/40">{index! + 1} of {items.length}, ← → to browse, Esc to close</p>
+            <a href={e.url} download={e.file_name} className="inline-flex items-center gap-2 rounded-lg bg-on-scrim/10 px-3 py-2 text-xs hover:bg-on-scrim/20"><Download className="size-3.5" /> Download</a>
           </aside>
         </motion.div>
       )}

@@ -12,7 +12,7 @@ function Row({ label, ai, children, changed }: { label: string; ai: ReactNode; c
       <span className="text-xs text-dim">{label}</span>
       <span className="flex items-center gap-2 text-sm"><Bot className="size-3.5 shrink-0 text-dim sm:hidden" />{ai}</span>
       <ArrowRight className="hidden size-3.5 text-dim sm:block" />
-      <div className={clsx('col-span-2 rounded-xl sm:col-span-1', changed && 'ring-1 ring-cyan/40')}>{children}</div>
+      <div className={clsx('col-span-2 rounded-xl sm:col-span-1', changed && '')}>{children}</div>
     </div>
   )
 }
@@ -67,13 +67,13 @@ export function HumanReviewPanel({ p, onSave, saving }: { p: Petition; onSave: (
 
   return (
     <section className="panel overflow-hidden">
-      <header className="flex items-center gap-2 border-b border-line bg-gradient-to-r from-cyan/[0.08] to-transparent px-5 py-3.5">
-        <ShieldCheck className="size-4 text-cyan" />
+      <header className="flex items-center gap-2 border-b border-line px-5 py-3.5">
+        <ShieldCheck className="size-4 text-fg" />
         <h2 className="text-[15px] font-semibold">Officer review</h2>
-        {p.review?.reviewed_at ? <span className="ml-auto inline-flex items-center gap-1 text-[11px] text-ok"><UserCheck className="size-3.5" /> Reviewed {fmtDateTime(p.review.reviewed_at)}</span> : <span className="ml-auto text-[11px] text-med">Awaiting review</span>}
+        {p.review?.reviewed_at ? <span className="ml-auto inline-flex items-center gap-1 text-[12px] text-ok"><UserCheck className="size-3.5" /> Reviewed {fmtDateTime(p.review.reviewed_at)}</span> : <span className="ml-auto text-[12px] text-med">Awaiting review</span>}
       </header>
       <div className="p-5">
-        <div className="mb-1 hidden grid-cols-[100px_1fr_auto_1fr] gap-3 text-[10px] tracking-wider text-dim uppercase sm:grid">
+        <div className="mb-1 hidden grid-cols-[100px_1fr_auto_1fr] gap-3 text-[12px] text-dim  sm:grid">
           <span /><span className="flex items-center gap-1"><Bot className="size-3" /> AI suggestion</span><span /><span className="flex items-center gap-1"><UserCheck className="size-3" /> Official decision</span>
         </div>
         <Row label="Department" ai={<DepartmentBadge department={p.department} muted />} changed={!!dept && dept !== officialDept}>
@@ -95,9 +95,9 @@ export function HumanReviewPanel({ p, onSave, saving }: { p: Petition; onSave: (
 
         <div className="grid grid-cols-[88px_1fr] items-center gap-3 border-b border-line py-3 sm:grid-cols-[84px_minmax(0,1fr)]">
           <span className="text-xs text-dim">Assign to</span>
-          <select aria-label="Assign to team" className={clsx('field py-2', assignee !== (p.assignee ?? '') && 'ring-1 ring-cyan/40')} value={assignee} onChange={(e) => setAssignee(e.target.value)}>
+          <select aria-label="Assign to team" className={clsx('field py-2', assignee !== (p.assignee ?? '') && '')} value={assignee} onChange={(e) => setAssignee(e.target.value)}>
             <option value="">Unassigned</option>
-            {(dept ? [dept] : DEPARTMENTS).flatMap((d) => [1, 2, 3, 4, 5].map((z) => `${d} field team · Zone ${z}`)).concat(p.assignee && !p.assignee.startsWith(dept || '#') ? [p.assignee] : []).map((a) => <option key={a}>{a}</option>)}
+            {(dept ? [dept] : DEPARTMENTS).flatMap((d) => [1, 2, 3, 4, 5].map((z) => `${d} field team, Zone ${z}`)).concat(p.assignee && !p.assignee.startsWith(dept || '#') ? [p.assignee] : []).map((a) => <option key={a}>{a}</option>)}
           </select>
         </div>
 
@@ -111,16 +111,16 @@ export function HumanReviewPanel({ p, onSave, saving }: { p: Petition; onSave: (
           </button>
           {!p.review?.reviewed_at && p.department && <button onClick={acceptAI} disabled={saving} className="btn btn-ghost">Accept AI suggestion</button>}
         </div>
-        <p className="mt-3 text-[11px] leading-relaxed text-dim">AI assists; it never closes, assigns or dismisses a petition on its own. Every change here is a human decision.</p>
+        <p className="mt-3 text-[12px] leading-relaxed text-dim">AI assists; it never closes, assigns or dismisses a petition on its own. Every change here is a human decision.</p>
 
         {(p.notes?.length ?? 0) > 0 && (
           <div className="mt-5 border-t border-line pt-4">
-            <p className="kicker mb-2">Internal notes</p>
+            <p className="field-label mb-2">Internal notes</p>
             <ul className="space-y-2.5">
               {[...p.notes!].reverse().map((n, i) => (
                 <li key={i} className="rounded-xl bg-bg-2/60 p-3 text-sm">
                   <p>{n.text}</p>
-                  <p className="mt-1 text-[11px] text-dim">{n.author} · {fmtDateTime(n.at)}</p>
+                  <p className="mt-1 text-[12px] text-dim">{n.author}, {fmtDateTime(n.at)}</p>
                 </li>
               ))}
             </ul>

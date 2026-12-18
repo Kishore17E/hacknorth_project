@@ -28,7 +28,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             const Icon = ICON[t.tone]
             return (
               <motion.div key={t.id} layout initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, x: 40 }}
-                className="panel-solid pointer-events-auto flex items-start gap-3 p-3.5 shadow-2xl shadow-black/50" role="status">
+                className="panel-solid pointer-events-auto flex items-start gap-3 p-3.5 shadow-card" role="status">
                 <Icon className={`mt-0.5 size-4.5 shrink-0 ${TONE[t.tone]}`} />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">{t.title}</p>

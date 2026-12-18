@@ -87,22 +87,22 @@ export function TourProvider({ children }: { children: ReactNode }) {
       <AnimatePresence>
         {s && step != null && (
           <motion.div data-tour-overlay role="dialog" aria-label="Guided demo tour" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}
-            className="fixed right-4 bottom-4 z-[1600] w-[min(420px,calc(100vw-2rem))] rounded-2xl border border-cyan/50 bg-card p-5 shadow-2xl shadow-black/40">
+            className="fixed right-4 bottom-4 z-[1600] w-[min(420px,calc(100vw-2rem))] rounded-2xl border border-cyan/50 bg-card p-5 shadow-card">
             <div className="flex items-center gap-2">
-              <span className="rounded-md bg-cyan px-2 py-0.5 font-mono text-[11px] font-semibold text-on-accent">{step + 1} / {STEPS.length}</span>
-              <span className="text-[11px] font-semibold tracking-wide text-dim uppercase">Guided demo</span>
+              <span className="rounded-md bg-cyan px-2 py-0.5 tabular-nums text-[12px] font-semibold text-on-accent">{step + 1} / {STEPS.length}</span>
+              <span className="text-[12px] font-semibold text-dim ">Guided demo</span>
               <button onClick={() => setStep(null)} className="ml-auto text-dim hover:text-fg" aria-label="Exit tour"><X className="size-4" /></button>
             </div>
             <h2 className="mt-3 text-lg font-semibold">{s.title}</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted">{s.body}</p>
-            <div className="mt-4 flex gap-1">{STEPS.map((_, i) => <button key={i} onClick={() => setStep(i)} aria-label={`Go to step ${i + 1}`} className={`h-1.5 flex-1 rounded-full transition ${i <= step ? 'bg-cyan' : 'bg-tint/15'}`} />)}</div>
+            <div className="mt-4 flex gap-1">{STEPS.map((_, i) => <button key={i} onClick={() => setStep(i)} aria-label={`Go to step ${i + 1}`} className={`h-1.5 flex-1 rounded-full transition-colors ${i <= step ? 'bg-cyan' : 'bg-tint/15'}`} />)}</div>
             <div className="mt-4 flex items-center justify-between">
               <button onClick={() => setStep(step - 1)} disabled={step === 0} className="btn btn-ghost btn-sm"><ArrowLeft className="size-3.5" /> Back</button>
               {step < STEPS.length - 1
                 ? <button onClick={() => setStep(step + 1)} className="btn btn-primary btn-sm">Next <ArrowRight className="size-3.5" /></button>
                 : <button onClick={() => { setStep(null); navigate('/admin') }} className="btn btn-primary btn-sm"><Flag className="size-3.5" /> Finish</button>}
             </div>
-            <p className="mt-3 text-[11px] text-dim">Use ← → keys · Esc to exit · runs on synthetic demo data</p>
+            <p className="mt-3 text-[12px] text-dim">Use ← → keys, Esc to exit, runs on synthetic demo data</p>
           </motion.div>
         )}
       </AnimatePresence>

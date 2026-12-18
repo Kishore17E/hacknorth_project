@@ -23,7 +23,7 @@ function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange
       <span><span className="block text-sm font-medium">{label}</span>{hint && <span className="mt-0.5 block text-xs text-muted">{hint}</span>}</span>
       <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)}
         className={clsx('relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors', checked ? 'bg-cyan' : 'bg-tint/10')}>
-        <span className={clsx('absolute top-0.5 size-5 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-5.5' : 'translate-x-0.5')} />
+        <span className={clsx('absolute top-0.5 size-5 rounded-full bg-bg shadow transition-transform', checked ? 'translate-x-5.5' : 'translate-x-0.5')} />
       </button>
     </label>
   )
@@ -64,7 +64,7 @@ export default function SettingsPage() {
 
       <section id="connection" className="panel mb-6 scroll-mt-24 p-5 sm:p-6">
         <div className="flex flex-wrap items-start gap-4">
-          <div className="grid size-11 place-items-center rounded-xl bg-cyan/10 text-cyan"><Database className="size-5" /></div>
+          <div className="grid size-11 place-items-center rounded-xl bg-cyan/10 text-fg"><Database className="size-5" /></div>
           <div className="min-w-0 flex-1">
             <h2 className="text-lg font-semibold">Data mode & FastAPI backend</h2>
             <p className="text-sm text-muted">Switch between standalone demo mode and your teammate’s Python FastAPI server. Saved in this browser; the app reloads.</p>
@@ -83,13 +83,13 @@ export default function SettingsPage() {
         <div className="mt-3 rounded-xl border border-line bg-bg-2/60 px-4 py-3 text-sm">
           <span className="text-muted">Status: </span>
           <span className="font-medium">{DATA_MODE === 'mock' ? 'Running in standalone demo mode' : `Live API mode → ${API_BASE_URL} (${connection})`}</span>
-          {test && <p className={clsx('mt-1 text-xs', test.ok ? 'text-ok' : 'text-crit')}>{test.ok ? '✓ Reachable' : '✕ Not reachable'}: {test.detail} · {test.ms} ms</p>}
-          {HAS_OVERRIDE && <p className="mt-1 text-xs text-dim">Overriding .env (default {ENV_API_BASE_URL}). <button onClick={() => saveConnection(null)} className="text-cyan hover:underline">Reset to .env</button></p>}
+          {test && <p className={clsx('mt-1 text-xs', test.ok ? 'text-ok' : 'text-crit')}>{test.ok ? '✓ Reachable' : '✕ Not reachable'}: {test.detail}, {test.ms} ms</p>}
+          {HAS_OVERRIDE && <p className="mt-1 text-xs text-dim">Overriding .env (default {ENV_API_BASE_URL}). <button onClick={() => saveConnection(null)} className="text-fg hover:underline">Reset to .env</button></p>}
         </div>
       </section>
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <Panel title="User profile" icon={<User className="size-4 text-cyan" />}>
+        <Panel title="User profile" icon={<User className="size-4 text-fg" />}>
           <div className="grid gap-4 sm:grid-cols-2">
             <div><label className="label" htmlFor="name">Name</label><input id="name" className="field" value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} /></div>
             <div><label className="label" htmlFor="role">Role</label><input id="role" className="field" value={profile.role} onChange={(e) => setProfile({ ...profile, role: e.target.value })} /></div>
@@ -102,58 +102,58 @@ export default function SettingsPage() {
           </div>
         </Panel>
 
-        <Panel title="Notification preferences" icon={<Bell className="size-4 text-cyan" />} bodyClass="px-5 py-2 divide-y divide-line">
+        <Panel title="Notification preferences" icon={<Bell className="size-4 text-fg" />} bodyClass="px-5 py-2 divide-y divide-line">
           <Toggle label="Status update confirmations" hint="Show a confirmation toast when you change a petition’s status." checked={settings.notifyStatus} onChange={(v) => set('notifyStatus', v)} />
           <Toggle label="Critical petition alerts" hint="Highlight open critical petitions in the sidebar." checked={settings.notifyCritical} onChange={(v) => set('notifyCritical', v)} />
           <Toggle label="Duplicate detection notices" hint="Show the ‘may describe the same incident’ banner on petitions." checked={settings.notifyDuplicates} onChange={(v) => set('notifyDuplicates', v)} />
         </Panel>
 
-        <Panel title="Dashboard preferences" icon={<LayoutDashboard className="size-4 text-cyan" />} bodyClass="px-5 py-2 divide-y divide-line">
+        <Panel title="Dashboard preferences" icon={<LayoutDashboard className="size-4 text-fg" />} bodyClass="px-5 py-2 divide-y divide-line">
           <Row label="Default date range"><Segmented label="Default date range" value={settings.defaultRange} onChange={(v) => set('defaultRange', v)} options={[{ value: 7, label: '7 days' }, { value: 30, label: '30 days' }, { value: 90, label: '90 days' }]} /></Row>
           <Row label="Table density"><Segmented label="Table density" value={settings.density} onChange={(v) => set('density', v)} options={[{ value: 'comfortable', label: 'Comfortable' }, { value: 'compact', label: 'Compact' }]} /></Row>
         </Panel>
 
-        <Panel title="Theme" icon={<Palette className="size-4 text-cyan" />} bodyClass="px-5 py-2 divide-y divide-line">
+        <Panel title="Theme" icon={<Palette className="size-4 text-fg" />} bodyClass="px-5 py-2 divide-y divide-line">
           <Row label="Appearance">
             <div className="flex flex-wrap gap-2">
-              {([['auto', 'Auto', SunMoon, 'Black and red'], ['light', 'Light', Sun, ''], ['dark', 'Dark', Moon, '']] as const).map(([v, l, Icon, hint]) => (
+              {([['auto', 'Auto', SunMoon, 'Poster white'], ['light', 'Light', Sun, ''], ['dark', 'Dark', Moon, '']] as const).map(([v, l, Icon, hint]) => (
                 <button key={v} onClick={() => set('theme', v, 'Theme updated')} aria-pressed={settings.theme === v} title={hint}
                   className={clsx('flex items-center gap-2 rounded-xl border px-3 py-2 text-sm', settings.theme === v ? 'border-cyan/60 bg-cyan/10' : 'border-line-2 text-muted hover:text-fg')}><Icon className="size-4" />{l}</button>
               ))}
             </div>
           </Row>
-          <p className="py-2 text-xs text-dim">Two themes: Dark (black and dark red) and Light (white and dark red). Auto uses Dark.</p>
+          <p className="py-2 text-xs text-dim">Two themes: Light (blue-black ink on white poster stock) and Dark (white on blue-black). Auto uses Light.</p>
           <Row label="Map style"><Segmented label="Map style" value={settings.mapStyle} onChange={(v) => set('mapStyle', v, 'Map style updated')} options={[{ value: 'streets', label: 'Streets' }, { value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }, { value: 'auto', label: 'Default' }]} /></Row>
         </Panel>
 
-        <Panel title="Language" icon={<Languages className="size-4 text-cyan" />} subtitle="Interface language. Complaint text is always shown as the citizen wrote it.">
+        <Panel title="Language" icon={<Languages className="size-4 text-fg" />} subtitle="Interface language. Complaint text is always shown as the citizen wrote it.">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {LANGUAGES.map((l) => (
               <button key={l.code} onClick={() => { void setLanguage(l.code); toast('success', l.native) }} aria-pressed={i18n.language === l.code}
                 className={clsx('rounded-xl border px-3 py-2 text-left text-sm', i18n.language === l.code ? 'border-cyan/60 bg-cyan/10' : 'border-line-2 hover:border-cyan/40')}>
                 <span className="block font-medium" lang={l.code}>{l.native}</span>
-                <span className="text-[11px] text-dim">{l.english}{l.coverage === 'partial' ? ' · partial' : ''}</span>
+                <span className="text-[12px] text-dim">{l.english}{l.coverage === 'partial' ? ', partial' : ''}</span>
               </button>
             ))}
           </div>
           <p className="mt-3 text-xs text-dim">Tamil and Hindi cover the full citizen portal; other languages cover navigation, actions, form steps and statuses, with English for the rest. Translations are drafts and should be reviewed by native speakers.</p>
         </Panel>
 
-        <Panel title="Accessibility" icon={<Accessibility className="size-4 text-cyan" />} bodyClass="px-5 py-2 divide-y divide-line">
+        <Panel title="Accessibility" icon={<Accessibility className="size-4 text-fg" />} bodyClass="px-5 py-2 divide-y divide-line">
           <Row label="Text size"><Segmented label="Text size" value={settings.fontScale} onChange={(v) => set('fontScale', v)} options={[{ value: 100, label: 'Default' }, { value: 112, label: 'Large' }, { value: 125, label: 'Larger' }]} /></Row>
           <Toggle label="High contrast" hint="Stronger text and borders." checked={settings.highContrast} onChange={(v) => set('highContrast', v)} />
           <Toggle label="Underline links" hint="Makes links easier to spot." checked={settings.underlineLinks} onChange={(v) => set('underlineLinks', v)} />
           <Toggle label="Reduce motion" hint="Turn off animations and transitions." checked={settings.reduceMotion} onChange={(v) => set('reduceMotion', v)} />
         </Panel>
 
-        <Panel title="Department preferences" icon={<Building2 className="size-4 text-cyan" />} subtitle="Your departments pre-filter the dashboard and enable the ‘My departments’ filter on Petitions.">
+        <Panel title="Department preferences" icon={<Building2 className="size-4 text-fg" />} subtitle="Your departments pre-filter the dashboard and enable the ‘My departments’ filter on Petitions.">
           <div className="flex flex-wrap gap-2">
             {DEPARTMENTS.map((d) => {
               const on = settings.myDepartments.includes(d)
               const m = DEPT_META[d]
               return (
                 <button key={d} aria-pressed={on} onClick={() => set('myDepartments', on ? settings.myDepartments.filter((x) => x !== d) : [...settings.myDepartments, d], 'Departments updated')}
-                  className={clsx('inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm', on ? 'border-transparent text-white' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}>
+                  className={clsx('inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm', on ? 'border-transparent text-bg' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}>
                   <m.icon className="size-4" />{d}
                 </button>
               )
@@ -162,7 +162,7 @@ export default function SettingsPage() {
           <p className="mt-3 text-xs text-dim">{settings.myDepartments.length ? `${settings.myDepartments.length} selected.` : 'None selected: you see all departments.'}</p>
         </Panel>
 
-        <Panel title="About CivicPulse AI" icon={<Info className="size-4 text-cyan" />}>
+        <Panel title="About CivicPulse AI" icon={<Info className="size-4 text-fg" />}>
           <p className="text-sm leading-relaxed text-muted">CivicPulse AI is a petition triage engine for citizen grievances (HackNorth: Polar Edition, Track 1, PS 1.3). It classifies petitions into six departments, assigns and explains urgency, writes one-line summaries and detects duplicates, with every decision left to officials.</p>
           <dl className="mt-4 grid grid-cols-[130px_1fr] gap-y-2 text-sm">
             <dt className="text-dim">Data mode</dt><dd>{DATA_MODE === 'mock' ? 'Demo (synthetic data)' : 'Live API'}</dd>

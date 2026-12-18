@@ -165,7 +165,7 @@ const t = {
     "footerOfficials": "কর্মকর্তা",
     "footerContact": "যোগাযোগ",
     "footerContactText": "অভিযোগ সেল হেল্পলাইন (ডেমো): 1800-000-0000",
-    "footerBuilt": "টিম CODENOVA নির্মিত · HackNorth: Polar Edition · Track 1, PS 1.3",
+    "footerBuilt": "টিম CODENOVA নির্মিত, HackNorth: Polar Edition, Track 1, PS 1.3",
     "footerDemo": "কৃত্রিম ডেমো ডেটায় চলছে।",
     "footerLive": "CivicPulse ব্যাকএন্ডের সঙ্গে সংযুক্ত।"
   },
@@ -203,7 +203,7 @@ const t = {
     "evidenceHint": "ছবি কর্মীদের সমস্যা বুঝতে সাহায্য করে। এগুলো স্বয়ংক্রিয়ভাবে বিশ্লেষণ করা হয় না।",
     "dropHere": "ছবি এখানে টেনে আনুন, অথবা",
     "browse": "ব্রাউজ করুন",
-    "photosRule": "JPG, PNG, WebP বা HEIC · সর্বোচ্চ {{max}}টি ছবি · প্রতিটি {{size}} MB (বড় ছবি স্বয়ংক্রিয়ভাবে ছোট করা হয়)",
+    "photosRule": "JPG, PNG, WebP বা HEIC, সর্বোচ্চ {{max}}টি ছবি, প্রতিটি {{size}} MB (বড় ছবি স্বয়ংক্রিয়ভাবে ছোট করা হয়)",
     "choosePhotos": "ছবি বেছে নিন",
     "takePhoto": "ছবি তুলুন",
     "preparing": "ছবি প্রস্তুত হচ্ছে…",

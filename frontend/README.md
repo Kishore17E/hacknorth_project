@@ -7,6 +7,32 @@ React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · i18next · 
 
 ---
 
+## Design system (Grid)
+
+The interface uses **Grid**, a Swiss poster style:
+
+- **Paper and ink:** a white poster sheet with blue-black ink.
+- **Type:** Radio Canada Big for headings, Radio Canada for body text.
+- **Colour:** two flat colours with separate jobs. Ultramarine fills large fields. Swiss red marks the one chosen or current thing and Critical urgency.
+- **Surfaces:** square corners, no shadows, no boxed cards. The navigation is a solid blue-black bar.
+
+The files:
+
+- The tokens are in `src/styles/tokens.css`, and the base rules are in `src/styles/base.css`.
+- `src/index.css` maps the app's colour names onto those tokens. Its first lines record the design decisions.
+
+The home page, from top to bottom:
+
+1. The headline runs across an ultramarine field and changes colour where it crosses it. The field holds the total number of petitions.
+2. A line of the 11 languages.
+3. The route one real demo petition took (Report, Triage, Connect, Decide), with its current stop in red.
+4. The six departments as large type. Click one to see its received, open and resolved counts.
+5. The full-width city map and the recent reports.
+6. A red field for tracking a petition by reference.
+7. The FAQ and the closing call to action.
+
+No invented quotes or testimonials are shown.
+
 ## 1. Install and run (Windows PowerShell)
 
 ```powershell

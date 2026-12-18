@@ -74,16 +74,16 @@ export default function EvidenceCentre() {
           ))}
         </div>
         <div className="panel p-4">
-          <p className="flex items-center gap-2 text-sm font-semibold"><UploadCloud className="size-4 text-cyan" /> Attach evidence to a petition</p>
+          <p className="flex items-center gap-2 text-sm font-semibold"><UploadCloud className="size-4 text-fg" /> Attach evidence to a petition</p>
           <div className="mt-3 flex gap-2">
             <select aria-label="Petition" className="field h-9 py-0 text-xs" value={target} onChange={(e) => setTarget(e.target.value)}>
               <option value="">Choose an open petition…</option>
-              {openPetitions.map((p) => <option key={p.reference_code} value={p.reference_code}>{p.reference_code} · {p.summary.slice(0, 40)}</option>)}
+              {openPetitions.map((p) => <option key={p.reference_code} value={p.reference_code}>{p.reference_code}, {p.summary.slice(0, 40)}</option>)}
             </select>
             <button onClick={() => file.current?.click()} disabled={!target || progress != null} className="btn btn-primary btn-sm shrink-0">{progress != null ? <Loader2 className="size-3.5 animate-spin" /> : <ImagePlus className="size-3.5" />}Upload</button>
             <input ref={file} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(e) => { if (e.target.files) void upload([...e.target.files]); e.target.value = '' }} />
           </div>
-          {progress != null && <div className="mt-2 h-1.5 rounded-full bg-tint/10" role="progressbar" aria-valuenow={progress}><div className="h-full rounded-full bg-cyan transition-all" style={{ width: `${progress}%` }} /></div>}
+          {progress != null && <div className="mt-2 h-1.5 rounded-full bg-tint/10" role="progressbar" aria-valuenow={progress}><div className="h-full rounded-full bg-cyan transition-colors" style={{ width: `${progress}%` }} /></div>}
           {failed && <p className="mt-2 text-xs text-crit">Upload failed. <button onClick={() => upload(failed)} className="underline">Retry</button></p>}
         </div>
       </div>
@@ -107,12 +107,12 @@ export default function EvidenceCentre() {
             const m = officialDepartment(p) ? DEPT_META[officialDepartment(p)!] : null
             return (
               <button key={e.id} onClick={() => setOpen(i)} className={clsx('group relative overflow-hidden rounded-2xl text-left ring-1 ring-line focus-visible:ring-2 focus-visible:ring-cyan', i % 9 === 0 && 'md:col-span-2 md:row-span-2')} aria-label={`Open evidence for ${p.reference_code}`}>
-                <img src={e.thumb_url ?? e.url} alt={e.file_name} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-3 text-white">
-                  <div className="flex items-center gap-1.5 text-[11px]">{m && <span className="size-2 rounded-full" style={{ background: m.color }} />}<span className="font-mono">{p.reference_code}</span>{e.illustrative && <span className="ml-auto rounded bg-yellow-400/20 px-1 text-[9px] text-yellow-300">ILLUSTRATIVE</span>}{e.local_only && <span className="ml-auto rounded bg-sky-500/70 px-1 text-[9px]">LOCAL</span>}</div>
+                <img src={e.thumb_url ?? e.url} alt={e.file_name} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-500" />
+                <div className="absolute inset-0" />
+                <div className="absolute inset-x-0 bottom-0 p-3 text-on-scrim">
+                  <div className="flex items-center gap-1.5 text-[12px]">{m && <span className="size-2 rounded-full" style={{ background: m.color }} />}<span className="font-mono">{p.reference_code}</span>{e.illustrative && <span className="ml-auto rounded bg-yellow-400/20 px-1 text-[12px] text-yellow-300">ILLUSTRATIVE</span>}{e.local_only && <span className="ml-auto rounded bg-sky-500/70 px-1 text-[12px]">LOCAL</span>}</div>
                   <p className={clsx('mt-1 leading-snug font-medium', i % 9 === 0 ? 'text-base' : 'line-clamp-1 text-xs')}>{p.summary}</p>
-                  <p className="mt-0.5 flex items-center gap-1 text-[10px] text-white/70"><MapPin className="size-2.5" />{p.location_name?.split(',')[0]} · {fmtDate(e.uploaded_at)}</p>
+                  <p className="mt-0.5 flex items-center gap-1 text-[12px] text-on-scrim/70"><MapPin className="size-2.5" />{p.location_name?.split(',')[0]}, {fmtDate(e.uploaded_at)}</p>
                 </div>
                 <span className="absolute top-2 right-2 opacity-0 transition-opacity group-hover:opacity-100"><StatusBadge status={p.status} /></span>
               </button>

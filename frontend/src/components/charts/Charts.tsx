@@ -3,7 +3,7 @@ import type { Department, Status, Urgency } from '../../types/petition'
 import { DEPT_META, STATUS_META, URGENCY_META } from '../../utils/meta'
 import { AXIS, ChartTooltip, GRID } from './ChartKit'
 
-const legendStyle = { fontSize: 12, color: '#92A4B8' }
+const legendStyle = { fontSize: 13, color: 'var(--cp-dim)' }
 const SHORT: Record<string, string> = { Electricity: 'Elec.', Sanitation: 'Sanit.' }
 const shortDept = (v: string) => SHORT[v] ?? v
 
@@ -17,9 +17,9 @@ export function DepartmentBars({ data, onSelect, height = 260, grouped }: { data
           <YAxis {...AXIS} allowDecimals={false} />
           <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
           <Legend wrapperStyle={legendStyle} iconType="circle" iconSize={8} />
-          <Bar isAnimationActive={false} dataKey="total" name="Total" fill="#8C8C8C" radius={[5, 5, 0, 0]} maxBarSize={22} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { department: Department }).department)} />
-          <Bar isAnimationActive={false} dataKey="resolved" name="Resolved" fill="#16A34A" radius={[5, 5, 0, 0]} maxBarSize={22} />
-          <Bar isAnimationActive={false} dataKey="open" name="Open" fill="#C8102E" radius={[5, 5, 0, 0]} maxBarSize={22} />
+          <Bar isAnimationActive={false} dataKey="total" name="Total" fill="var(--cp-line-2)" radius={[5, 5, 0, 0]} maxBarSize={22} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { department: Department }).department)} />
+          <Bar isAnimationActive={false} dataKey="resolved" name="Resolved" fill="var(--cp-ok)" radius={[5, 5, 0, 0]} maxBarSize={22} />
+          <Bar isAnimationActive={false} dataKey="open" name="Open" fill="var(--cp-fg)" radius={[5, 5, 0, 0]} maxBarSize={22} />
         </BarChart>
       </ResponsiveContainer>
     )
@@ -33,7 +33,7 @@ export function DepartmentBars({ data, onSelect, height = 260, grouped }: { data
         <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
         <Bar isAnimationActive={false} dataKey="total" name="Petitions" radius={[6, 6, 0, 0]} maxBarSize={44} cursor={onSelect ? 'pointer' : undefined}
           onClick={(d: unknown) => onSelect?.((d as { department: Department }).department)}>
-          {data.map((d) => <Cell key={d.department} fill={DEPT_META[d.department].color} fillOpacity={0.85} />)}
+          {data.map((d) => <Cell key={d.department} fill={DEPT_META[d.department].color} fillOpacity={1} />)}
         </Bar>
       </BarChart>
     </ResponsiveContainer>
@@ -55,7 +55,7 @@ export function UrgencyDonut({ data, onSelect, height = 220 }: { data: { urgency
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
-          <div><p className="font-display text-2xl font-semibold tabular-nums">{total}</p><p className="text-[11px] text-dim">petitions</p></div>
+          <div><p className="font-display text-2xl font-semibold tabular-nums">{total}</p><p className="text-[12px] text-dim">petitions</p></div>
         </div>
       </div>
       <ul className="w-full space-y-2.5 text-sm">
@@ -79,16 +79,16 @@ export function TrendArea({ data, height = 260 }: { data: { label: string; submi
     <ResponsiveContainer width="100%" height={height}>
       <AreaChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
         <defs>
-          <linearGradient id="g-sub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C8102E" stopOpacity={0.35} /><stop offset="1" stopColor="#C8102E" stopOpacity={0} /></linearGradient>
-          <linearGradient id="g-res" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#16A34A" stopOpacity={0.22} /><stop offset="1" stopColor="#16A34A" stopOpacity={0} /></linearGradient>
+          <linearGradient id="g-sub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--cp-fg)" stopOpacity={0.12} /><stop offset="1" stopColor="var(--cp-fg)" stopOpacity={0} /></linearGradient>
+          <linearGradient id="g-res" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--cp-ok)" stopOpacity={0.16} /><stop offset="1" stopColor="var(--cp-ok)" stopOpacity={0} /></linearGradient>
         </defs>
         <CartesianGrid {...GRID} />
         <XAxis dataKey="label" {...AXIS} minTickGap={24} />
         <YAxis {...AXIS} allowDecimals={false} />
         <Tooltip content={<ChartTooltip />} />
         <Legend wrapperStyle={legendStyle} iconType="circle" iconSize={8} />
-        <Area isAnimationActive={false} type="monotone" dataKey="submitted" name="Submitted" stroke="#C8102E" strokeWidth={2} fill="url(#g-sub)" />
-        <Area isAnimationActive={false} type="monotone" dataKey="resolved" name="Resolved" stroke="#16A34A" strokeWidth={2} fill="url(#g-res)" />
+        <Area isAnimationActive={false} type="monotone" dataKey="submitted" name="Submitted" stroke="var(--cp-fg)" strokeWidth={2} fill="url(#g-sub)" />
+        <Area isAnimationActive={false} type="monotone" dataKey="resolved" name="Resolved" stroke="var(--cp-ok)" strokeWidth={2} fill="url(#g-res)" />
       </AreaChart>
     </ResponsiveContainer>
   )
@@ -100,7 +100,7 @@ export function StatusBars({ data, onSelect, height = 220 }: { data: { status: S
       <BarChart data={data} layout="vertical" margin={{ top: 4, right: 16, left: 8, bottom: 0 }}>
         <CartesianGrid {...GRID} horizontal={false} vertical />
         <XAxis type="number" {...AXIS} allowDecimals={false} />
-        <YAxis type="category" dataKey="status" {...AXIS} width={92} tick={{ fill: '#92A4B8', fontSize: 12 }} />
+        <YAxis type="category" dataKey="status" {...AXIS} width={92} tick={{ fill: 'var(--cp-dim)', fontSize: 12 }} />
         <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
         <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={[0, 6, 6, 0]} barSize={16} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { status: Status }).status)}>
           {data.map((d) => <Cell key={d.status} fill={STATUS_META[d.status].color} />)}

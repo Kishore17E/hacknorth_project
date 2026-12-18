@@ -165,7 +165,7 @@ const t = {
     "footerOfficials": "افسران",
     "footerContact": "رابطہ",
     "footerContactText": "شکایت سیل ہیلپ لائن (ڈیمو): 1800-000-0000",
-    "footerBuilt": "ٹیم CODENOVA کی تیار کردہ · HackNorth: Polar Edition · Track 1, PS 1.3",
+    "footerBuilt": "ٹیم CODENOVA کی تیار کردہ, HackNorth: Polar Edition, Track 1, PS 1.3",
     "footerDemo": "مصنوعی ڈیمو ڈیٹا پر چل رہا ہے۔",
     "footerLive": "CivicPulse بیک اینڈ سے منسلک۔"
   },
@@ -203,7 +203,7 @@ const t = {
     "evidenceHint": "تصاویر عملے کو مسئلہ سمجھنے میں مدد دیتی ہیں۔ ان کا خودکار تجزیہ نہیں ہوتا۔",
     "dropHere": "تصاویر یہاں گھسیٹیں، یا",
     "browse": "براؤز کریں",
-    "photosRule": "JPG، PNG، WebP یا HEIC · زیادہ سے زیادہ {{max}} تصاویر · ہر ایک {{size}} MB (بڑی تصاویر خودکار طور پر چھوٹی ہو جاتی ہیں)",
+    "photosRule": "JPG، PNG، WebP یا HEIC, زیادہ سے زیادہ {{max}} تصاویر, ہر ایک {{size}} MB (بڑی تصاویر خودکار طور پر چھوٹی ہو جاتی ہیں)",
     "choosePhotos": "تصاویر منتخب کریں",
     "takePhoto": "تصویر لیں",
     "preparing": "تصاویر تیار ہو رہی ہیں…",

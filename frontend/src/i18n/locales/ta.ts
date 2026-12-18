@@ -165,7 +165,7 @@ const t = {
     "footerOfficials": "அலுவலர்கள்",
     "footerContact": "தொடர்புக்கு",
     "footerContactText": "குறைதீர் உதவி எண் (டெமோ): 1800-000-0000",
-    "footerBuilt": "உருவாக்கியது: அணி CODENOVA · HackNorth: Polar Edition · Track 1, PS 1.3",
+    "footerBuilt": "உருவாக்கியது: அணி CODENOVA, HackNorth: Polar Edition, Track 1, PS 1.3",
     "footerDemo": "செயற்கை டெமோ தரவில் இயங்குகிறது.",
     "footerLive": "CivicPulse பின்தளத்துடன் இணைக்கப்பட்டுள்ளது."
   },
@@ -203,7 +203,7 @@ const t = {
     "evidenceHint": "புகைப்படங்கள் பிரச்சினையைப் புரிந்துகொள்ள உதவும். அவை தானாகப் பகுப்பாய்வு செய்யப்படுவதில்லை.",
     "dropHere": "புகைப்படங்களை இங்கே இழுத்து விடுங்கள், அல்லது",
     "browse": "தேர்ந்தெடுங்கள்",
-    "photosRule": "JPG, PNG, WebP அல்லது HEIC · அதிகபட்சம் {{max}} புகைப்படங்கள் · ஒவ்வொன்றும் {{size}} MB (பெரிய புகைப்படங்கள் தானாகச் சிறிதாக்கப்படும்)",
+    "photosRule": "JPG, PNG, WebP அல்லது HEIC, அதிகபட்சம் {{max}} புகைப்படங்கள், ஒவ்வொன்றும் {{size}} MB (பெரிய புகைப்படங்கள் தானாகச் சிறிதாக்கப்படும்)",
     "choosePhotos": "புகைப்படங்களைத் தேர்ந்தெடு",
     "takePhoto": "புகைப்படம் எடு",
     "preparing": "புகைப்படங்கள் தயாராகின்றன…",

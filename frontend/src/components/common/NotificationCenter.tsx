@@ -46,14 +46,14 @@ export function NotificationCenter() {
     <div className="relative" ref={ref}>
       <button onClick={() => setOpen((o) => !o)} className="btn btn-ghost btn-sm relative size-9 p-0" aria-label={`${t('nav.notifications')} (${unread.length})`} aria-expanded={open}>
         <Bell className="size-4" />
-        {unread.length > 0 && <span className="absolute -top-1 -right-1 grid min-w-4.5 place-items-center rounded-full bg-crit px-1 text-[10px] font-semibold text-white">{unread.length > 9 ? '9+' : unread.length}</span>}
+        {unread.length > 0 && <span className="absolute -top-1 -right-1 grid min-w-4.5 place-items-center rounded-full bg-crit px-1 text-[12px] font-semibold text-bg">{unread.length > 9 ? '9+' : unread.length}</span>}
       </button>
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="panel-solid absolute right-0 z-[1300] mt-2 w-[min(380px,calc(100vw-2rem))] overflow-hidden shadow-2xl">
+          <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="panel-solid absolute right-0 z-[1300] mt-2 w-[min(380px,calc(100vw-2rem))] overflow-hidden shadow-card">
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
               <p className="text-sm font-semibold">{t('notif.title')}</p>
-              {unread.length > 0 && <button onClick={() => markRead(items.map((n) => n.id))} className="text-xs text-cyan hover:underline">{t('notif.markAll')}</button>}
+              {unread.length > 0 && <button onClick={() => markRead(items.map((n) => n.id))} className="text-xs text-fg hover:underline">{t('notif.markAll')}</button>}
             </div>
             <ul className="max-h-[60vh] divide-y divide-line overflow-auto">
               {items.length ? items.map((n) => {
@@ -66,7 +66,7 @@ export function NotificationCenter() {
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2 text-sm font-medium">{n.title}{isUnread && <span className="size-1.5 rounded-full bg-cyan" />}</span>
                         <span className="block truncate text-xs text-muted">{n.body}</span>
-                        <span className="text-[11px] text-dim">{n.ref} · {timeAgo(n.at)}</span>
+                        <span className="text-[12px] text-dim">{n.ref}, {timeAgo(n.at)}</span>
                       </span>
                     </Link>
                   </li>
