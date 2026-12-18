@@ -116,14 +116,14 @@ export default function SettingsPage() {
         <Panel title="Theme" icon={<Palette className="size-4 text-cyan" />} bodyClass="px-5 py-2 divide-y divide-line">
           <Row label="Appearance">
             <div className="flex flex-wrap gap-2">
-              {([['auto', 'Auto', SunMoon, 'Civic light theme'], ['light', 'Light', Sun, ''], ['dark', 'Dark', Moon, '']] as const).map(([v, l, Icon, hint]) => (
+              {([['auto', 'Auto', SunMoon, 'Black and red'], ['light', 'Light', Sun, ''], ['dark', 'Dark', Moon, '']] as const).map(([v, l, Icon, hint]) => (
                 <button key={v} onClick={() => set('theme', v, 'Theme updated')} aria-pressed={settings.theme === v} title={hint}
                   className={clsx('flex items-center gap-2 rounded-xl border px-3 py-2 text-sm', settings.theme === v ? 'border-cyan/60 bg-cyan/10' : 'border-line-2 text-muted hover:text-fg')}><Icon className="size-4" />{l}</button>
               ))}
             </div>
           </Row>
-          <p className="py-2 text-xs text-dim">Auto uses the light civic theme across the portal and command centre. Choose Dark for a low-light console.</p>
-          <Row label="Map style"><Segmented label="Map style" value={settings.mapStyle} onChange={(v) => set('mapStyle', v, 'Map style updated')} options={[{ value: 'streets', label: 'Streets' }, { value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }, { value: 'auto', label: 'Auto' }]} /></Row>
+          <p className="py-2 text-xs text-dim">Two themes: Dark (black and dark red) and Light (white and dark red). Auto uses Dark.</p>
+          <Row label="Map style"><Segmented label="Map style" value={settings.mapStyle} onChange={(v) => set('mapStyle', v, 'Map style updated')} options={[{ value: 'streets', label: 'Streets' }, { value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }, { value: 'auto', label: 'Default' }]} /></Row>
         </Panel>
 
         <Panel title="Language" icon={<Languages className="size-4 text-cyan" />} subtitle="Interface language. Complaint text is always shown as the citizen wrote it.">

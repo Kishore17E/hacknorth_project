@@ -34,7 +34,7 @@ function compare(a: Petition, b: Petition, key: SortKey) {
 }
 
 export default function Petitions() {
-  const { petitions, loading, error, reload, upsert } = usePetitions()
+  const { petitions, loading, error, reload, upsert, allPetitions } = usePetitions()
   const { settings } = useSettings()
   const { bookmarks, savedViews, saveView, deleteView } = useWorkspace()
   const toast = useToast()
@@ -115,7 +115,7 @@ export default function Petitions() {
     for (const ref of selected) {
       const p = petitions.find((x) => x.reference_code === ref)
       if (!p || p.status === bulkStatus) continue
-      try { const r = await petitionService.review(p, { status: bulkStatus, note: 'Bulk status update' }, settings.name); upsert(r.petition); done++ } catch { /* reported below */ }
+      try { const r = await petitionService.review(p, { status: bulkStatus, note: 'Bulk status update' }, settings.name, allPetitions); upsert(r.petition); r.related?.forEach(upsert); done++ } catch { /* reported below */ }
     }
     setBulkBusy(false)
     toast(done ? 'success' : 'warn', `${done} petition(s) updated`, done < selected.size ? 'Some were skipped (already in that status or failed).' : undefined)
@@ -125,7 +125,7 @@ export default function Petitions() {
 
   return (
     <div>
-      <PageHeader eyebrow="Grievance operations queue" title={`Petition management (${petitions.length})`}
+      <PageHeader eyebrow="Grievance Operations Queue" title={`Petition Management (${petitions.length})`}
         description={<>Search, filter and open any petition to review the AI analysis. {IS_MOCK && <DemoTag className="ml-1 align-middle" />}</>}
         actions={
           <>
@@ -217,7 +217,7 @@ export default function Petitions() {
               </form>
             ))}
             {!savedViews.length && !activeFilters.length && <span className="text-xs text-dim">Apply filters, then save them as a view.</span>}
-            <button onClick={() => { exportPetitionsCsv(filtered); toast('success', `Exported ${filtered.length} petitions`, 'CSV excludes addresses and evidence.') }} disabled={!filtered.length} className="btn btn-ghost btn-sm ml-auto"><Download className="size-3.5" /> Export CSV ({filtered.length})</button>
+            <button onClick={() => { exportPetitionsCsv(filtered); toast('success', `Exported ${filtered.length} petitions`, 'CSV excludes addresses and evidence.') }} disabled={!filtered.length} className="btn btn-ghost btn-sm ml-auto"><Download className="size-3.5" /> Download CSV ({filtered.length})</button>
           </div>
           {get('status') && get('status') !== 'open' && (
             <p className="text-xs text-dim">Showing status <span style={{ color: STATUS_META[get('status') as keyof typeof STATUS_META]?.color }}>{get('status')}</span></p>

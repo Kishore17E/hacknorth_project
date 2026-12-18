@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Accessibility, ArrowRight, BrainCircuit, Camera, ChevronDown, Gauge, GitMerge, Keyboard, Languages, Map as MapIcon, MapPin, Mic, Quote, ScanSearch, Search, Send, ShieldCheck, Sparkles, UserCheck } from 'lucide-react'
 import { useMemo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { TourButton } from '../../components/tour/DemoTour'
 import { Link } from 'react-router-dom'
 import { HeroVisual } from '../../components/landing/HeroVisual'
 import { BaseMap } from '../../components/maps/BaseMap'
@@ -50,7 +51,7 @@ function RecentCard({ p }: { p: Petition }) {
 
 export default function Landing() {
   const { t, i18n } = useTranslation()
-  const { petitions, loading } = usePetitions()
+  const { allPetitions: petitions, loading } = usePetitions()
   const o = useMemo(() => overview(petitions), [petitions])
   const hs = useMemo(() => hotspots(petitions).length, [petitions])
   const stats = [
@@ -71,7 +72,7 @@ export default function Landing() {
       <section className="relative">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_0%,color-mix(in_srgb,var(--cp-accent)_14%,transparent),transparent_70%)]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pt-8 pb-20 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:pt-14 lg:pb-24">
-          <div>
+          <div data-tour="hero">
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="eyebrow inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/5 px-3 py-1">
               <span className="relative flex size-1.5"><span className="absolute size-full animate-ping rounded-full bg-cyan" /><span className="relative size-1.5 rounded-full bg-cyan" /></span>
               {t('landing.eyebrow')}
@@ -83,6 +84,7 @@ export default function Landing() {
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }} className="mt-8 flex flex-wrap gap-3">
               <Link to="/submit" className="btn btn-primary px-5 py-3 text-base"><Send className="size-4" /> {t('landing.ctaReport')}</Link>
               <Link to="/track" className="btn btn-ghost px-5 py-3 text-base"><Search className="size-4" /> {t('landing.ctaTrack')}</Link>
+              <TourButton className="btn btn-quiet px-4 py-3 text-base" label={t('landing.tour')} />
             </motion.div>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.32 }} className="mt-8">
               <p className="mb-2 flex items-center gap-1.5 text-xs text-dim"><Languages className="size-3.5" />{t('common.language')}</p>

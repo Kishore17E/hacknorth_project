@@ -36,19 +36,31 @@ Your `localhost` is not the backend developer’s computer: use their LAN IP (uv
 
 ## 3. What’s implemented
 
-**Foundation:** light, dark and auto themes (auto gives a light citizen portal and a dark command centre) built on design tokens; 11 UI languages; responsive layouts; lazy-loaded pages; error boundary; offline banner; skip links and visible focus states.
+**Foundation:** Light (white + dark red) and Dark (black + dark red) themes built on design tokens; 11 UI languages; responsive layouts; lazy-loaded pages; error boundary; offline banner; skip links and visible focus states.
 
-**Multilingual:** English, Tamil, Hindi, Telugu, Malayalam, Kannada, Bengali, Marathi, Gujarati, Punjabi, Urdu (right-to-left). Language picker in the header, on the landing page and in Settings. The choice persists. Noto fonts load per script. Partial languages show a notice. Citizens submit in any language; staff always see the original text plus a translation **only when the backend/dataset provides one** (otherwise it says “Translation unavailable”).
+**Multilingual:** English, Tamil, Hindi, Telugu, Malayalam, Kannada, Bengali, Marathi, Gujarati, Punjabi, Urdu (right-to-left). Language picker in the header, on the landing page and in Settings. The choice persists. Noto fonts load per script. All 11 languages cover every citizen-facing string (307 keys). Citizens submit in any language; staff always see the original text plus a translation **only when the backend/dataset provides one** (otherwise it says “Translation unavailable”).
 
 **Citizen portal (`/`, `/submit`, `/track`, `/help`):**
 - Landing: hero, live map preview, statistics (labelled demo), how it works, departments, capabilities, recently reported demo issues, illustrative quotes (labelled), FAQ, accessibility and contact.
 - 5-step report: issue type (6 departments + “Not sure”) → describe (title, text, language, browser voice-to-text where supported) → photos (drag and drop, previews, remove/replace, type/size validation, optional video) → location (demo locality search, OpenStreetMap Nominatim search, map pin, browser geolocation, manual coordinates, address, confirmation) → review → submit with upload progress and a success screen.
-- Tracking: summary, department, urgency, location, timeline (Submitted → Under review → Assigned → In progress → Resolved → Closed), latest update, the citizen’s photos in a lightbox.
+- Tracking: location, submitted date, latest update, department and urgency classification reason side by side; timeline (Submitted → Under review → Assigned → In progress → Resolved → Closed); the citizen’s photos in a lightbox.
+- **Citizen feedback:** on a resolved petition the citizen rates the fix (1–5 stars + comment) or clicks “Not fixed: reopen”. Reopened petitions go back to Under review, escalate, and appear first in the Pending queue (“Reopened by citizen” tab).
+- **Drafts:** the petition form autosaves the citizen's unsent text on their own device and offers to restore it (photos are not kept). Cleared on submit.
+- **Public transparency page** (`/transparency`): petitions received, resolution rate, median days to resolve, critical cases fixed on time, citizen satisfaction, per-department cards, trend, top issues and active areas. Aggregates only, no personal data.
+- **Installable app (PWA):** manifest, icons and a service worker (production builds only) that caches the app shell; an “Install app” button appears where the browser supports it.
+- **Guided demo tour:** “Take the 2-minute tour” (landing page, and the ▶ button in the command centre) walks through 10 steps across citizen and officer screens with a highlighted element and caption per step. ← → keys, Esc to exit.
 
-**Design:** civic light theme by default (cream `#f6f5f0`, forest green `#0f4c3a`, amber `#c26d1f`, Space Grotesk headings) with an opt-in green-black dark theme (`#0d1210`, emerald `#34d399`). Both headers carry a Citizen Portal / Gov Command switch; the command centre uses a horizontal tab bar.
+**Design:** two themes with a clear Light/Dark switch in every header: Dark (black `#0a0a0a` with dark red `#c8102e`, default) and Light (white with dark red `#a4161a`). The command centre uses a horizontal tab bar; map tiles default to the OpenStreetMap street map.
+
+**Command centre dashboard (Municipal Triage Overview):** Total Petitions, New Submissions, Critical Priority, Pending / Assigned, Resolved / Closed, Duplicate Linked; Urgent Triage Queue (Critical & High); Department Workload vs Resolved; Resolution Pipeline; Latest Triage Activity; Petition Volume Over Time; Grievance Operations Queue with CSV download.
 
 **Command centre (`/admin/*`, demo sign-in):**
-- Sidebar: Gov command (Command Centre, Emergency, Pending queue, Petitions, History, Departments), Intelligence (Map, Analytics, AI Insights, Evidence Centre), Citizen portal, with live count badges and a data-mode card (Switch).
+- Top tab bar: Command Centre, Emergency, Pending queue, Escalations, Petitions, History, Intelligence Map, AI Insights, Analytics, Departments, Evidence Centre, Weekly brief, Settings, with live count badges.
+- **Why this decision:** on each petition the words that drove the department and urgency are highlighted in the (translated) text, with the confidence bar, the runner-up department and urgency trigger words. Labelled as a browser keyword check (or as the exact demo rules for simulated petitions).
+- **Merge into one incident:** officers confirm that similar petitions describe the same incident and merge them. Members get one lead petition, one team and one status; assigning or changing status on any member updates every open member. Members can be removed. Each citizen keeps their own reference.
+- **Escalation board:** open petitions past the demo target escalate to a supervisor, past 2× to the department head; citizen-reopened petitions also escalate. Supervisors acknowledge from the board.
+- **Department officer view:** profile menu → “View as” any department officer; every page then shows only that department's petitions, with a banner and one-click switch back.
+- **Weekly brief:** one-page printable summary (received/resolved vs last week, open, past target, escalated, department table, critical petitions, hotspots, suggested actions). Print / Save as PDF with print-specific styles.
 - Emergency desk: critical / high / past-SLA / unassigned tabs, triage cards showing the urgency reason, SLA countdown and one-click Accept AI / Assign / Escalate / next-status actions, an emergency map, a department breakdown.
 - Pending queue: resolution status pipeline, stage tabs (Awaiting triage, Under review, Assigned, In progress), sort by urgency or age.
 - History: resolved and closed petitions with time to resolve, expandable lifecycle, resolution notes, per-department averages, CSV.
@@ -75,10 +87,13 @@ Your `localhost` is not the backend developer’s computer: use their LAN IP (uv
 | Status changes | `PATCH /api/petitions/{id}/status` | Works in demo mode |
 | Hotspots / per-petition recommendations | `GET /api/analytics/hotspots`, `GET /api/petitions/{id}/recommendations` | Computed in the browser (labelled) |
 | Authentication and roles | none | Demo sign-in only, clearly labelled |
+| Merge duplicates into an incident | `POST /api/incidents`, `DELETE /api/incidents/{id}/members/{ref}` | Kept for the session, with a warning |
+| Citizen feedback / reopen | `POST /api/petitions/{id}/feedback` | Kept for the session, with a warning |
+| Escalation acknowledgement | `escalation_acknowledged` on `PATCH /api/petitions/{id}/review` | Kept for the session, with a warning |
 | Notifications to citizens (SMS/email) | none | Not implemented |
 
 ## 5. Honest list of unfinished or limited features
-- **Translations are drafts** written for the demo. Tamil and Hindi cover the citizen portal. The other eight languages cover navigation, actions, form steps and statuses, with English for the rest. Command-centre pages are mostly English. A native-speaker review is needed.
+- **Translations are AI-drafted.** All 11 languages cover every citizen-facing string, but they have not been reviewed by native speakers yet. Command-centre pages are mostly English.
 - **Urdu right-to-left** sets `dir="rtl"`, but some layouts use left/right spacing and are not fully mirrored.
 - **No real authentication** or role-based access. The demo sign-in only changes the UI.
 - **Image analysis is not implemented** (by design). Photos are displayed, not analysed.
@@ -87,7 +102,9 @@ Your `localhost` is not the backend developer’s computer: use their LAN IP (uv
 - **Recommendation decisions** (approve/dismiss/reviewed) last only for the session. No backend endpoint exists for them.
 - **Voice input** depends on the browser (works in Chrome/Edge; not Firefox).
 - **Nominatim place search** depends on the public OpenStreetMap service, which is rate-limited.
-- **Demo-mode data resets** on page reload, because the brief rules out using browser storage as a database.
+- **Demo-mode data resets** on page reload, because the brief rules out using browser storage as a database. This includes merges, feedback, reopens and acknowledgements. (Only UI preferences and the citizen's own unsent draft are kept on the device.)
+- **Escalation rules** (past target → supervisor, past 2× → department head) are demo rules, not policy.
+- **The service worker** runs only in production builds (`npm run build && npm run preview`), not in `npm run dev`.
 - **Not tested against a live backend yet.**
 
 ## 6. Project structure

@@ -1,0 +1,19 @@
+{
+  "name": "CivicPulse AI · Citizen petitions",
+  "short_name": "CivicPulse",
+  "description": "Report civic problems in your language, track your petition, and see how the city responds.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#c8102e",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Submit a petition", "url": "/submit", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Track your petition", "url": "/track", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

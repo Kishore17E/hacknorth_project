@@ -1,5 +1,5 @@
-import { ArrowDownWideNarrow, ClipboardList, Hammer, Hourglass, Inbox, Search, UserCheck } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { ArrowDownWideNarrow, ClipboardList, Hammer, Hourglass, Inbox, Search, UserCheck, RotateCcw } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 import { PageHeader } from '../../components/layout/PageHeader'
 import { TriageCard } from '../../components/petitions/TriageCard'
 import { DemoTag } from '../../components/ui/Badges'
@@ -13,12 +13,14 @@ import { DEPARTMENTS, STATUSES, type Status } from '../../types/petition'
 import { officialDepartment, officialUrgency } from '../../utils/analytics'
 import { STATUS_META, URGENCY_META } from '../../utils/meta'
 
-type Tab = 'Submitted' | 'Under Review' | 'Assigned' | 'In Progress'
+type Tab = 'Reopened' | 'Submitted' | 'Under Review' | 'Assigned' | 'In Progress'
 
 export default function PendingQueue() {
   const { petitions, loading, error, reload } = usePetitions()
   const actions = useQuickActions()
-  const [tab, setTab] = useState<Tab>('Submitted')
+  const reopened = useMemo(() => petitions.filter((p) => (p.reopened_count ?? 0) > 0 && p.status !== 'Resolved' && p.status !== 'Closed'), [petitions])
+  const [tab, setTab] = useState<Tab>(() => 'Submitted')
+  useEffect(() => { if (reopened.length && tab === 'Submitted') setTab('Reopened') }, [reopened.length]) // eslint-disable-line react-hooks/exhaustive-deps
   const [sort, setSort] = useState<'oldest' | 'urgent'>('urgent')
   const [dept, setDept] = useState('')
   const [q, setQ] = useState('')
@@ -27,8 +29,8 @@ export default function PendingQueue() {
   const list = useMemo(() => {
     const s = q.trim().toLowerCase()
     return petitions
-      .filter((p) => p.status === tab && (!dept || officialDepartment(p) === dept) && (!s || [p.reference_code, p.summary, p.location_name ?? ''].some((v) => v.toLowerCase().includes(s))))
-      .sort((a, b) => sort === 'oldest' ? a.created_at.localeCompare(b.created_at) : URGENCY_META[officialUrgency(a)].rank - URGENCY_META[officialUrgency(b)].rank || a.created_at.localeCompare(b.created_at))
+      .filter((p) => (tab === 'Reopened' ? (p.reopened_count ?? 0) > 0 && p.status !== 'Resolved' && p.status !== 'Closed' : p.status === tab) && (!dept || officialDepartment(p) === dept) && (!s || [p.reference_code, p.summary, p.location_name ?? ''].some((v) => v.toLowerCase().includes(s))))
+      .sort((a, b) => (b.reopened_count ?? 0) - (a.reopened_count ?? 0) || (sort === 'oldest' ? a.created_at.localeCompare(b.created_at) : URGENCY_META[officialUrgency(a)].rank - URGENCY_META[officialUrgency(b)].rank || a.created_at.localeCompare(b.created_at)))
   }, [petitions, tab, sort, dept, q])
   const total = petitions.length || 1
 
@@ -51,6 +53,7 @@ export default function PendingQueue() {
       </section>
 
       <Tabs label="Queue stages" value={tab} onChange={setTab} tabs={[
+        ...(reopened.length ? [{ id: 'Reopened' as const, label: 'Reopened by citizen', icon: RotateCcw, count: reopened.length, tone: '#DC2626' }] : []),
         { id: 'Submitted', label: 'Awaiting triage', icon: Inbox, count: counts.Submitted, tone: '#92A4B8' },
         { id: 'Under Review', label: 'Under review', icon: ClipboardList, count: counts['Under Review'], tone: '#D08A2C' },
         { id: 'Assigned', label: 'Assigned', icon: UserCheck, count: counts.Assigned, tone: '#A78BFA' },

@@ -9,7 +9,7 @@ import { STATUSES } from '../types/petition'
 
 /** One-click officer actions used on queue cards. Each is a recorded human decision. */
 export function useQuickActions() {
-  const { upsert } = usePetitions()
+  const { upsert, allPetitions } = usePetitions()
   const { settings } = useSettings()
   const toast = useToast()
   const [busy, setBusy] = useState<string | null>(null)
@@ -17,9 +17,9 @@ export function useQuickActions() {
   const run = async (p: Petition, input: ReviewInput, msg: string) => {
     setBusy(p.reference_code)
     try {
-      const r = await petitionService.review(p, input, settings.name)
-      upsert(r.petition)
-      toast(r.persisted ? 'success' : 'warn', msg, r.persisted ? p.reference_code : 'Saved for this session only (backend endpoint missing).')
+      const r = await petitionService.review(p, input, settings.name, allPetitions)
+      upsert(r.petition); r.related?.forEach(upsert)
+      toast(r.persisted ? 'success' : 'warn', msg, r.persisted ? (r.related?.length ? `${p.reference_code} + ${r.related.length} linked petition(s) in ${p.incident_id}` : p.reference_code) : 'Saved for this session only (backend endpoint missing).')
     } catch (e) {
       toast('error', 'Action failed', getErrorMessage(e))
     } finally {
@@ -36,6 +36,7 @@ export function useQuickActions() {
       return run(p, { status: next, note: `Status changed to ${next}` }, `Moved to ${next}`)
     },
     acceptAI: (p: Petition) => run(p, { department: p.department ?? undefined, urgency: p.urgency, status: p.status === 'Submitted' ? 'Under Review' : undefined, note: 'AI suggestion accepted by officer.' }, 'AI suggestion accepted'),
+    acknowledge: (p: Petition) => run(p, { ackEscalation: true, note: 'Escalation acknowledged by supervisor.' }, 'Escalation acknowledged'),
     escalate: (p: Petition) => run(p, { urgency: 'Critical', note: 'Escalated to Critical by officer.' }, 'Escalated to Critical'),
   }
 }

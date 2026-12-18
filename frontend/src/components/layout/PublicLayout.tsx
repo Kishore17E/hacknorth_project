@@ -1,10 +1,11 @@
 import clsx from 'clsx'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FilePlus2, FlaskConical, Home, LayoutDashboard, LifeBuoy, Menu, Search, X } from 'lucide-react'
+import { BarChart3, FilePlus2, FlaskConical, Home, LayoutDashboard, LifeBuoy, Menu, Search, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { IS_MOCK } from '../../services/config'
+import { InstallButton } from '../common/InstallButton'
 import { LanguageSelector, PartialTranslationNotice } from '../common/LanguageSelector'
 import { OfflineBanner } from '../common/OfflineBanner'
 import { ThemeToggle } from '../common/ThemeToggle'
@@ -19,6 +20,7 @@ export function PublicLayout() {
     { to: '/', label: t('nav.home'), end: true, icon: Home },
     { to: '/submit', label: t('nav.report'), icon: FilePlus2 },
     { to: '/track', label: t('nav.track'), icon: Search },
+    { to: '/transparency', label: t('nav.transparency'), icon: BarChart3 },
     { to: '/help', label: t('nav.help'), icon: LifeBuoy },
   ]
   useEffect(() => {
@@ -46,7 +48,7 @@ export function PublicLayout() {
       )}
       <header className={clsx('sticky top-0 z-[1000] border-b transition-colors', scrolled ? 'border-line bg-card/95 backdrop-blur-xl' : 'border-transparent bg-card/70')}>
         <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-3 px-4 sm:px-6">
-          <Link to="/" aria-label={t('common.appName')} className="shrink-0"><Logo tagline /></Link>
+          <Link to="/" aria-label={t('common.appName')} className="shrink-0"><span className="sm:hidden"><Logo /></span><span className="hidden sm:block"><Logo tagline /></span></Link>
           <div className="ml-2 hidden shrink-0 items-center rounded-xl border border-line bg-bg-2 p-1 text-xs font-medium xl:inline-flex">
             <span className="rounded-lg bg-card px-2.5 py-1 font-semibold text-fg shadow-sm">{t('nav.citizenPortal')}</span>
             <Link to="/admin" className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-dim transition hover:text-fg"><LayoutDashboard className="size-3.5" />Gov Command</Link>
@@ -59,7 +61,9 @@ export function PublicLayout() {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-2 lg:ml-0">
-            <LanguageSelector />
+            <InstallButton className="btn btn-ghost btn-sm hidden sm:inline-flex" />
+            <span className="hidden sm:block"><LanguageSelector /></span>
+            <span className="sm:hidden"><LanguageSelector compact /></span>
             <ThemeToggle />
             <Link to="/admin" className="btn btn-primary btn-sm hidden whitespace-nowrap sm:inline-flex xl:hidden">Gov Command</Link>
             <button className="btn btn-quiet p-2 lg:hidden" onClick={() => setOpen((o) => !o)} aria-label={t('common.menu')} aria-expanded={open}>
@@ -100,6 +104,7 @@ export function PublicLayout() {
             <ul className="space-y-2 text-muted">
               <li><Link className="hover:text-fg" to="/submit">{t('nav.report')}</Link></li>
               <li><Link className="hover:text-fg" to="/track">{t('nav.track')}</Link></li>
+              <li><Link className="hover:text-fg" to="/transparency">{t('nav.transparency')}</Link></li>
               <li><Link className="hover:text-fg" to="/help">{t('nav.help')}</Link></li>
             </ul>
           </div>

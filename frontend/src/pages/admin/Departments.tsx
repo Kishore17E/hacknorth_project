@@ -24,7 +24,7 @@ import { DEPT_META, URGENCY_META } from '../../utils/meta'
 import { DEMO_SLA_HOURS, fmtRemaining, slaInfo } from '../../utils/sla'
 
 function QuickAssign({ p, dept }: { p: Petition; dept: Department }) {
-  const { upsert } = usePetitions()
+  const { upsert, allPetitions } = usePetitions()
   const { settings } = useSettings()
   const toast = useToast()
   const [busy, setBusy] = useState(false)
@@ -32,8 +32,8 @@ function QuickAssign({ p, dept }: { p: Petition; dept: Department }) {
     if (!team) return
     setBusy(true)
     try {
-      const r = await petitionService.review(p, { assignee: team, status: ['Submitted', 'Under Review'].includes(p.status) ? 'Assigned' : undefined, note: `Assigned to ${team}` }, settings.name)
-      upsert(r.petition)
+      const r = await petitionService.review(p, { assignee: team, status: ['Submitted', 'Under Review'].includes(p.status) ? 'Assigned' : undefined, note: `Assigned to ${team}` }, settings.name, allPetitions)
+      upsert(r.petition); r.related?.forEach(upsert)
       toast(r.persisted ? 'success' : 'warn', `Assigned to ${team}`, r.persisted ? p.reference_code : 'Saved for this session only.')
     } catch (e) {
       toast('error', 'Could not assign', getErrorMessage(e))

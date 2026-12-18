@@ -124,7 +124,7 @@ export default function IntelligenceMap() {
 
   return (
     <div>
-      <PageHeader eyebrow="Geographic intelligence" title="Intelligence Map"
+      <PageHeader eyebrow="Intelligence Map" title="Interactive City Hotspot Map"
         description={<>Clusters, density and repeat hotspots across the city. {IS_MOCK && <DemoTag label="Synthetic locations" className="ml-1 align-middle" />}</>}
         actions={<><button onClick={() => setShowFilters((s) => !s)} aria-expanded={showFilters} className="btn btn-ghost btn-sm"><SlidersHorizontal className="size-3.5" /> Filters{nFilters > 0 && ` (${nFilters})`}</button><Segmented label="View" value={view} onChange={setView} options={[{ value: 'map', label: 'Map' }, { value: 'list', label: 'List' }]} /></>} />
 
@@ -203,7 +203,7 @@ export default function IntelligenceMap() {
             </div>
           </div>
 
-          <aside className="panel flex h-[calc(100vh-260px)] min-h-[520px] flex-col overflow-hidden">
+          <aside data-tour="hotspots" className="panel flex h-[calc(100vh-260px)] min-h-[520px] flex-col overflow-hidden">
             {sel ? <PetitionPanel p={sel} onClose={() => setSelected(null)} /> : cluster ? (
               <div className="flex h-full flex-col">
                 <div className="flex items-center justify-between border-b border-line px-4 py-3">
@@ -225,7 +225,7 @@ export default function IntelligenceMap() {
             ) : (
               <div className="flex h-full flex-col overflow-auto">
                 <div className="border-b border-line px-4 py-3">
-                  <h2 className="flex items-center gap-2 text-sm font-semibold"><Flame className="size-4 text-crit" /> Repeat-complaint hotspots</h2>
+                  <h2 className="flex items-center gap-2 text-sm font-semibold"><Flame className="size-4 text-crit" /> Top Hotspot Zones (Demo Clusters)</h2>
                   <p className="mt-0.5 text-[11px] text-dim">3+ related petitions in one locality · {hs?.source === 'backend' ? 'from backend' : 'computed from loaded petitions'}</p>
                 </div>
                 <ul className="divide-y divide-line">

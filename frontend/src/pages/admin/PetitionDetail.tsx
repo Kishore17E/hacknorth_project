@@ -2,11 +2,13 @@ import { ArrowLeft, Bookmark, CalendarDays, Clock, FileText, GitMerge, History a
 import { Tabs } from '../../components/ui/Tabs'
 import { Link as RLink } from 'react-router-dom'
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { EvidencePanel } from '../../components/evidence/EvidencePanel'
 import { BaseMap } from '../../components/maps/BaseMap'
 import { ClusteredMarkers } from '../../components/maps/ClusteredMarkers'
 import { AIAnalysisPanel } from '../../components/petitions/AIAnalysisPanel'
+import { DecisionExplainer } from '../../components/petitions/DecisionExplainer'
+import { IncidentPanel } from '../../components/petitions/IncidentPanel'
 import { DuplicatePanel } from '../../components/petitions/DuplicatePanel'
 import { HumanReviewPanel } from '../../components/petitions/HumanReviewPanel'
 import { RecommendationCard } from '../../components/petitions/RecommendationCard'
@@ -29,7 +31,7 @@ import { fmtDateTime, timeAgo } from '../../utils/format'
 
 export default function PetitionDetail() {
   const { ref = '' } = useParams()
-  const { petitions, upsert } = usePetitions()
+  const { petitions, upsert, allPetitions } = usePetitions()
   const { settings } = useSettings()
   const toast = useToast()
   const confirm = useConfirm()
@@ -42,7 +44,9 @@ export default function PetitionDetail() {
   const [recs, setRecs] = useState<Recommendation[] | null>(null)
   const [saving, setSaving] = useState(false)
   const [busyDup, setBusyDup] = useState<string | null>(null)
-  const [tab, setTab] = useState<'overview' | 'duplicates' | 'evidence' | 'history' | 'location'>('overview')
+  const { search } = useLocation()
+  const [tab, setTab] = useState<'overview' | 'duplicates' | 'evidence' | 'history' | 'location'>(() => (new URLSearchParams(search).get('tab') as 'duplicates') || 'overview')
+  useEffect(() => { const q = new URLSearchParams(search).get('tab'); if (q) setTab(q as 'duplicates') }, [search])
   const { isBookmarked, toggleBookmark, markViewed } = useWorkspace()
   useEffect(() => { if (ref) markViewed(ref) }, [ref, markViewed])
 
@@ -78,9 +82,11 @@ export default function PetitionDetail() {
     if (!p) return
     setSaving(true)
     try {
-      const res = await petitionService.review(p, input, settings.name)
+      const res = await petitionService.review(p, input, settings.name, allPetitions)
       setP(res.petition)
       upsert(res.petition)
+      res.related?.forEach(upsert)
+      if (res.related?.length) toast('info', `Also updated ${res.related.length} linked petition(s)`, `Incident ${p.incident_id}`)
       if (!res.persisted) toast('warn', 'Saved for this session only', 'The backend does not support saving this yet (PATCH /api/petitions/{id}/review). Status changes are saved.')
       else if (settings.notifyStatus || !input.status) toast('success', 'Decision recorded', summary)
     } catch (e) {
@@ -124,6 +130,8 @@ export default function PetitionDetail() {
             <StatusBadge status={p.status} />
             <UrgencyBadge urgency={officialUrgency(p)} />
             <DepartmentBadge department={officialDepartment(p)} />
+            {p.incident_id && <button onClick={() => setTab('duplicates')} className="inline-flex items-center gap-1 rounded-full bg-violet/15 px-2.5 py-0.5 text-xs font-medium text-violet ring-1 ring-violet/40"><GitMerge className="size-3" />{p.incident_id}</button>}
+            {(p.reopened_count ?? 0) > 0 && <span className="rounded-full bg-crit/15 px-2.5 py-0.5 text-xs font-medium text-crit ring-1 ring-crit/40">Reopened by citizen</span>}
             <button onClick={() => { toggleBookmark(p.reference_code); toast('info', isBookmarked(p.reference_code) ? 'Bookmark removed' : 'Bookmarked', p.reference_code) }} aria-pressed={isBookmarked(p.reference_code)} className="btn btn-ghost btn-sm ml-auto">
               <Bookmark className={`size-3.5 ${isBookmarked(p.reference_code) ? 'fill-current text-cyan' : ''}`} />{isBookmarked(p.reference_code) ? 'Bookmarked' : 'Bookmark'}
             </button>
@@ -168,11 +176,13 @@ export default function PetitionDetail() {
               </>
             )}
           </Panel>
+          {p && <DecisionExplainer p={p} />}
           <AIAnalysisPanel p={p} loading={loading} nextAction={recs?.[0] ? { text: recs[0].action, source: recs[0].source === 'backend' ? 'backend recommendation' : `rule: ${recs[0].rule}` } : p ? { text: p.status === 'Submitted' ? 'Review the AI suggestion and confirm the department and urgency.' : p.status === 'Under Review' || !p.assignee ? 'Assign the petition to a field team.' : 'Follow up with the assigned team and update the status.', source: 'workflow default' } : null} />
             </>
           )}
           {tab === 'duplicates' && (
             <>
+          {p && <IncidentPanel p={p} matches={matches} onChanged={setP} />}
           {p && <DuplicatePanel p={p} matches={matches} loading={dupLoading} error={dupError} onRetry={() => loadDuplicates(p)} onDecide={decideDuplicate} busy={busyDup} showBanner={settings.notifyDuplicates} />}
             </>
           )}

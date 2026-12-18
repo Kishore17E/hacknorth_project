@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, CalendarDays, CheckCircle2, Clock, ImageIcon, Loader2, MapPin, MessageSquare, Search } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Building2, CalendarDays, CheckCircle2, Clock, ImageIcon, Loader2, MapPin, MessageSquare, RotateCcw, Search, Star, ThumbsUp } from 'lucide-react'
+import { useToast } from '../../context/ToastContext'
+import { petitionService } from '../../services/petitionService'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -14,11 +16,60 @@ import type { Petition } from '../../types/petition'
 import { isOpen, officialDepartment, officialUrgency } from '../../utils/analytics'
 import { fmtDate, fmtDateTime, timeAgo } from '../../utils/format'
 
+function FeedbackCard({ p, onDone }: { p: Petition; onDone: (p: Petition) => void }) {
+  const { t } = useTranslation()
+  const toast = useToast()
+  const [rating, setRating] = useState<0 | 1 | 2 | 3 | 4 | 5>(0)
+  const [comment, setComment] = useState('')
+  const [busy, setBusy] = useState<null | 'rate' | 'reopen'>(null)
+  const send = async (reopen: boolean) => {
+    setBusy(reopen ? 'reopen' : 'rate')
+    try {
+      const res = await petitionService.feedback(p, (rating || (reopen ? 1 : 5)) as 1 | 2 | 3 | 4 | 5, comment.trim(), reopen)
+      onDone(res.petition)
+      toast(res.persisted ? 'success' : 'warn', reopen ? t('track.fbReopened') : t('track.fbThanks'), res.persisted ? undefined : t('track.fbSessionOnly'))
+    } catch (e) {
+      toast('error', getErrorMessage(e))
+    } finally {
+      setBusy(null)
+    }
+  }
+  if (p.feedback) {
+    return (
+      <div className={`panel p-5 ${p.feedback.reopened ? 'border-crit/30' : 'border-ok/30'}`}>
+        <p className="flex items-center gap-2 text-sm font-semibold">{p.feedback.reopened ? <RotateCcw className="size-4 text-crit" /> : <CheckCircle2 className="size-4 text-ok" />}{p.feedback.reopened ? t('track.fbReopened') : t('track.fbThanks')}</p>
+        <p className="mt-2 flex items-center gap-1 text-sm text-muted">{t('track.fbYour')}: {[1, 2, 3, 4, 5].map((n) => <Star key={n} className={`size-4 ${n <= p.feedback!.rating ? 'fill-current text-gold' : 'text-dim'}`} />)}</p>
+        {p.feedback.comment && <p className="mt-1 text-sm text-muted" dir="auto">“{p.feedback.comment}”</p>}
+      </div>
+    )
+  }
+  return (
+    <div className="panel p-5" data-tour="feedback">
+      <p className="flex items-center gap-2 text-sm font-semibold"><Star className="size-4 text-gold" />{t('track.fbTitle')}</p>
+      <p className="mt-1 text-sm text-muted">{t('track.fbLead')}</p>
+      <p className="label mt-4">{t('track.fbRate')}</p>
+      <div className="flex gap-1" role="radiogroup" aria-label={t('track.fbRate')}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} / 5`} onClick={() => setRating(n as 1)} className="rounded-lg p-1 transition hover:scale-110">
+            <Star className={`size-7 ${n <= rating ? 'fill-current text-gold' : 'text-dim'}`} />
+          </button>
+        ))}
+      </div>
+      <label className="label mt-3" htmlFor="fb">{t('track.fbComment')}</label>
+      <textarea id="fb" rows={2} value={comment} onChange={(e) => setComment(e.target.value)} placeholder={t('track.fbCommentPh')} className="field" dir="auto" />
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" onClick={() => send(false)} disabled={!rating || !!busy} className="btn btn-primary">{busy === 'rate' ? <Loader2 className="size-4 animate-spin" /> : <ThumbsUp className="size-4" />}{t('track.fbSubmit')}</button>
+        <button type="button" onClick={() => send(true)} disabled={!!busy} className="btn btn-danger">{busy === 'reopen' ? <Loader2 className="size-4 animate-spin" /> : <RotateCcw className="size-4" />}{t('track.fbReopen')}</button>
+      </div>
+    </div>
+  )
+}
+
 export default function TrackPetition() {
   const { t } = useTranslation()
   const { ref } = useParams()
   const navigate = useNavigate()
-  const { petitions } = usePetitions()
+  const { allPetitions: petitions, upsert } = usePetitions()
   const [input, setInput] = useState(ref ?? '')
   const [p, setP] = useState<Petition | null>(null)
   const [loading, setLoading] = useState(false)
@@ -83,10 +134,23 @@ export default function TrackPetition() {
                 <UrgencyBadge urgency={officialUrgency(shown)} />
               </div>
               <h2 className="mt-3 text-xl font-semibold" dir="auto">{shown.summary}</h2>
-              <div className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
-                <div><p className="text-xs text-dim">{t('track.department')}</p><div className="mt-1"><DepartmentBadge department={officialDepartment(shown)} /></div></div>
-                <div><p className="text-xs text-dim">{t('track.submitted')}</p><p className="mt-1 flex items-center gap-1.5"><CalendarDays className="size-3.5 text-dim" />{fmtDate(shown.created_at)}</p></div>
-                <div><p className="text-xs text-dim">{t('track.location')}</p><p className="mt-1 flex items-center gap-1.5"><MapPin className="size-3.5 text-dim" />{shown.location_name ?? '—'}</p></div>
+              <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { icon: MapPin, label: t('track.location'), value: shown.location_name ?? '—' },
+                  { icon: CalendarDays, label: t('track.submitted'), value: fmtDate(shown.created_at) },
+                  { icon: MessageSquare, label: t('track.latest'), value: latest ? `${t(`status.${latest.status}`)} · ${timeAgo(latest.at)}` : t('track.received') },
+                  { icon: Building2, label: t('track.department'), value: null },
+                ].map((f) => (
+                  <div key={f.label} className="rounded-xl border border-line bg-bg-2/60 p-3">
+                    <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-dim uppercase"><f.icon className="size-3.5 text-cyan" />{f.label}</p>
+                    {f.value != null ? <p className="mt-1.5 font-medium" dir="auto">{f.value}</p> : <div className="mt-1.5"><DepartmentBadge department={officialDepartment(shown)} /></div>}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-3 rounded-xl border border-crit/25 bg-crit/[0.06] p-4">
+                <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-wide text-dim uppercase"><AlertTriangle className="size-3.5 text-crit" />{t('track.reason')} <UrgencyBadge urgency={officialUrgency(shown)} /></p>
+                <p className="mt-1.5 text-sm" dir="auto">{shown.urgency_reason || 'The urgency was set by the reviewing officer.'}</p>
+                {shown.simulated && <p className="mt-1 text-[11px] text-dim">Demo simulation: keyword rules in the browser, not the CivicPulse AI model.</p>}
               </div>
               <div className="mt-6 overflow-x-auto border-t border-line pt-6"><div className="min-w-[520px]"><StatusTimeline p={shown} orientation="horizontal" /></div></div>
             </div>
@@ -103,6 +167,8 @@ export default function TrackPetition() {
                 ) : <p className="mt-3 text-sm text-muted">{t('track.notResolved')}</p>}
               </div>
             </div>
+
+            {(!isOpen(shown) || shown.feedback) && <FeedbackCard p={shown} onDone={(np) => { setP(np); upsert(np) }} />}
 
             <div className="panel p-5">
               <p className="flex items-center gap-2 text-sm font-semibold"><ImageIcon className="size-4 text-cyan" /> {t('track.evidence')}</p>

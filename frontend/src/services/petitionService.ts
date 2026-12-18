@@ -5,13 +5,15 @@
 import { AxiosError } from 'axios'
 import type { DuplicateMatch, Evidence, NewPetitionInput, Petition, ReviewInput } from '../types/petition'
 import { adaptDuplicates, adaptPetition, adaptPetitionList, toBackendStatus } from './adapters/backendAdapter'
-import { http, IS_MOCK, isMissingEndpoint } from './config'
+import { EndpointUnavailableError, http, IS_MOCK, isMissingEndpoint, optional } from './config'
 import { mockBackend, mockUploadEvidence } from './mockBackend'
 
 export interface ReviewResult {
   petition: Petition
   /** false when the backend has no endpoint for part of this change (kept for this session only) */
   persisted: boolean
+  /** other petitions changed by the same action (members of a merged incident) */
+  related?: Petition[]
 }
 
 const enc = encodeURIComponent
@@ -67,7 +69,21 @@ export const petitionService = {
    * PATCH /api/petitions/{id}/review; if the backend lacks it, the change is applied
    * for this session only and `persisted` is false so the UI can say so.
    */
-  async review(p: Petition, input: ReviewInput, author: string): Promise<ReviewResult> {
+  /**
+   * Officer decision on one petition. When the petition belongs to a merged incident,
+   * team and status changes are applied to every petition in that incident too.
+   */
+  async review(p: Petition, input: ReviewInput, author: string, siblings: Petition[] = []): Promise<ReviewResult> {
+    const res = await this.reviewOne(p, input, author)
+    const shared = input.status || input.assignee
+    const members = p.incident_id && shared ? siblings.filter((x) => x.incident_id === p.incident_id && x.reference_code !== p.reference_code && !['Resolved', 'Closed'].includes(x.status)) : []
+    if (!members.length) return res
+    const sub: ReviewInput = { status: input.status, assignee: input.assignee, note: `${input.note ?? 'Updated'} (via incident ${p.incident_id}, lead ${p.reference_code})` }
+    const related = await Promise.all(members.map((m) => this.reviewOne(m, sub, author)))
+    return { ...res, related: related.map((r) => r.petition), persisted: res.persisted && related.every((r) => r.persisted) }
+  },
+
+  async reviewOne(p: Petition, input: ReviewInput, author: string): Promise<ReviewResult> {
     if (IS_MOCK) return { petition: await mockBackend.review(p.reference_code, input, author), persisted: true }
 
     let current = p
@@ -75,7 +91,7 @@ export const petitionService = {
       const res = await http.patch(`/api/petitions/${enc(String(p.id))}/status`, { status: toBackendStatus(input.status), note: input.note })
       current = { ...adaptPetition(res.data), review: p.review, notes: p.notes }
     }
-    const extra = input.department || input.urgency || input.duplicate || input.assignee || (input.note && !input.status)
+    const extra = input.department || input.urgency || input.duplicate || input.assignee || input.ackEscalation || (input.note && !input.status)
     if (!extra) return { petition: current, persisted: true }
 
     try {
@@ -86,6 +102,7 @@ export const petitionService = {
         duplicate_reference: input.duplicate?.reference_code,
         duplicate_decision: input.duplicate?.decision,
         assignee: input.assignee,
+        escalation_acknowledged: input.ackEscalation || undefined,
         author,
       })
       return { petition: adaptPetition(res.data), persisted: true }
@@ -97,8 +114,57 @@ export const petitionService = {
       if (input.urgency) review.urgency = input.urgency
       if (input.assignee) current = { ...current, assignee: input.assignee }
       if (input.duplicate) review.duplicate_decisions = { ...review.duplicate_decisions, [input.duplicate.reference_code]: input.duplicate.decision }
+      if (input.ackEscalation) { review.escalation_ack_at = now; review.escalation_ack_by = author }
       const notes = input.note ? [...(current.notes ?? []), { text: input.note, at: now, author }] : current.notes
       return { petition: { ...current, review, notes }, persisted: false }
+    }
+  },
+
+  /**
+   * Merge confirmed duplicates into one incident. API mode uses the PROPOSED
+   * POST /api/incidents { lead_reference, member_references }. Without it the link is kept
+   * for this session only.
+   */
+  async mergeIncident(lead: Petition, members: Petition[], author: string): Promise<{ petitions: Petition[]; persisted: boolean }> {
+    if (IS_MOCK) return { petitions: await mockBackend.mergeIncident(lead.reference_code, members.map((m) => m.reference_code), author), persisted: true }
+    try {
+      const res = await optional('POST /api/incidents', () => http.post('/api/incidents', { lead_reference: lead.reference_code, member_references: members.map((m) => m.reference_code), author }))
+      const arr = (Array.isArray(res.data) ? res.data : res.data?.petitions) as unknown[] | undefined
+      if (arr?.length) return { petitions: arr.map((x) => adaptPetition(x as Parameters<typeof adaptPetition>[0])), persisted: true }
+    } catch (e) {
+      if (!(e instanceof EndpointUnavailableError)) throw e
+    }
+    const id = lead.incident_id ?? `INC-${lead.reference_code.replace(/^CP-/, '')}`
+    return {
+      petitions: [lead, ...members].map((p) => ({ ...p, incident_id: id, incident_primary: lead.reference_code, assignee: p === lead ? p.assignee : lead.assignee ?? p.assignee })),
+      persisted: false,
+    }
+  },
+
+  async unlinkIncident(p: Petition, author: string): Promise<{ petition: Petition; persisted: boolean }> {
+    if (IS_MOCK) return { petition: await mockBackend.unlinkIncident(p.reference_code, author), persisted: true }
+    try {
+      const res = await optional('DELETE /api/incidents/{id}/members/{ref}', () => http.delete(`/api/incidents/${enc(String(p.incident_id))}/members/${enc(p.reference_code)}`))
+      return { petition: res.data ? adaptPetition(res.data) : { ...p, incident_id: null, incident_primary: null }, persisted: true }
+    } catch (e) {
+      if (!(e instanceof EndpointUnavailableError)) throw e
+      return { petition: { ...p, incident_id: null, incident_primary: null }, persisted: false }
+    }
+  },
+
+  /** Citizen feedback / reopen. API mode: PROPOSED POST /api/petitions/{id}/feedback. */
+  async feedback(p: Petition, rating: 1 | 2 | 3 | 4 | 5, comment: string, reopen: boolean): Promise<{ petition: Petition; persisted: boolean }> {
+    if (IS_MOCK) return { petition: await mockBackend.feedback(p.reference_code, rating, comment, reopen), persisted: true }
+    try {
+      const res = await optional('POST /api/petitions/{id}/feedback', () => http.post(`/api/petitions/${enc(String(p.id))}/feedback`, { rating, comment: comment || null, reopen }))
+      return { petition: adaptPetition(res.data), persisted: true }
+    } catch (e) {
+      if (!(e instanceof EndpointUnavailableError)) throw e
+      const now = new Date().toISOString()
+      return {
+        petition: { ...p, feedback: { rating, comment: comment || undefined, reopened: reopen, at: now }, ...(reopen ? { status: 'Under Review' as const, reopened_count: (p.reopened_count ?? 0) + 1, timeline: [...(p.timeline ?? []), { status: 'Under Review' as const, at: now, note: 'Reopened by the citizen: issue not fixed.' }] } : {}) },
+        persisted: false,
+      }
     }
   },
 

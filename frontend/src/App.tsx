@@ -5,6 +5,7 @@ import { ThemeApplier } from './components/common/ThemeApplier'
 import { AdminLayout } from './components/layout/AdminLayout'
 import { PublicLayout } from './components/layout/PublicLayout'
 import { Skeleton } from './components/ui/States'
+import { TourProvider } from './components/tour/DemoTour'
 import { ConfirmProvider } from './context/ConfirmContext'
 import { PetitionsProvider } from './context/PetitionsContext'
 import { SettingsProvider } from './context/SettingsContext'
@@ -29,6 +30,9 @@ const Departments = lazy(() => import('./pages/admin/Departments'))
 const Emergency = lazy(() => import('./pages/admin/Emergency'))
 const PendingQueue = lazy(() => import('./pages/admin/PendingQueue'))
 const History = lazy(() => import('./pages/admin/History'))
+const Escalations = lazy(() => import('./pages/admin/Escalations'))
+const WeeklyBrief = lazy(() => import('./pages/admin/WeeklyBrief'))
+const Transparency = lazy(() => import('./pages/public/Transparency'))
 
 const Fallback = () => (
   <div className="mx-auto max-w-6xl space-y-4 p-6">
@@ -48,6 +52,7 @@ export default function App() {
              <WorkspaceProvider>
               <BrowserRouter>
                 <ThemeApplier />
+                <TourProvider>
                 <Routes>
                   <Route element={<PublicLayout />}>
                     <Route index element={<S><Landing /></S>} />
@@ -56,12 +61,15 @@ export default function App() {
                     <Route path="track/:ref" element={<S><TrackPetition /></S>} />
                     <Route path="login" element={<S><DemoLogin /></S>} />
                     <Route path="help" element={<S><HelpCentre /></S>} />
+                    <Route path="transparency" element={<S><Transparency /></S>} />
                     <Route path="*" element={<S><NotFound /></S>} />
                   </Route>
                   <Route path="admin" element={<AdminLayout />}>
                     <Route index element={<S><Dashboard /></S>} />
                     <Route path="emergency" element={<S><Emergency /></S>} />
                     <Route path="pending" element={<S><PendingQueue /></S>} />
+                    <Route path="escalations" element={<S><Escalations /></S>} />
+                    <Route path="brief" element={<S><WeeklyBrief /></S>} />
                     <Route path="history" element={<S><History /></S>} />
                     <Route path="petitions" element={<S><Petitions /></S>} />
                     <Route path="petitions/:ref" element={<S><PetitionDetail /></S>} />
@@ -74,6 +82,7 @@ export default function App() {
                     <Route path="settings" element={<S><SettingsPage /></S>} />
                   </Route>
                 </Routes>
+                </TourProvider>
               </BrowserRouter>
              </WorkspaceProvider>
             </PetitionsProvider>
