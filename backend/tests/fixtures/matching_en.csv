@@ -1,0 +1,121 @@
+incident_id,scenario,locality,text,department
+S86-1,S86,Tulip Gate,Tulip Gate report from residents near the bus stand. I need to report a wallet theft.,Police
+S88-2,S88,West Vale,Illegal parking prevents emergency vehicles from entering. Please check by the old library in West Vale.,Police
+S27-1,S27,Tulip Gate,The pavement is too uneven for walkers. Please check beside the main gate in Tulip Gate.,Roads
+S58-2,S58,West Vale,West Vale report from residents by the old library. Sewage is backing up through bathroom outlets.,Sanitation
+S42-2,S42,West Vale,West Vale report from residents outside the market. Only half the street has electricity.,Electricity
+S44-2,S44,West Vale,Water is collecting inside the electricity box. Please check along the service lane in West Vale.,Electricity
+S72-1,S72,Tulip Gate,Tulip Gate report from residents beside the main gate. We need mosquito fogging beside the open sewer.,Health
+S27-1,S27,Tulip Gate,Tulip Gate report from residents beside the main gate. Raised footpath tiles are tripping pedestrians.,Roads
+S11-2,S11,West Vale,West Vale report from residents beside the main gate. Our water supply stops after only five minutes.,Water
+S75-1,S75,Tulip Gate,Tulip Gate report from residents along the service lane. The hospital transport ambulance is unavailable.,Health
+S56-1,S56,Tulip Gate,Tulip Gate report from residents near the bus stand. Plastic waste has clogged the street drain.,Sanitation
+S73-2,S73,West Vale,The public clinic has no shots for dog bite victims. Please check by the old library in West Vale.,Health
+S27-2,S27,West Vale,Raised footpath tiles are tripping pedestrians. Please check outside the market in West Vale.,Roads
+S45-2,S45,West Vale,West Vale report from residents around the playground. The clinic backup generator cannot start during power cuts.,Electricity
+S56-2,S56,West Vale,West Vale report from residents beside the main gate. The drain is blocked by plastic bags.,Sanitation
+S45-2,S45,West Vale,The standby electricity generator at the clinic has failed. Please check around the playground in West Vale.,Electricity
+S72-1,S72,Tulip Gate,Mosquitoes have multiplied near the drain. Please check beside the main gate in Tulip Gate.,Health
+S73-1,S73,Tulip Gate,The health centre lacks rabies vaccines. Please check outside the market in Tulip Gate.,Health
+S71-2,S71,West Vale,Child health appointments are delayed because the nurse is absent. Please check beside the main gate in West Vale.,Health
+S30-2,S30,West Vale,There is a growing crater in the road outside the hospital. Please check around the playground in West Vale.,Roads
+S72-2,S72,West Vale,We need mosquito fogging beside the open sewer. Please check outside the market in West Vale.,Health
+S26-1,S26,Tulip Gate,Rain has washed away the asphalt. Please check near the bus stand in Tulip Gate.,Roads
+S89-1,S89,Tulip Gate,Vandals broke the windows of the public library. Please check by the old library in Tulip Gate.,Police
+S26-1,S26,Tulip Gate,Tulip Gate report from residents near the bus stand. The road surface peels off under passing buses.,Roads
+S26-2,S26,West Vale,The road surface peels off under passing buses. Please check beside the main gate in West Vale.,Roads
+S57-1,S57,Tulip Gate,The garbage truck leaves half the rubbish behind. Please check beside the main gate in Tulip Gate.,Sanitation
+S57-1,S57,Tulip Gate,Tulip Gate report from residents beside the main gate. Our waste collectors skip the overflowing bins.,Sanitation
+S14-2,S14,West Vale,West Vale report from residents along the service lane. The water bill lists the same meter reading twice.,Water
+S59-2,S59,West Vale,West Vale report from residents along the service lane. The public toilet floor is covered in waste.,Sanitation
+S15-2,S15,West Vale,West Vale report from residents around the playground. The pipe feeding the public drinking fountain is cracked.,Water
+S75-2,S75,West Vale,West Vale report from residents around the playground. Patients cannot get an ambulance to the district hospital.,Health
+S60-2,S60,West Vale,Litter is piling up because nobody sweeps the road. Please check around the playground in West Vale.,Sanitation
+S42-1,S42,Tulip Gate,Tulip Gate report from residents beside the main gate. A power outage affects houses on one side.,Electricity
+S44-1,S44,Tulip Gate,Tulip Gate report from residents by the old library. Water is collecting inside the electricity box.,Electricity
+S26-2,S26,West Vale,West Vale report from residents beside the main gate. Rain has washed away the asphalt.,Roads
+S42-1,S42,Tulip Gate,Only half the street has electricity. Please check beside the main gate in Tulip Gate.,Electricity
+S89-2,S89,West Vale,West Vale report from residents along the service lane. Vandals broke the windows of the public library.,Police
+S13-1,S13,Tulip Gate,The municipal water pump failed yesterday. Please check outside the market in Tulip Gate.,Water
+S75-2,S75,West Vale,The hospital transport ambulance is unavailable. Please check around the playground in West Vale.,Health
+S73-1,S73,Tulip Gate,Tulip Gate report from residents outside the market. The public clinic has no shots for dog bite victims.,Health
+S13-2,S13,West Vale,West Vale report from residents by the old library. The municipal water pump failed yesterday.,Water
+S88-1,S88,Tulip Gate,A parked car blocks the ambulance lane. Please check outside the market in Tulip Gate.,Police
+S15-1,S15,Tulip Gate,The pipe feeding the public drinking fountain is cracked. Please check along the service lane in Tulip Gate.,Water
+S87-1,S87,Tulip Gate,Tulip Gate report from residents beside the main gate. Patients face threats at the hospital entrance.,Police
+S86-2,S86,West Vale,I need to report a wallet theft. Please check beside the main gate in West Vale.,Police
+S45-1,S45,Tulip Gate,The clinic backup generator cannot start during power cuts. Please check along the service lane in Tulip Gate.,Electricity
+S58-1,S58,Tulip Gate,Sewage is backing up through bathroom outlets. Please check outside the market in Tulip Gate.,Sanitation
+S13-2,S13,West Vale,A faulty pump has left the water tank empty. Please check by the old library in West Vale.,Water
+S41-2,S41,West Vale,West Vale report from residents beside the main gate. The transformer outside the school is smoking.,Electricity
+S44-1,S44,Tulip Gate,Rainwater has entered a power cabinet. Please check by the old library in Tulip Gate.,Electricity
+S29-2,S29,West Vale,West Vale report from residents along the service lane. The traffic light facing the market is blank.,Roads
+S71-1,S71,Tulip Gate,The local clinic has no nurse for infant checkups. Please check near the bus stand in Tulip Gate.,Health
+S28-1,S28,Tulip Gate,The bridge deck has a wide crack. Please check outside the market in Tulip Gate.,Roads
+S30-1,S30,Tulip Gate,Tulip Gate report from residents along the service lane. There is a growing crater in the road outside the hospital.,Roads
+S57-2,S57,West Vale,Our waste collectors skip the overflowing bins. Please check outside the market in West Vale.,Sanitation
+S30-2,S30,West Vale,West Vale report from residents around the playground. The pothole next to the clinic keeps widening.,Roads
+S60-1,S60,Tulip Gate,Tulip Gate report from residents along the service lane. Litter is piling up because nobody sweeps the road.,Sanitation
+S29-1,S29,Tulip Gate,The traffic light facing the market is blank. Please check by the old library in Tulip Gate.,Roads
+S27-2,S27,West Vale,West Vale report from residents outside the market. The pavement is too uneven for walkers.,Roads
+S12-1,S12,Tulip Gate,Sand keeps settling in the water from our kitchen tap. Please check beside the main gate in Tulip Gate.,Water
+S73-2,S73,West Vale,West Vale report from residents by the old library. The health centre lacks rabies vaccines.,Health
+S86-2,S86,West Vale,West Vale report from residents beside the main gate. A pickpocket stole my wallet in the crowd.,Police
+S43-1,S43,Tulip Gate,The streetlight flashes every few seconds. Please check outside the market in Tulip Gate.,Electricity
+S28-2,S28,West Vale,West Vale report from residents by the old library. The bridge deck has a wide crack.,Roads
+S90-2,S90,West Vale,West Vale report from residents around the playground. People are being followed and harassed after dark.,Police
+S28-2,S28,West Vale,A split runs across the surface of the road bridge. Please check by the old library in West Vale.,Roads
+S90-1,S90,Tulip Gate,People are being followed and harassed after dark. Please check along the service lane in Tulip Gate.,Police
+S41-1,S41,Tulip Gate,Tulip Gate report from residents near the bus stand. Smoke rises from the electrical transformer.,Electricity
+S14-1,S14,Tulip Gate,The water bill lists the same meter reading twice. Please check by the old library in Tulip Gate.,Water
+S59-1,S59,Tulip Gate,The public toilet floor is covered in waste. Please check by the old library in Tulip Gate.,Sanitation
+S15-2,S15,West Vale,Water sprays across the footpath from a damaged drinking fountain. Please check around the playground in West Vale.,Water
+S75-1,S75,Tulip Gate,Patients cannot get an ambulance to the district hospital. Please check along the service lane in Tulip Gate.,Health
+S71-1,S71,Tulip Gate,Tulip Gate report from residents near the bus stand. Child health appointments are delayed because the nurse is absent.,Health
+S89-1,S89,Tulip Gate,Tulip Gate report from residents by the old library. Someone deliberately smashed the library windows.,Police
+S74-1,S74,Tulip Gate,Several families developed fever after the rains. Please check by the old library in Tulip Gate.,Health
+S58-1,S58,Tulip Gate,Tulip Gate report from residents outside the market. The sewer is pushing wastewater into homes.,Sanitation
+S86-1,S86,Tulip Gate,A pickpocket stole my wallet in the crowd. Please check near the bus stand in Tulip Gate.,Police
+S74-2,S74,West Vale,West Vale report from residents along the service lane. Several families developed fever after the rains.,Health
+S58-2,S58,West Vale,The sewer is pushing wastewater into homes. Please check by the old library in West Vale.,Sanitation
+S71-2,S71,West Vale,West Vale report from residents beside the main gate. The local clinic has no nurse for infant checkups.,Health
+S43-2,S43,West Vale,West Vale report from residents by the old library. The streetlight flashes every few seconds.,Electricity
+S59-2,S59,West Vale,The community restroom needs cleaning. Please check along the service lane in West Vale.,Sanitation
+S59-1,S59,Tulip Gate,Tulip Gate report from residents by the old library. The community restroom needs cleaning.,Sanitation
+S74-1,S74,Tulip Gate,Tulip Gate report from residents by the old library. Multiple households have asked for a fever screening camp.,Health
+S29-2,S29,West Vale,One side of the intersection has no working signal. Please check along the service lane in West Vale.,Roads
+S72-2,S72,West Vale,West Vale report from residents outside the market. Mosquitoes have multiplied near the drain.,Health
+S56-1,S56,Tulip Gate,The drain is blocked by plastic bags. Please check near the bus stand in Tulip Gate.,Sanitation
+S41-2,S41,West Vale,Smoke rises from the electrical transformer. Please check beside the main gate in West Vale.,Electricity
+S74-2,S74,West Vale,Multiple households have asked for a fever screening camp. Please check along the service lane in West Vale.,Health
+S29-1,S29,Tulip Gate,Tulip Gate report from residents by the old library. One side of the intersection has no working signal.,Roads
+S57-2,S57,West Vale,West Vale report from residents outside the market. The garbage truck leaves half the rubbish behind.,Sanitation
+S28-1,S28,Tulip Gate,Tulip Gate report from residents outside the market. A split runs across the surface of the road bridge.,Roads
+S43-2,S43,West Vale,The lamp over the road keeps blinking. Please check by the old library in West Vale.,Electricity
+S45-1,S45,Tulip Gate,Tulip Gate report from residents along the service lane. The standby electricity generator at the clinic has failed.,Electricity
+S87-1,S87,Tulip Gate,A group is threatening people outside the clinic. Please check beside the main gate in Tulip Gate.,Police
+S90-2,S90,West Vale,Please patrol the area after repeated harassment. Please check around the playground in West Vale.,Police
+S11-1,S11,Tulip Gate,Our water supply stops after only five minutes. Please check near the bus stand in Tulip Gate.,Water
+S90-1,S90,Tulip Gate,Tulip Gate report from residents along the service lane. Please patrol the area after repeated harassment.,Police
+S41-1,S41,Tulip Gate,The transformer outside the school is smoking. Please check near the bus stand in Tulip Gate.,Electricity
+S89-2,S89,West Vale,Someone deliberately smashed the library windows. Please check along the service lane in West Vale.,Police
+S14-2,S14,West Vale,We appear to have been charged twice for water. Please check along the service lane in West Vale.,Water
+S87-2,S87,West Vale,West Vale report from residents outside the market. A group is threatening people outside the clinic.,Police
+S12-1,S12,Tulip Gate,Tulip Gate report from residents beside the main gate. The drinking water has grit in it.,Water
+S12-2,S12,West Vale,The drinking water has grit in it. Please check outside the market in West Vale.,Water
+S87-2,S87,West Vale,Patients face threats at the hospital entrance. Please check outside the market in West Vale.,Police
+S88-1,S88,Tulip Gate,Tulip Gate report from residents outside the market. Illegal parking prevents emergency vehicles from entering.,Police
+S56-2,S56,West Vale,Plastic waste has clogged the street drain. Please check beside the main gate in West Vale.,Sanitation
+S14-1,S14,Tulip Gate,Tulip Gate report from residents by the old library. We appear to have been charged twice for water.,Water
+S43-1,S43,Tulip Gate,Tulip Gate report from residents outside the market. The lamp over the road keeps blinking.,Electricity
+S11-2,S11,West Vale,We barely fill a bucket before the taps run dry. Please check beside the main gate in West Vale.,Water
+S15-1,S15,Tulip Gate,Tulip Gate report from residents along the service lane. Water sprays across the footpath from a damaged drinking fountain.,Water
+S60-2,S60,West Vale,West Vale report from residents around the playground. The street sweeper has stopped visiting.,Sanitation
+S88-2,S88,West Vale,West Vale report from residents by the old library. A parked car blocks the ambulance lane.,Police
+S12-2,S12,West Vale,West Vale report from residents outside the market. Sand keeps settling in the water from our kitchen tap.,Water
+S11-1,S11,Tulip Gate,Tulip Gate report from residents near the bus stand. We barely fill a bucket before the taps run dry.,Water
+S13-1,S13,Tulip Gate,Tulip Gate report from residents outside the market. A faulty pump has left the water tank empty.,Water
+S44-2,S44,West Vale,West Vale report from residents along the service lane. Rainwater has entered a power cabinet.,Electricity
+S30-1,S30,Tulip Gate,The pothole next to the clinic keeps widening. Please check along the service lane in Tulip Gate.,Roads
+S42-2,S42,West Vale,A power outage affects houses on one side. Please check outside the market in West Vale.,Electricity
+S60-1,S60,Tulip Gate,The street sweeper has stopped visiting. Please check along the service lane in Tulip Gate.,Sanitation

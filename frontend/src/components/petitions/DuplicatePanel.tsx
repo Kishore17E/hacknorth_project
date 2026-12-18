@@ -67,7 +67,7 @@ export function DuplicatePanel({ p, matches, loading, error, onRetry, onDecide, 
       <header className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3.5">
         <GitMerge className="size-4 text-cyan" />
         <h2 className="text-[15px] font-semibold">Similar & duplicate petitions</h2>
-        {IS_MOCK ? <DemoTag label="Demo similarity" title="Demo mode uses keyword overlap and distance." /> : <span className="text-xs text-muted">Local TF-IDF matches for review</span>}
+        {IS_MOCK ? <DemoTag label="Demo similarity" title="Demo mode uses keyword overlap and distance." /> : <span className="text-xs text-muted">{p.matching_method === 'minilm' ? 'Multilingual MiniLM' : p.matching_method === 'tfidf' ? 'Local TF-IDF' : 'Similarity'} matches for review</span>}
         {matches && <span className="ml-auto text-xs text-muted">{matches.length} match{matches.length === 1 ? '' : 'es'}</span>}
       </header>
       {loading ? (

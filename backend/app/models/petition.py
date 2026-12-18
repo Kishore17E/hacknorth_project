@@ -97,5 +97,6 @@ class Petition(Submission):
     created_at: datetime
     analysis_method: Literal["rules_v1", "manual_review"] = "rules_v1"
     matching_available: bool = True
+    matching_method: Literal["minilm", "tfidf"] = "tfidf"
     duplicate_count: int = 0
     similar: list = Field(default_factory=list)

@@ -1,9 +1,14 @@
-"""Small synthetic demo corpus. Similarity is a review cue, never an automatic merge."""
+"""Same-locality candidates for officer review. Never automatically merge reports."""
 from collections import defaultdict
+import logging
 
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-THRESHOLD = 0.55
+from app.services.encoder import get_encoder
+
+SEMANTIC_THRESHOLD = 0.75
+LEXICAL_THRESHOLD = 0.55
 
 
 def normalise(value):
@@ -11,32 +16,52 @@ def normalise(value):
 
 
 def matches_by_id(rows, targets):
-    """Return only earlier reports in the same normalised locality and language."""
+    rows = list(rows)
+    encoder = get_encoder()
+    if encoder is not None:
+        try:
+            return "minilm", _rank(rows, targets, encoder)
+        except Exception as exc:
+            logging.getLogger(__name__).warning("MiniLM inference failed (%s), using TF-IDF",
+                                                type(exc).__name__)
+    return "tfidf", _rank(rows, targets, None)
+
+
+def _rank(rows, targets, encoder):
     groups = defaultdict(list)
     for row in rows:
-        groups[normalise(row["locality"]), row["language"]].append(row)
+        lang = None if encoder else row["language"]
+        groups[normalise(row["locality"]), lang].append(row)
 
     results = defaultdict(list)
     for group in groups.values():
-        if len(group) < 2 or not any(row["id"] in targets for row in group):
+        group.sort(key=lambda r: r["id"])
+        if not any(row["id"] in targets for row in group[1:]):
             continue
-        # Character n-grams tolerate spelling variation. L2-normalised dot product is cosine.
-        matrix = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5)).fit_transform(
-            normalise(row["text"]) for row in group
-        )
+        texts = [normalise(row["text"]) for row in group]
+        if encoder:
+            matrix = np.stack([encoder.encode(t) for t in texts])
+            threshold = SEMANTIC_THRESHOLD
+        else:
+            matrix = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5)).fit_transform(texts)
+            threshold = LEXICAL_THRESHOLD
         for index, row in enumerate(group):
             key = row["id"]
-            if key not in targets:
+            if not index or key not in targets:
                 continue
-            scores = (matrix[index:index + 1] @ matrix.T).tocoo()
-            for column, score in zip(scores.col, scores.data):
+            if encoder:
+                scores = matrix[:index] @ matrix[index]
+            else:
+                scores = (matrix[:index] @ matrix[index].T).toarray().ravel()
+            for column in np.flatnonzero(scores >= threshold):
                 other = group[column]
-                if other["id"] >= key or score < THRESHOLD:
+                if (row["department"] and other["department"]
+                        and row["department"] != other["department"]):
                     continue
                 code = f"CP-{other['id']:04d}"
                 results[key].append(dict(
                     id=code, reference_code=code, summary=other["summary"],
-                    similarity=round(min(float(score), 1.0), 4), status=other["status"],
+                    similarity=round(min(float(scores[column]), 1.0), 4), status=other["status"],
                     locality=other["locality"], location_name=other["locality"],
                     latitude=other["latitude"], longitude=other["longitude"],
                     department=other["department"], created_at=other["created_at"],

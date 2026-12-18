@@ -82,7 +82,12 @@ def read_records(conn, query):
         history[change["petition_id"]].append(StatusEvent(
             status=change["status"], note=change["note"], at=change["at"]
         ))
-    matches = matches_by_id(conn.execute(select(petitions)).mappings(), {r["id"] for r in rows})
+    corpus = {r["id"]: dict(r) for r in conn.execute(select(petitions)).mappings()}
+    # Use the latest officer correction for matching, while keeping original triage intact.
+    for pid, changes in conn.execute(select(reviews.c.petition_id, reviews.c.changes).order_by(reviews.c.id)):
+        if "department" in changes:
+            corpus[pid]["department"] = changes["department"]
+    method, matches = matches_by_id(corpus.values(), {r["id"] for r in rows})
     decisions = defaultdict(list)
     query_reviews = select(reviews).where(
         reviews.c.petition_id.in_([row["id"] for row in rows])
@@ -94,6 +99,7 @@ def read_records(conn, query):
         item = present(row, history[row["id"]])
         for event in decisions[row["id"]]:
             apply_review(item, event)
+        item.matching_method = method
         item.similar = matches[row["id"]]
         item.duplicate_count = len(item.similar)
         records.append(item)
@@ -141,7 +147,7 @@ def detail(code: str, request: Request) -> Petition:
 
 @router.get("/{code}/duplicates")
 def duplicates(code: str, request: Request) -> list[dict]:
-    """Same-locality TF-IDF candidates, strongest first."""
+    """Same-locality review candidates, strongest first."""
     return detail(code, request).similar
 
 

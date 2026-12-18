@@ -97,6 +97,7 @@ export function adaptPetition(r: Raw): Petition {
     created_at: str(r.created_at ?? r.submitted_at) || new Date().toISOString(),
     updated_at: r.updated_at ? str(r.updated_at) : null,
     resolved_at: r.resolved_at ? str(r.resolved_at) : null,
+    matching_method: r.matching_method === 'minilm' || r.matching_method === 'tfidf' ? r.matching_method : undefined,
     duplicate_count: num(r.duplicate_count ?? r.similar_count),
     timeline,
     resolution_note: r.resolution_note ? str(r.resolution_note) : null,

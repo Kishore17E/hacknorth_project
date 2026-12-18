@@ -94,6 +94,7 @@ export interface Petition {
   created_at: string
   updated_at?: string | null
   resolved_at?: string | null
+  matching_method?: 'minilm' | 'tfidf'
   duplicate_count?: number | null
   timeline?: TimelineEvent[]
   review?: HumanReview

@@ -38,7 +38,7 @@ HTTP 200 returns the updated record. An identical retry adds no extra event. Reo
 
 ## GET /api/petitions/{code}/duplicates
 
-Returns HTTP 200 with the same array as the record's similar field, or 404 for a missing record. Only earlier IDs in the same language and normalised locality qualify. The baseline uses character TF-IDF (3–5 character n-grams) and cosine similarity of at least 0.55. Scores are sorted highest first. They can change as the corpus grows. This threshold is provisional.
+Returns HTTP 200 with the same array as the record's similar field, or 404 for a missing record. Only earlier IDs in the same normalized locality qualify. Exclude conflicting known departments, using officer overrides when available. Each petition exposes matching_method. With minilm, compare across languages using cosine similarity of at least 0.75. With tfidf, compare only within a language using character 3–5 grams and a threshold of 0.55. Both thresholds are provisional. Results are sorted by descending score. Scores are similarities, not probabilities. No automatic merge occurs.
 
 ## PATCH /api/petitions/{code}/review
 

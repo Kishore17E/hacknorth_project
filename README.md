@@ -10,7 +10,18 @@ Use synthetic examples only. The app starts in **mock mode** with sample data so
 
 In **API mode**, FastAPI accepts complaints and SQLite stores them locally. Officers can list cases, look up a reference code and update status with a note. English keyword rules suggest one of six departments and explain the priority. Other supported languages go to manual review with urgency marked unassessed.
 
-The API compares each report with earlier reports in the same locality and language using character TF-IDF and cosine similarity. Similar wording can flag a candidate for review. Different wording can hide a real match. Trained classification, semantic embeddings and validated repeat-incident detection are still pending.
+The API compares each report with earlier reports in the same locality. Officers review candidate matches. Trained department classification and validated repeat-incident detection are still pending.
+
+### Optional multilingual matching
+
+From `backend` with the Python 3.12 virtual environment active, run
+
+```powershell
+python -m pip install -r requirements-semantic.txt
+python -m app.services.encoder
+```
+
+Restart FastAPI. The setup downloads and verifies approximately 128 MB of quantized Sentence Transformers paraphrase-multilingual-MiniLM-L12-v2 weights and tokenizer under `~/.cache/civicpulse/minilm-v1`. Inference runs locally on CPU using ONNX Runtime, mean pooling and cosine similarity over the first 128 tokens. No report text is sent to the model host. The process caches up to 4,096 vectors in memory. Check for `matching_method` equal to `minilm` on a petition. Without the model or on inference failure the server uses same-language TF-IDF. Set `$env:CIVICPULSE_MATCHER="tfidf"` before startup to force this fallback. Locality spellings must match after case and whitespace normalization. Similar wording, differing scripts and incorrect routing can cause false matches or missed candidates.
 
 ## Run the frontend demo
 
@@ -55,3 +66,5 @@ Keep the API running. In a second terminal, run the frontend on http://localhost
 3. Set the status to In Progress. Reload the case and check the timeline.
 
 The API is an unauthenticated local prototype. Use only fictional addresses and notes. Officer overrides beyond status updates may be session-only. The mock dashboard is for demonstration and does not represent measured model performance.
+
+Run `python evaluate_matching.py` from the backend to compare retrieval on 120 synthetic English reports with 60 intended paraphrase pairs. The script predicts departments from complaint text and uses incident IDs only for scoring. MiniLM found 32 of 60 intended pairs and suggested 17 other pairs. Forced TF-IDF found none of the intended pairs. Additional pairs have not been independently reviewed. This small diagnostic does not measure multilingual accuracy. Keep the fixture out of training.
