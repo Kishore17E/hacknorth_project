@@ -1,35 +1,5 @@
 [
  {
-  "shape": "conversational-faq",
-  "theme": "almanac",
-  "axes": "mid/grotesk-sans/chromatic-magenta",
-  "hero": "counter",
-  "nav": "search-led",
-  "footer": "colophon-block",
-  "imagery": "the product",
-  "photos": [],
-  "entry": "redesign full",
-  "fingerprint": "a8162e",
-  "sections": [
-   "hero desk",
-   "record sheet",
-   "departments table",
-   "figures and daily chart",
-   "map",
-   "recent table",
-   "faq",
-   "close"
-  ],
-  "signature": "one petition record printed as an almanac page",
-  "waived": [
-   "37",
-   "28b"
-  ],
-  "prompt": "redesign civicpulse frontend completely",
-  "date": "2026-12-18",
-  "mode": "build"
- },
- {
   "shape": "map-diagram",
   "theme": "ink",
   "axes": "light/grotesk-sans/chromatic-teal",

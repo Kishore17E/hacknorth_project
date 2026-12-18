@@ -2,7 +2,7 @@ import type L from 'leaflet'
 import { useEffect } from 'react'
 import { useMap } from 'react-leaflet'
 
-/** Density ramp: the theme's own rule, grey and ink, read from the live tokens. */
+/** Ink ramp for density: the theme's own rule, grey and ink, read from the live tokens. */
 function inkRamp() {
   const v = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim()
   return { 0.25: v('--color-rule'), 0.6: v('--color-muted'), 1: v('--color-ink') }

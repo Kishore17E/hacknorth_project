@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { Moon, Sun } from 'lucide-react'
 import { useSettings } from '../../context/SettingsContext'
 
-/** Two clear options: Light (slate paper) or Dark (night slate). */
+/** Two clear options: Light (ink on white) or Dark (white on near-black). */
 export function ThemeToggle() {
   const { update, resolvedTheme } = useSettings()
   const opts = [

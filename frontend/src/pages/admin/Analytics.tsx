@@ -124,7 +124,7 @@ export default function Analytics() {
                   <XAxis dataKey="department" {...AXIS} interval={0} tickFormatter={(v: string) => ({ Electricity: 'Elec.', Sanitation: 'Sanit.' })[v] ?? v} />
                   <YAxis {...AXIS} />
                   <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
-                  <Bar isAnimationActive={false} dataKey="avg" name="Avg. days" radius={0} maxBarSize={40}>{perf.map((r) => <Cell key={r.department} fill={DEPT_META[r.department].color} fillOpacity={0.85} />)}</Bar>
+                  <Bar isAnimationActive={false} dataKey="avg" name="Avg. days" radius={[6, 6, 0, 0]} maxBarSize={40}>{perf.map((r) => <Cell key={r.department} fill={DEPT_META[r.department].color} fillOpacity={0.85} />)}</Bar>
                 </BarChart>
               </ResponsiveContainer>
               <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs sm:grid-cols-6">
@@ -139,7 +139,7 @@ export default function Analytics() {
                     <XAxis type="number" {...AXIS} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" {...AXIS} width={140} tick={{ fill: 'var(--cp-muted)', fontSize: 11 }} />
                     <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.08)' }} />
-                    <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={0} barSize={14}>{cats.map((c) => <Cell key={c.name} fill={DEPT_META[c.dept as Department]?.color ?? 'var(--cp-dim)'} />)}</Bar>
+                    <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={[0, 6, 6, 0]} barSize={14}>{cats.map((c) => <Cell key={c.name} fill={DEPT_META[c.dept as Department]?.color ?? 'var(--cp-dim)'} />)}</Bar>
                   </BarChart>
                 </ResponsiveContainer>
               ) : <p className="py-10 text-center text-sm text-muted">The backend does not provide complaint categories.</p>}
@@ -157,7 +157,7 @@ export default function Analytics() {
                     <XAxis type="number" {...AXIS} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" {...AXIS} width={170} tick={{ fill: 'var(--cp-dim)', fontSize: 11 }} />
                     <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
-                    <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={0} barSize={16}>{hs.map((h) => <Cell key={h.key} fill={URGENCY_META[h.top_urgency].color} />)}</Bar>
+                    <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={[0, 6, 6, 0]} barSize={16}>{hs.map((h) => <Cell key={h.key} fill={URGENCY_META[h.top_urgency].color} />)}</Bar>
                   </BarChart>
                 </ResponsiveContainer>
               ) : <p className="py-10 text-center text-sm text-muted">No hotspots in this range.</p>}
@@ -169,7 +169,7 @@ export default function Analytics() {
                   <XAxis type="number" {...AXIS} allowDecimals={false} />
                   <YAxis type="category" dataKey="name" {...AXIS} width={130} tick={{ fill: 'var(--cp-muted)', fontSize: 11 }} />
                   <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.08)' }} />
-                  <Bar isAnimationActive={false} dataKey="count" name="Petitions" fill="var(--cp-accent)" radius={0} barSize={14} />
+                  <Bar isAnimationActive={false} dataKey="count" name="Petitions" fill="var(--cp-accent)" radius={[0, 6, 6, 0]} barSize={14} />
                 </BarChart>
               </ResponsiveContainer>
             </Panel>
@@ -185,7 +185,7 @@ export default function Analytics() {
                   <XAxis dataKey="department" {...AXIS} interval={0} tickFormatter={(v: string) => ({ Electricity: 'Elec.', Sanitation: 'Sanit.' })[v] ?? v} />
                   <YAxis {...AXIS} unit="%" />
                   <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
-                  <Bar isAnimationActive={false} dataKey="share" name="% with similar" radius={0} maxBarSize={40}>{dup.byDepartment.map((r) => <Cell key={r.department} fill={DEPT_META[r.department].color} fillOpacity={0.7} />)}</Bar>
+                  <Bar isAnimationActive={false} dataKey="share" name="% with similar" radius={[6, 6, 0, 0]} maxBarSize={40}>{dup.byDepartment.map((r) => <Cell key={r.department} fill={DEPT_META[r.department].color} fillOpacity={0.7} />)}</Bar>
                 </BarChart>
               </ResponsiveContainer>
               <div className="space-y-3">

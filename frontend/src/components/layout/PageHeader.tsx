@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 /**
  * Screen heading for the officer app. `eyebrow` is kept for callers but is no longer drawn above the
- * title (no eyebrows); it is kept as a data attribute for tests and tooling.
+ * title (Ink has no eyebrows); it is kept as a data attribute for tests and tooling.
  */
 export function PageHeader({ eyebrow, title, description, actions }: { eyebrow?: string; title: string; description?: ReactNode; actions?: ReactNode }) {
   return (

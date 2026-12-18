@@ -189,7 +189,7 @@ export default function Departments() {
               <XAxis type="number" {...AXIS} allowDecimals={false} />
               <YAxis type="category" dataKey="name" {...AXIS} width={140} tick={{ fill: 'var(--cp-muted)', fontSize: 11 }} />
               <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.08)' }} />
-              <Bar isAnimationActive={false} dataKey="count" name="Petitions" fill={m.color} radius={0} barSize={14} />
+              <Bar isAnimationActive={false} dataKey="count" name="Petitions" fill={m.color} radius={[0, 6, 6, 0]} barSize={14} />
             </BarChart>
           </ResponsiveContainer>
         </Panel>

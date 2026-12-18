@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { Department, Status, Urgency } from '../../types/petition'
 import { DEPT_META, STATUS_META, URGENCY_META } from '../../utils/meta'
 
-/** Tags carry state and nothing else: on (solid ink), in (a paper step), out (an outline). */
+/** Ink tags carry state and nothing else: on (solid ink), in (pale teal), out (an outline). */
 export function UrgencyBadge({ urgency, size = 'sm' }: { urgency: Urgency; size?: 'sm' | 'lg' }) {
   const { t } = useTranslation()
   return <span className={clsx('tag', URGENCY_META[urgency].cls, size === 'lg' && 'px-3 py-1 text-sm')}>{t(`urgency.${urgency}`)}</span>
@@ -29,7 +29,7 @@ export function DepartmentBadge({ department, muted }: { department: Department 
 export function DemoTag({ label = 'Demo data', className, title }: { label?: string; className?: string; title?: string }) {
   return (
     <span title={title ?? 'Synthetic data for the demo. Not produced by the backend.'}
-      className={clsx('inline-flex items-center rounded-[2px] px-2 py-0.5 text-[13px] font-medium whitespace-nowrap text-muted', className)}
+      className={clsx('inline-flex items-center rounded-full px-2 py-0.5 text-[13px] font-medium whitespace-nowrap text-muted', className)}
       style={{ boxShadow: 'inset 0 0 0 1px var(--cp-line-2)' }}>
       {label}
     </span>

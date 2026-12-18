@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react'
 import { AnimatedNumber } from './AnimatedNumber'
 
 /**
- * A figure and its label under a firm rule. Almanac: the mono figure carries the weight, so no icon tile and no colour.
+ * A figure and its label on a hairline. Ink: the figure carries the weight, so no icon tile and no colour.
  * `icon` and `color` stay in the signature so every caller keeps compiling; they are not drawn.
  */
 export function StatCard({ label, value, hint, onClick }: { label: string; value: number; icon?: LucideIcon; color?: string; hint?: string; onClick?: () => void; i?: number }) {

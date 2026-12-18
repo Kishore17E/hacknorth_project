@@ -1,17 +1,18 @@
-/* Hallmark · shape: Conversational FAQ (landing), app screen (command centre) · genre: editorial · theme: Almanac (deal 3/3, seed civic-grievance-portal-citizens-1479·5f3138ed·2026-12-18·r1) · redesign: full · draw: a8162e
- * hero: Counter (the track desk is the visual) · nav: search-led bar · footer: colophon block · imagery: the product · signature: one petition's record, printed as an almanac page
- * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: H, a desk is less striking than a picture; the record sheet beside it carries the weight */
-/* Hallmark · waive 37 · Noto families per Indian script · each loads only for its language; the design itself uses three families */
+/* Hallmark · shape: Map / Diagram (landing), app screen (command centre) · genre: editorial · theme: Ink (deal 1/3, seed civic-grievance-portal-citizens-29bb·5f3138ed·2026-12-18·r0) · redesign: full · draw: 0bc5ec
+ * hero: Corridor · nav: edge-aligned (swap from masthead: five destinations plus language and theme controls) · footer: colophon block · imagery: the product · signature: one real petition's route, drawn as a map · ink: paper, dark derived
+ * axes: light/grotesk-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a service page argues little; the map argues that every petition has a visible route and a person at the end */
+/* Hallmark · waive 22 · ink and greys at zero chroma · a civic notice is printed in plain black, as Ink asks */
+/* Hallmark · waive 37 · Noto families per Indian script · each loads only for its language; the design itself uses two families */
 /* Hallmark · waive 28b · video preview without poster · it is the citizen's own upload shown before sending, so there is no poster to give */
+/* Hallmark · dropped #capabilities icon tiles · the route and the department list already say what it does */
 /* Hallmark · dropped #testimonials · 46a names invented quotes, even labelled ones */
-/* Hallmark · dropped #steps · the draw leaves out Steps; the record sheet shows the same route with real dates */
 @import "tailwindcss";
 @import "./styles/tokens.css";
 @import "./styles/base.css" layer(base);
 @import "leaflet/dist/leaflet.css";
 
-/* App utility names (bg-bg, text-fg, border-line, bg-cyan …) mapped onto Almanac. */
+/* App utility names (bg-bg, text-fg, border-line, bg-cyan …) mapped onto Ink. */
 @theme {
   --font-sans: var(--font-body);
   --font-mono: var(--font-outlier);
@@ -41,62 +42,57 @@
   --color-ok-soft: var(--cp-ok-soft);
   --color-ok-ink: var(--cp-ok-ink);
   --color-info: var(--cp-info);
-  --color-scrim: oklch(14% 0.02 245);
-  --color-on-scrim: oklch(96% 0.006 245);
-  --color-mag: var(--color-accent);
-
-  /* Almanac corners: square surfaces, 2px on controls */
-  --radius-xs: 0; --radius-sm: 2px; --radius-md: 2px; --radius-lg: 2px; --radius-xl: 2px; --radius-2xl: 0; --radius-3xl: 0;
+  --color-scrim: oklch(13% 0 0);
+  --color-on-scrim: oklch(97% 0.003 100);
 }
 
-/* Almanac colourway: slate stock, the pale sheet for every working surface, blue-black ink.
-   Magenta is the action and the one series a chart argues from, nothing else. */
+/* Ink, paper colourway: the black is the action, teal is the one state that means resolved. */
 :root,
 [data-theme="light"] {
   --cp-bg: var(--color-paper);
   --cp-bg-2: var(--color-paper-2);
-  --cp-card: var(--color-sheet);
+  --cp-card: var(--color-paper);
   --cp-card-2: var(--color-paper-2);
   --cp-line: var(--color-rule);
-  --cp-line-2: oklch(62% 0.014 240);
+  --cp-line-2: oklch(80% 0.004 100);
   --cp-fg: var(--color-ink);
   --cp-muted: var(--color-ink-2);
   --cp-dim: var(--color-muted);
   --cp-tint: var(--color-ink);
-  --cp-accent: var(--color-accent);
-  --cp-on-accent: var(--color-accent-ink);
+  --cp-accent: var(--color-ink);
+  --cp-on-accent: var(--color-paper);
   --cp-azure: var(--color-ink-2);
   --cp-violet: var(--color-ink-2);
   --cp-gold: var(--color-ink-2);
   --cp-crit: var(--color-ink);
   --cp-high: var(--color-ink-2);
   --cp-med: var(--color-muted);
-  --cp-low: oklch(55% 0.012 245);
+  --cp-low: oklch(58% 0 0);
   --cp-ok: var(--color-accent);
-  --cp-ok-soft: var(--color-paper-3);
-  --cp-ok-ink: var(--color-ink);
+  --cp-ok-soft: var(--color-accent-soft);
+  --cp-ok-ink: var(--color-accent-soft-ink);
   --cp-info: var(--color-ink-2);
   --cp-shadow: none;
   color-scheme: light;
 }
 
-/* Dark, derived: the ink band of the printed book. Night slate, the sheet one step up, a lifted magenta. */
+/* Dark, derived (never inverted): hueless near-black paper, paper-white ink, a lifted teal. */
 [data-theme="dark"] {
-  --color-paper: oklch(19% 0.02 245);
-  --color-paper-2: oklch(22% 0.02 245);
-  --color-paper-3: oklch(27% 0.02 245);
-  --color-sheet: oklch(24% 0.02 245);
-  --color-ink: oklch(94% 0.008 245);
-  --color-ink-2: oklch(86% 0.01 245);
-  --color-muted: oklch(72% 0.014 245);
-  --color-rule: oklch(34% 0.02 240);
-  --color-rule-2: oklch(78% 0.015 240);
-  --color-accent: oklch(68% 0.16 350);
-  --color-accent-2: oklch(74% 0.14 350);
-  --color-accent-ink: oklch(16% 0.02 245);
-  --color-focus: oklch(72% 0.16 350);
-  --cp-line-2: oklch(46% 0.02 240);
-  --cp-low: oklch(60% 0.014 245);
+  --color-paper: oklch(15% 0 0);
+  --color-paper-2: oklch(19% 0 0);
+  --color-paper-3: oklch(23% 0 0);
+  --color-ink: oklch(96% 0.003 100);
+  --color-ink-2: oklch(86% 0.003 100);
+  --color-muted: oklch(70% 0 0);
+  --color-rule: oklch(30% 0 0);
+  --color-rule-2: oklch(25% 0 0);
+  --color-accent: oklch(76% 0.1 188);
+  --color-accent-ink: oklch(15% 0 0);
+  --color-accent-soft: oklch(32% 0.05 190);
+  --color-accent-soft-ink: oklch(92% 0.04 190);
+  --color-focus: oklch(76% 0.1 188);
+  --cp-line-2: oklch(38% 0 0);
+  --cp-low: oklch(55% 0 0);
   color-scheme: dark;
 }
 
@@ -125,31 +121,27 @@ html:not([lang="en"]) h1, html:not([lang="en"]) h2, html:not([lang="en"]) h3 { f
 
 html, body, #root { min-height: 100%; }
 body { font-feature-settings: "kern"; }
-h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 600; color: var(--cp-fg); }
-/* Almanac figures: numerals that compare are Plex Mono, tabular. */
-.tabular-nums, .figure-num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
-body { color: var(--cp-muted); }
+h1, h2, h3, .font-display { font-family: var(--font-display); }
+.figure-num { font-variant-numeric: tabular-nums; }
 
 @layer components {
   .panel, .panel-solid {
-    @apply bg-card;
-    border-top: var(--rule-bar, 2px) solid var(--cp-fg);
+    @apply rounded-card border border-line bg-card;
   }
   .well {
-    @apply bg-bg-2;
-    border-top: var(--rule-bar, 2px) solid var(--color-rule-2);
+    @apply rounded-card border border-line bg-bg-2;
   }
   .btn {
-    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-[2px] px-4 font-display text-sm font-medium whitespace-nowrap select-none disabled:cursor-not-allowed disabled:opacity-55 aria-disabled:cursor-not-allowed aria-disabled:opacity-55;
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-[10px] px-4 text-sm font-semibold whitespace-nowrap select-none disabled:cursor-not-allowed disabled:opacity-55 aria-disabled:cursor-not-allowed aria-disabled:opacity-55;
     transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
   }
   .btn:active:not(:disabled) { transform: translateY(1px); }
   .btn[aria-busy="true"] { cursor: progress; }
   .btn-primary {
-    @apply border border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-accent-ink)] hover:border-[var(--color-accent-2)] hover:bg-[var(--color-accent-2)];
+    @apply border border-fg bg-fg text-bg hover:border-muted hover:bg-muted;
   }
   .btn-ghost {
-    @apply border border-fg bg-transparent text-fg hover:bg-card;
+    @apply border border-line-2 bg-bg-2 text-fg hover:bg-card hover:border-fg;
   }
   .btn-quiet {
     @apply text-muted hover:bg-bg-2 hover:text-fg;
@@ -158,10 +150,10 @@ body { color: var(--cp-muted); }
     @apply border border-fg bg-card text-fg hover:bg-bg-2;
   }
   .btn-sm {
-    @apply min-h-8 px-3 text-[13px];
+    @apply min-h-8 rounded-lg px-3 text-[13px];
   }
   .field {
-    @apply w-full rounded-none border border-[var(--color-muted)] bg-card px-3.5 py-2.5 text-[15px] text-fg placeholder:text-dim hover:border-dim focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--color-focus)] disabled:cursor-not-allowed disabled:opacity-55;
+    @apply w-full rounded-[10px] border border-line-2 bg-card px-3.5 py-2.5 text-[15px] text-fg placeholder:text-dim hover:border-dim focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--color-focus)] disabled:cursor-not-allowed disabled:opacity-55;
     transition: border-color var(--dur-micro) var(--ease-out);
   }
   .field:focus { outline: 2px solid var(--color-focus); outline-offset: -2px; }
@@ -175,22 +167,15 @@ body { color: var(--cp-muted); }
   /* small labels: the body face a step smaller, sentence case, untracked */
   .eyebrow, .field-label { @apply text-[13px] font-medium text-dim; }
   /* Figures: a number over its label, on a top hairline. No tile, no icon. */
-  .stat { @apply block border-t-2 border-fg pt-4 pb-1; }
+  .stat { @apply block border-t border-line pt-4 pb-1; }
   .stat-action { @apply cursor-pointer; transition: border-color var(--dur-micro) var(--ease-out); }
   .stat-action:hover { border-top-color: var(--cp-fg); }
   .stat-action:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
   /* Ruled ledger: rows divided by hairlines, no boxes. */
   .ledger > * + * { border-top: 1px solid var(--cp-line); }
-  .ruled { border-top: 2px solid var(--color-rule-2); }
-  /* Almanac tables: the firm rule under the head, hairlines between rows */
-  thead th { border-bottom: 2px solid var(--color-rule-2); font-family: var(--font-body); font-weight: 500; color: var(--cp-dim); text-transform: none; letter-spacing: 0; }
-  /* links: ink with a magenta underline */
-  .link { color: var(--cp-fg); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.15em; }
-  .link:hover { text-decoration-thickness: 2px; }
-  .sheet { background: var(--color-sheet); border-top: 2px solid var(--cp-fg); }
-  .band-ink { background: var(--color-ink); color: var(--color-paper); }
+  .ruled { border-top: 1px solid var(--cp-fg); }
   .ruled > * + * { border-top: 1px solid var(--cp-line); }
-  .tag { @apply inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 text-[13px] font-medium whitespace-nowrap; }
+  .tag { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-semibold whitespace-nowrap; }
   .tag-on { @apply bg-fg text-bg; }
   .tag-in { @apply bg-ok-soft text-ok-ink; }
   .tag-out { @apply text-muted; box-shadow: inset 0 0 0 1px var(--cp-line-2); }
@@ -199,13 +184,13 @@ body { color: var(--cp-muted); }
 }
 
 @keyframes shimmer { 100% { transform: translateX(100%); } }
-.skeleton { position: relative; overflow: hidden; background: var(--cp-bg-2); border-radius: 0; }
+.skeleton { position: relative; overflow: hidden; background: var(--cp-bg-2); border-radius: 8px; }
 .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, var(--color-paper-3), transparent); animation: shimmer 1.4s infinite; }
 @media (prefers-reduced-motion: reduce) { .skeleton::after { animation: none; } }
 
 /* Leaflet */
 .leaflet-container { background: var(--cp-bg-2); font-family: var(--font-body); }
-.leaflet-tile-pane { filter: grayscale(1) sepia(0.25) hue-rotate(170deg) saturate(0.6) contrast(0.9); }
+.leaflet-tile-pane { filter: grayscale(1) contrast(0.92) brightness(1.03); }
 [data-theme="dark"] .leaflet-tile-pane { filter: grayscale(1) invert(1) contrast(0.85) brightness(0.9); }
 .leaflet-control-zoom a { background: var(--cp-card) !important; color: var(--cp-fg) !important; border-color: var(--cp-line-2) !important; }
 .leaflet-control-attribution { background: var(--cp-card) !important; color: var(--cp-dim) !important; font-size: 11px !important; }
@@ -222,7 +207,7 @@ html[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
 /* Printing (weekly brief): plain white page, no app chrome */
 @media print {
   :root, [data-theme] {
-    --color-paper: oklch(99.4% 0.004 245); --color-paper-2: oklch(97% 0.006 245); --color-sheet: oklch(99.4% 0.004 245); --color-ink: oklch(12% 0.02 245); --color-ink-2: oklch(24% 0.018 245); --color-muted: oklch(38% 0.016 245); --color-rule: oklch(82% 0.012 240);
+    --color-paper: oklch(99.4% 0.003 100); --color-paper-2: oklch(97% 0.003 100); --color-ink: oklch(10% 0 0); --color-ink-2: oklch(25% 0 0); --color-muted: oklch(40% 0 0); --color-rule: oklch(85% 0 0);
     color-scheme: light;
   }
   header, nav, .no-print, [data-tour-overlay] { display: none !important; }
