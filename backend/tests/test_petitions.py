@@ -56,7 +56,8 @@ def test_invalid_does_not_insert(tmp_path, extra):
 
 @pytest.mark.parametrize("text,expected", [("Pothole", "Roads"), ("Garbage", "Sanitation"),
     ("Hospital", "Health"), ("Theft", "Police"), ("Please help", None),
-    ("Garbage near a pothole", None)])
+    ("Garbage near a pothole", None),
+    ("A live wire is hanging above the footpath near the bus stop.", "Electricity")])
 def test_routing(text, expected):
     assert analyse(text)["department"] == expected
 

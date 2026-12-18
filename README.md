@@ -69,6 +69,18 @@ Keep the API running. In a second terminal, run the frontend on http://localhost
 
 The API is an unauthenticated local prototype. Use only fictional addresses and notes. Officer reviews, incident membership, feedback and uploaded evidence persist in SQLite. The mock dashboard is for demonstration and does not represent measured model performance.
 
-Run `python evaluate_matching.py` from the backend to compare retrieval on 120 synthetic English reports with 60 intended paraphrase pairs. The script predicts departments from complaint text and uses incident IDs only for scoring. With the current routing filters, MiniLM found 28 of 60 intended pairs and suggested 10 other pairs. Forced TF-IDF found none of the intended pairs. Additional pairs have not been independently reviewed. This small diagnostic does not measure multilingual accuracy. Keep the fixture out of training.
+Run `python evaluate_matching.py` from the backend to compare retrieval on 120 synthetic English reports with 60 intended paraphrase pairs. The script predicts departments from complaint text and uses incident IDs only for scoring. With the current routing filters, MiniLM found 31 of 60 intended pairs and suggested 12 other pairs. Forced TF-IDF found none of the intended pairs. Additional pairs have not been independently reviewed. This small diagnostic does not measure multilingual accuracy. Keep the fixture out of training.
 
-Run `python evaluate_routing.py` on the same development fixture. The standalone classifier got 91/120 correct. The API routed 86/120 correctly, referred 17 to manual review and misrouted 17. The 1,200 synthetic training rows in data/train.csv contain 200 examples per department. They are based on 60 scenario families. The Adaption export is not part of these metrics.
+Run `python evaluate_routing.py` on the same development fixture. The classifier trains on 6,098 synthetic rows: the original 1,200 in data/train.csv (200 per department, from 60 scenario families) and 4,898 filtered rows generated with Adaption Labs in data/adaption_train.csv.
+
+| Training data | Classifier alone | API routing |
+|---|---|---|
+| data/train.csv only | 91/120 | 86 correct, 17 manual review, 17 misrouted |
+| With filtered Adaption rows | 107/120 | 98 correct, 10 manual review, 12 misrouted |
+| Same, with footpath and pavement treated as location words | 107/120 | 100 correct, 10 manual review, 10 misrouted |
+
+The last row changes only the explicit Roads cues. A report such as "a live wire is hanging above the footpath" previously matched both Electricity and Roads and went to manual review. It now reaches the classifier, which routes it to Electricity.
+
+### Adaption Labs contribution
+
+Adaption Labs expanded the 1,200 training rows into 7,267 synthetic prompt and completion pairs. `python prepare_adaption.py "C:\path\export.csv"` rebuilds data/adaption_train.csv from that export. It keeps only generated rows with one of the six labels and removes 60 invalid labels, 3 duplicates and 1,106 rows that drifted into courts, national politics or foreign settings. No generated row matches an evaluation case exactly, and the closest TF-IDF cosine similarity to any evaluation case is 0.26. Filtering is keyword-based, so some kept rows still describe settings outside an Indian city. The requested Tamil and Hindi localization is not present in the export, so multilingual routing still relies on keyword rules. Department counts are uneven, with 1,488 Police and 397 Health rows. Delete data/adaption_train.csv to return to the original model.

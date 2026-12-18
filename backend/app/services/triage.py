@@ -10,13 +10,22 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline, make_union
 
 DATA = Path(__file__).resolve().parents[3] / "data" / "train.csv"
+# Filtered synthetic rows generated with Adaption Labs (see prepare_adaption.py). Optional.
+ADAPTED = DATA.with_name("adaption_train.csv")
+
+
+def training_rows():
+    rows = []
+    for path in (DATA, ADAPTED):
+        if path.exists():
+            with path.open(encoding="utf-8-sig", newline="") as source:
+                rows += list(csv.DictReader(source))
+    return rows
 
 
 @lru_cache(maxsize=1)
 def classifier():
-    with DATA.open(encoding="utf-8-sig", newline="") as source:
-        rows = list(csv.DictReader(source))
-    return train(rows)
+    return train(training_rows())
 
 
 def train(rows):
@@ -31,7 +40,8 @@ def train(rows):
 
 CUES = {
     "Water": r"water supply|no water|dry taps?|taps?|water pipes?|drinking water|water leak|burst pipe|water pressure|water tanker",
-    "Roads": r"potholes?|road damage|broken road|damaged road|footpath|pavement|traffic signals?|speed breakers?|road repairs?",
+    # Footpath and pavement usually say where a problem is, so the classifier weighs them instead.
+    "Roads": r"potholes?|road damage|broken road|damaged road|traffic signals?|speed breakers?|road repairs?",
     "Electricity": r"electricity|no power|power (?:cut|outage|supply)|street ?lights?|live wires?|transformer|sparking|exposed wires?|voltage",
     "Sanitation": r"garbage|rubbish|sewage|sewer|waste collection|(?:overflowing|blocked) drains?|trash|public toilets?",
     "Health": r"hospital|clinic|dengue|fever|mosquito(?:es)?|ambulance|vaccine|vaccination",
