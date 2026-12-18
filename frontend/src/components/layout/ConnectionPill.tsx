@@ -10,7 +10,7 @@ export function ConnectionPill({ connection }: { connection: Connection }) {
     mock: { icon: FlaskConical, label: 'Demo Data', cls: 'bg-bg-2 text-fg', tip: 'Synthetic demo data. Click to switch to the live FastAPI backend.' },
     checking: { icon: Loader2, label: 'Connecting…', cls: 'bg-bg-2 text-muted', tip: `Checking ${API_BASE_URL}` },
     online: { icon: Wifi, label: 'Live API', cls: 'bg-bg-2 text-fg', tip: `Live backend: ${API_BASE_URL}` },
-    offline: { icon: WifiOff, label: 'API unreachable', cls: 'bg-[var(--color-mark)] text-[var(--color-mark-ink)]', tip: `Cannot reach ${API_BASE_URL}` },
+    offline: { icon: WifiOff, label: 'API unreachable', cls: 'bg-[var(--color-error-muted)] text-[var(--color-on-error-muted)]', tip: `Cannot reach ${API_BASE_URL}` },
   }[connection]
   const Icon = map.icon
   return (

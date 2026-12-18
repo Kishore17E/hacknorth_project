@@ -2,6 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { ErrorBoundary } from './components/common/ErrorBoundary'
 import { ThemeApplier } from './components/common/ThemeApplier'
+import { AstryxLinks, AstryxTheme } from './components/common/AstryxRoot'
 import { AdminLayout } from './components/layout/AdminLayout'
 import { PublicLayout } from './components/layout/PublicLayout'
 import { Skeleton } from './components/ui/States'
@@ -46,12 +47,14 @@ export default function App() {
   return (
     <ErrorBoundary>
       <SettingsProvider>
+       <AstryxTheme>
         <ToastProvider>
           <ConfirmProvider>
             <PetitionsProvider>
              <WorkspaceProvider>
               <BrowserRouter>
                 <ThemeApplier />
+                <AstryxLinks>
                 <TourProvider>
                 <Routes>
                   <Route element={<PublicLayout />}>
@@ -83,11 +86,13 @@ export default function App() {
                   </Route>
                 </Routes>
                 </TourProvider>
+                </AstryxLinks>
               </BrowserRouter>
              </WorkspaceProvider>
             </PetitionsProvider>
           </ConfirmProvider>
         </ToastProvider>
+       </AstryxTheme>
       </SettingsProvider>
     </ErrorBoundary>
   )

@@ -1,6 +1,35 @@
 [
  {
   "shape": "map-diagram",
+  "theme": "astryx-stone",
+  "axes": "light/sans/warm",
+  "hero": "settled with hairline figure",
+  "nav": "astryx topnav and sidenav",
+  "footer": "index columns",
+  "imagery": "hairline figure, the product",
+  "photos": [],
+  "entry": "redesign full",
+  "fingerprint": "astryx-stone-1",
+  "sections": [
+   "hero",
+   "petition route",
+   "departments",
+   "map",
+   "recent",
+   "track and faq",
+   "close"
+  ],
+  "signature": "hairline grievance desk; petition route on a stepper",
+  "waived": [
+   "37",
+   "28b"
+  ],
+  "prompt": "redesign with hallmark, astryx and hairline",
+  "date": "2026-12-18",
+  "mode": "build"
+ },
+ {
+  "shape": "map-diagram",
   "theme": "grid",
   "axes": "light/grotesk-sans/cool",
   "hero": "overprint sheet",

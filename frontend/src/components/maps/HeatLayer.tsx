@@ -4,8 +4,8 @@ import { useMap } from 'react-leaflet'
 
 /** Density ramp: the theme's own rule, grey and ink, read from the live tokens. */
 function inkRamp() {
-  const v = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim()
-  return { 0.25: v('--color-rule'), 0.6: v('--color-muted'), 1: v('--color-ink') }
+  const v = (n: string) => getComputedStyle(document.querySelector('[data-astryx-theme]') ?? document.documentElement).getPropertyValue(n).trim()
+  return { 0.2: v('--color-icon-yellow') || '#e0b84a', 0.55: v('--color-icon-orange') || '#d9822b', 1: v('--color-icon-red') || '#c0392b' }
 }
 
 /** Complaint-density heatmap (leaflet.heat, loaded on demand). Points: [lat, lng, weight]. */

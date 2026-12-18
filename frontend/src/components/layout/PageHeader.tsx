@@ -1,17 +1,20 @@
+import { Heading } from '@astryxdesign/core/Heading'
+import { HStack } from '@astryxdesign/core/HStack'
+import { Text } from '@astryxdesign/core/Text'
+import { VStack } from '@astryxdesign/core/VStack'
 import type { ReactNode } from 'react'
 
-/**
- * Screen heading for the officer app. `eyebrow` is kept for callers but is no longer drawn above the
- * title (no eyebrows); it is kept as a data attribute for tests and tooling.
- */
+/** Screen title, one line of context and the screen's actions. `eyebrow` is kept for callers and not drawn. */
 export function PageHeader({ eyebrow, title, description, actions }: { eyebrow?: string; title: string; description?: ReactNode; actions?: ReactNode }) {
   return (
-    <div data-context={eyebrow} className="mb-8 flex flex-col gap-4 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
-      <div className="min-w-0">
-        <h1 className="text-[28px] leading-tight font-semibold sm:text-[34px]">{title}</h1>
-        {description && <p className="mt-2 max-w-[62ch] text-[15px] text-muted">{description}</p>}
-      </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
-    </div>
+    <header data-context={eyebrow} className="mb-6">
+      <HStack gap={4} hAlign="between" vAlign="end" wrap="wrap">
+        <VStack gap={1}>
+          <Heading level={1}>{title}</Heading>
+          {description && <Text type="body" color="secondary">{description}</Text>}
+        </VStack>
+        {actions && <HStack gap={2} vAlign="center" wrap="wrap">{actions}</HStack>}
+      </HStack>
+    </header>
   )
 }

@@ -11,25 +11,22 @@ import { StatusBadge, UrgencyBadge } from '../ui/Badges'
 
 const CELL = 58 // px grid for clustering
 
-// Markers: urgency is weight (ink fill for Critical, an outline for the rest), never a colour.
+// Markers take the urgency's colour from the theme (Stone's red, orange, yellow, grey), with a ring in the card colour.
 function dotIcon(u: Urgency, selected: boolean) {
-  const size = selected ? 22 : 16
-  const fill = u === 'Critical' ? 'var(--color-mark)' : u === 'High' ? 'var(--cp-muted)' : 'var(--cp-card)'
-  const edge = u === 'Critical' ? 'var(--color-mark)' : u === 'Low' ? 'var(--cp-dim)' : 'var(--cp-fg)'
+  const size = selected ? 22 : 16, c = URGENCY_META[u].color
   return L.divIcon({
     className: 'cp-marker',
     iconSize: [size, size],
-    html: `<span style="display:block;width:${size}px;height:${size}px;border-radius:50%;background:${fill};border:2px solid ${edge};box-shadow:0 0 0 2px var(--cp-card)"></span>`,
+    html: `<span style="display:block;width:${size}px;height:${size}px;border-radius:50%;background:${c};box-shadow:0 0 0 2px var(--color-background-card),0 0 0 3px ${c}"></span>`,
   })
 }
 
 function clusterIcon(n: number, u: Urgency) {
-  const size = n >= 10 ? 46 : n >= 5 ? 40 : 34
-  const crit = u === 'Critical'
+  const size = n >= 10 ? 46 : n >= 5 ? 40 : 34, c = URGENCY_META[u].color
   return L.divIcon({
     className: 'cp-marker',
     iconSize: [size, size],
-    html: `<span style="display:grid;place-items:center;width:${size}px;height:${size}px;border-radius:50%;background:${crit ? 'var(--color-mark)' : 'var(--cp-card)'};border:1.5px solid ${crit ? 'var(--color-mark)' : 'var(--cp-fg)'};color:${crit ? 'var(--color-mark-ink)' : 'var(--cp-fg)'};font:600 13px var(--font-body);font-variant-numeric:tabular-nums">${n}</span>`,
+    html: `<span style="display:grid;place-items:center;width:${size}px;height:${size}px;border-radius:50%;background:var(--color-background-card);border:3px solid ${c};color:var(--color-text-primary);font:600 13px var(--font-family-body);font-variant-numeric:tabular-nums;box-shadow:var(--shadow-low)">${n}</span>`,
   })
 }
 

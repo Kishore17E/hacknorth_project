@@ -1,12 +1,21 @@
-import clsx from 'clsx'
-import { ArrowRight, Building2, ShieldAlert, ShieldCheck } from 'lucide-react'
+import { Banner } from '@astryxdesign/core/Banner'
+import { Button } from '@astryxdesign/core/Button'
+import { Card } from '@astryxdesign/core/Card'
+import { Heading } from '@astryxdesign/core/Heading'
+import { Icon } from '@astryxdesign/core/Icon'
+import { Section } from '@astryxdesign/core/Section'
+import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl'
+import { Selector } from '@astryxdesign/core/Selector'
+import { Text } from '@astryxdesign/core/Text'
+import { TextInput } from '@astryxdesign/core/TextInput'
+import { VStack } from '@astryxdesign/core/VStack'
+import { ArrowRight, Building2, ShieldCheck } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useSettings } from '../../context/SettingsContext'
 import { DEPARTMENTS, type Department, type DemoRole } from '../../types/petition'
-import { DEPT_META } from '../../utils/meta'
 
-/** Demo sign-in. There is no backend authentication: this only sets a role for the demo UI. */
+/** Demo sign-in, on Astryx's login-card pattern. There is no backend authentication: this only sets a role for the demo UI. */
 export default function DemoLogin() {
   const { settings, update } = useSettings()
   const navigate = useNavigate()
@@ -27,50 +36,33 @@ export default function DemoLogin() {
   }
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:py-20">
-      <div>
-        <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Official sign-in</h1>
-        <p className="mt-3 text-muted">The command centre is for grievance-cell staff and department officers. Choose a role to explore it.</p>
-        <div className="mt-6 flex gap-3 rounded-2xl border border-med/30 bg-med/10 p-4 text-sm">
-          <ShieldAlert className="mt-0.5 size-5 shrink-0 text-med" />
-          <p><span className="font-semibold">Demo sign-in.</span> <span className="text-muted">There is no real authentication. No password is checked and nothing is sent to a server. A production deployment needs backend authentication and role-based access control.</span></p>
-        </div>
-      </div>
-      <form onSubmit={submit} className="panel space-y-5 p-6 sm:p-8">
-        <div>
-          <label htmlFor="name" className="label">Display name</label>
-          <input id="name" className="field" value={name} onChange={(e) => setName(e.target.value)} />
-        </div>
-        <fieldset>
-          <legend className="label">Role</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {([['admin', 'Administrator', 'All departments, assignment and analytics', ShieldCheck], ['officer', 'Department officer', 'Your department’s queue and workspace', Building2]] as const).map(([v, l, d, Icon]) => (
-              <button type="button" key={v} onClick={() => setRole(v)} aria-pressed={role === v}
-                className={clsx('rounded-xl border p-4 text-left transition-colors', role === v ? 'border-cyan bg-cyan/10' : 'border-line-2 hover:border-cyan/40')}>
-                <Icon className="size-5 text-fg" />
-                <p className="mt-2 text-sm font-semibold">{l}</p>
-                <p className="mt-0.5 text-xs text-muted">{d}</p>
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        {role === 'officer' && (
-          <fieldset>
-            <legend className="label">Department</legend>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {DEPARTMENTS.map((d) => {
-                const M = DEPT_META[d]
-                return (
-                  <button type="button" key={d} onClick={() => setDept(d)} aria-pressed={dept === d} className={clsx('flex items-center gap-2 rounded-xl border px-3 py-2 text-sm', dept === d ? 'border-cyan bg-cyan/10' : 'border-line-2 text-muted hover:text-fg')}>
-                    <M.icon className="size-4" style={{ color: M.color }} />{d}
-                  </button>
-                )
-              })}
-            </div>
-          </fieldset>
-        )}
-        <button className="btn btn-primary w-full py-3">Enter command centre (demo) <ArrowRight className="size-4" /></button>
-      </form>
-    </div>
+    <Section variant="transparent" paddingBlock={10} paddingInline={6}>
+      <section className="mx-auto max-w-[440px]">
+        <Card padding={6} elevation="low">
+          <form onSubmit={submit}>
+            <VStack gap={5}>
+              <VStack gap={1}>
+                <Heading level={1}>Official sign-in</Heading>
+                <Text type="body" color="secondary">The command centre is for grievance-cell staff and department officers. Choose a role to explore it.</Text>
+              </VStack>
+              <Banner status="warning" title="Demo sign-in" description="There is no real authentication. No password is checked and nothing is sent to a server. A production deployment needs backend authentication and role-based access control." />
+              <TextInput label="Display name" value={name} onChange={(v) => setName(v)} />
+              <VStack gap={2}>
+                <Text type="label">Role</Text>
+                <SegmentedControl label="Role" layout="fill" value={role} onChange={(v) => setRole(v as DemoRole)}>
+                  <SegmentedControlItem value="admin" label="Administrator" icon={<Icon icon={ShieldCheck} size="sm" />} />
+                  <SegmentedControlItem value="officer" label="Department officer" icon={<Icon icon={Building2} size="sm" />} />
+                </SegmentedControl>
+                <Text type="supporting" color="secondary">{role === 'admin' ? 'All departments, assignment and analytics.' : 'Your department’s queue and workspace.'}</Text>
+              </VStack>
+              {role === 'officer' && (
+                <Selector label="Department" value={dept} onChange={(v) => v && setDept(v as Department)} options={DEPARTMENTS.map((d) => ({ value: d, label: d }))} />
+              )}
+              <Button type="submit" variant="primary" size="lg" label="Enter command centre (demo)" endContent={<Icon icon={ArrowRight} size="sm" />} />
+            </VStack>
+          </form>
+        </Card>
+      </section>
+    </Section>
   )
 }

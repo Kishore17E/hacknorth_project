@@ -9,7 +9,7 @@ export function ThemeApplier() {
   useEffect(() => {
     const t = settings.theme === 'auto' ? 'light' : settings.theme
     document.documentElement.dataset.theme = t
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#12161F' : '#F8F7F3')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#1C1A19' : '#F5F3F0')
     setResolvedTheme(t)
   }, [settings.theme, pathname, setResolvedTheme])
   return null

@@ -10,6 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@astryxdesign/cli": "0.7.28",
+    "@astryxdesign/core": "0.7.28",
+    "@astryxdesign/theme-stone": "0.7.28",
+    "@heroicons/react": "2.2.0",
     "axios": "^1.22.0",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.3",
