@@ -56,8 +56,12 @@ Status changes and review edits commit together. Review notes stay out of the ci
 The demo API has no access control. Anyone with API access can read notes. Use only synthetic data.
 Missing references return 404. Invalid payloads and self-references return 422.
 
-## Planned routes
+## GET /api/dashboard/stats
 
-- GET /api/dashboard/stats
+Optional days (0 for all time, up to 36500) and repeated departments parameters filter by submission time and officer-corrected department. For example, /api/dashboard/stats?days=7&departments=Water&departments=Roads.
+
+Returns total, open_count and repeat_groups. Each group includes locality, department, summary of the latest report, references, report_count, open_count, latest_at and reported_after_resolution. Open excludes resolved and closed. After-resolution flags compare the latest submission with earlier resolved_at times in the filtered group.
+
+Process reports in ID order. Require the same normalized locality and an existing match or officer confirmation between every pair. Conflicting known departments and officer rejections block pairing. Prefer the group with the strongest weakest match. Groups are disjoint and need at least two reports. These are review candidates, not counts of distinct citizens or proof of a recurring incident. No records are merged.
 
 Mock mode is the default. API mode supports submission, listing, tracking, status history and similarity search.

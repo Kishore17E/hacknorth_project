@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from app.database.store import DEFAULT_DB, open_store
 from app.routes.petitions import router
+from app.routes.dashboard import router as dashboard_router
 
 
 class HealthResponse(BaseModel):
@@ -35,6 +36,7 @@ def create_app(db_path=DEFAULT_DB):
         return HealthResponse(status="ok")
 
     api.include_router(router)
+    api.include_router(dashboard_router)
     return api
 
 

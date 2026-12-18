@@ -182,3 +182,55 @@ def test_review_invalid_is_atomic(tmp_path, payload, expected):
     before = call(db, json=sample).json()
     assert call(db, "PATCH", "/CP-0001/review", json=payload).status_code == expected
     assert call(db, "GET", "/CP-0001").json() == before
+
+
+def test_dashboard_repeat_reports(tmp_path):
+    db = tmp_path / "dashboard.db"
+
+    def stats(params=None):
+        async def run():
+            app = create_app(db)
+            async with app.router.lifespan_context(app):
+                async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),
+                                             base_url="http://test") as client:
+                    return await client.get("/api/dashboard/stats", params=params)
+        return asyncio.run(run())
+
+    assert stats().json() == {"total": 0, "open_count": 0, "repeat_groups": []}
+    first = call(db, json=sample).json()["id"]
+    call(db, "PATCH", f"/{first}/status", json={"status": "resolved"})
+    second = call(db, json=sample | {"locality": "ANNA   NAGAR"}).json()["id"]
+    call(db, json=sample | {"locality": "Other Town"})
+    call(db, json=sample | {"text": "The drinking water smells of sewage."})
+    data = stats({"days": 7}).json()
+    assert data["total"] == 4 and data["open_count"] == 3
+    group, = data["repeat_groups"]
+    assert group["references"] == [second, first]
+    assert group["report_count"] == 2 and group["open_count"] == 1
+    assert group["reported_after_resolution"] is True
+    assert stats({"departments": "Police"}).json()["repeat_groups"] == []
+    assert stats({"departments": "Other"}).status_code == 422
+    assert stats({"days": -1}).status_code == 422
+    for decision, count in [("rejected", 0), ("confirmed", 1)]:
+        response = call(db, "PATCH", f"/{second}/review", json={
+            "duplicate_reference": first, "duplicate_decision": decision,
+        })
+        assert response.status_code == 200
+        assert len(stats().json()["repeat_groups"]) == count
+    call(db, "PATCH", f"/{second}/review", json={"department": "Police"})
+    assert stats().json()["repeat_groups"] == []
+
+
+def test_dashboard_avoids_chaining(tmp_path):
+    from app.models.petition import Petition
+    from app.routes.dashboard import repeat_groups
+
+    p = Petition(**call(tmp_path / "chain.db", json=sample).json())
+    def linked(i, earlier):
+        return p.model_copy(update={"id": i, "similar": [{"id": earlier, "similarity": 0.9}]})
+
+    b = linked("CP-0002", p.id)
+    c = linked("CP-0003", b.id)
+    groups = repeat_groups([c, b, p])
+    assert [g.references for g in groups] == [[b.id, p.id]]
+    assert not groups[0].reported_after_resolution

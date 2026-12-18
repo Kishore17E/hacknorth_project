@@ -6,6 +6,7 @@ import { PageHeader } from '../../components/layout/PageHeader'
 import { BaseMap } from '../../components/maps/BaseMap'
 import { ClusteredMarkers } from '../../components/maps/ClusteredMarkers'
 import { PetitionTable } from '../../components/petitions/PetitionTable'
+import { RepeatReports } from '../../components/petitions/RepeatReports'
 import { TriageCard } from '../../components/petitions/TriageCard'
 import { useQuickActions } from '../../hooks/useQuickActions'
 import { STATUS_META } from '../../utils/meta'
@@ -35,6 +36,9 @@ export default function Dashboard() {
   const [depts, setDepts] = useState<Department[]>(settings.myDepartments)
 
   const ps = useMemo(() => applyRange(petitions, { rangeDays: range || null, departments: depts }), [petitions, range, depts])
+  const filters = new URLSearchParams({ days: String(range) })
+  for (const d of scopedDepartment ? [scopedDepartment] : depts) filters.append('departments', d)
+  const scopeVisible = !scopedDepartment || !depts.length || depts.includes(scopedDepartment)
   const o = useMemo(() => overview(ps), [ps])
   const urgent = useMemo(
     () => ps.filter((p) => isOpen(p) && ['Critical', 'High'].includes(officialUrgency(p))).sort((a, b) => (b.reopened_count ?? 0) - (a.reopened_count ?? 0) || URGENCY_META[officialUrgency(a)].rank - URGENCY_META[officialUrgency(b)].rank || slaInfo(a).remainingH - slaInfo(b).remainingH).slice(0, 7),
@@ -116,6 +120,10 @@ export default function Dashboard() {
           </>
         )}
       </div>
+
+      {!IS_MOCK && !firstLoad && scopeVisible && (
+        <RepeatReports key={filters.toString() + ':' + loadedAt?.getTime()} query={filters.toString()} />
+      )}
 
       {/* needs attention */}
       {!firstLoad && (attention.overdue.length + attention.unassigned.length + attention.nearing.length > 0) && (

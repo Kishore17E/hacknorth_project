@@ -10,7 +10,7 @@ Use synthetic examples only. The app starts in **mock mode** with sample data so
 
 In **API mode**, FastAPI accepts complaints and SQLite stores them locally. Officers can list cases, look up a reference code and update status with a note. English keyword rules suggest one of six departments and explain the priority. Other supported languages go to manual review with urgency marked unassessed.
 
-The API compares each report with earlier reports in the same locality. Officers review candidate matches. Trained department classification and validated repeat-incident detection are still pending.
+The API compares each report with earlier reports in the same locality. Officers review candidate matches. In API mode, the officer dashboard groups related reports from the same locality and flags reports submitted after an earlier resolution. Open a group to inspect individual petitions. Officer rejections separate pairs on refresh. These are candidates for investigation. Trained department classification and independent validation of recurrence remain pending.
 
 ### Optional multilingual matching
 
