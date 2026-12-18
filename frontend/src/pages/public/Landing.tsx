@@ -1,4 +1,4 @@
-import { ChevronRight, Search } from 'lucide-react'
+import { Check, ChevronRight, Search } from 'lucide-react'
 import { useMemo, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
@@ -9,7 +9,7 @@ import { setLanguage } from '../../i18n'
 import { LANGUAGES } from '../../i18n/languages'
 import { IS_MOCK } from '../../services/config'
 import { DEPARTMENTS } from '../../types/petition'
-import { isOpen } from '../../utils/analytics'
+import { isOpen, officialDepartment } from '../../utils/analytics'
 import { DEPT_META } from '../../utils/meta'
 import { timeAgo } from '../../utils/format'
 
@@ -46,6 +46,9 @@ export default function Landing() {
     }
   }, [petitions])
   const recent = useMemo(() => [...petitions].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 4), [petitions])
+  const fixedAt = (p: (typeof petitions)[number]) => p.resolved_at ?? p.updated_at ?? p.created_at
+  const fixed = useMemo(() => petitions.filter((p) => p.status === 'Resolved' || p.status === 'Closed')
+    .sort((a, b) => fixedAt(b).localeCompare(fixedAt(a))).slice(0, 3), [petitions])
 
   const track = (e: FormEvent) => {
     e.preventDefault()
@@ -70,6 +73,22 @@ export default function Landing() {
         </div>
       </div>
 
+      <div className="front-side">
+      {fixed.length > 0 && <section className="fixed-list" aria-labelledby="fixed-title">
+        <h2 id="fixed-title">{english ? 'Recently fixed' : t('status.Resolved')}</h2>
+        <ul>
+          {fixed.map((p) => {
+            const dept = officialDepartment(p)
+            return <li key={p.reference_code}>
+              <Check size={16} strokeWidth={2.4} aria-hidden />
+              <div>
+                <p dir="auto">{p.summary}</p>
+                <small>{[p.location_name?.split(',')[0], dept && t('dept.' + dept), timeAgo(fixedAt(p))].filter(Boolean).join(', ')}</small>
+              </div>
+            </li>
+          })}
+        </ul>
+      </section>}
       <aside className="track-box" aria-labelledby="track-title">
         <h2 id="track-title">{english ? 'Already reported?' : t('landing.ctaTrack')}</h2>
         <p>{english ? 'Enter the reference number from your receipt.' : t('track.placeholder')}</p>
@@ -85,6 +104,7 @@ export default function Landing() {
         </dl>
         <p className="mt-3 text-[13px] text-dim">{IS_MOCK ? t('landing.statsNote') : t('landing.statsLive')}</p>
       </aside>
+      </div>
     </section>
 
     <section className="scripts" aria-labelledby="scripts-title">
