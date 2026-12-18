@@ -11,25 +11,25 @@ import { StatusBadge, UrgencyBadge } from '../ui/Badges'
 
 const CELL = 58 // px grid for clustering
 
-// Ink markers: urgency is weight (ink fill for Critical, an outline for the rest), never a colour.
 function dotIcon(u: Urgency, selected: boolean) {
+  const c = URGENCY_META[u].color
   const size = selected ? 22 : 16
-  const fill = u === 'Critical' ? 'var(--cp-fg)' : u === 'High' ? 'var(--cp-muted)' : 'var(--cp-card)'
-  const edge = u === 'Low' ? 'var(--cp-dim)' : 'var(--cp-fg)'
   return L.divIcon({
     className: 'cp-marker',
     iconSize: [size, size],
-    html: `<span style="display:block;width:${size}px;height:${size}px;border-radius:50%;background:${fill};border:2px solid ${edge};box-shadow:0 0 0 2px var(--cp-card)"></span>`,
+    html: `<span style="position:relative;display:block;width:${size}px;height:${size}px">
+      ${u === 'Critical' ? `<span style="position:absolute;inset:0;border-radius:50%;background:${c};opacity:.45;animation:pulse-ring 2.2s infinite"></span>` : ''}
+      <span style="position:absolute;inset:2px;border-radius:50%;background:${c};border:2px solid var(--cp-card);box-shadow:0 0 0 1px ${c}88,0 0 12px ${c}aa"></span></span>`,
   })
 }
 
 function clusterIcon(n: number, u: Urgency) {
+  const c = URGENCY_META[u].color
   const size = n >= 10 ? 46 : n >= 5 ? 40 : 34
-  const crit = u === 'Critical'
   return L.divIcon({
     className: 'cp-marker',
     iconSize: [size, size],
-    html: `<span style="display:grid;place-items:center;width:${size}px;height:${size}px;border-radius:50%;background:${crit ? 'var(--cp-fg)' : 'var(--cp-card)'};border:1.5px solid var(--cp-fg);color:${crit ? 'var(--cp-bg)' : 'var(--cp-fg)'};font:600 13px var(--font-body);font-variant-numeric:tabular-nums">${n}</span>`,
+    html: `<span style="display:grid;place-items:center;width:${size}px;height:${size}px;border-radius:50%;background:radial-gradient(circle,var(--cp-card) 55%,${c}33 56%);border:1.5px solid ${c};color:var(--cp-fg);font:600 13px Inter,sans-serif;box-shadow:0 0 18px ${c}55">${n}</span>`,
   })
 }
 
@@ -37,14 +37,14 @@ export function PetitionPopup({ p }: { p: Petition }) {
   return (
     <div className="w-60 text-fg">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[12px] text-muted">{p.reference_code}</span>
+        <span className="font-mono text-[11px] text-muted">{p.reference_code}</span>
         <UrgencyBadge urgency={officialUrgency(p)} />
       </div>
       <p className="mt-2 text-sm leading-snug font-medium">{p.summary}</p>
-      <p className="mt-1 text-xs text-muted">{officialDepartment(p) ?? 'Unclassified'}, {p.location_name}, {fmtDate(p.created_at)}</p>
+      <p className="mt-1 text-xs text-muted">{officialDepartment(p) ?? 'Unclassified'} · {p.location_name} · {fmtDate(p.created_at)}</p>
       <div className="mt-2.5 flex items-center justify-between">
         <StatusBadge status={p.status} />
-        <Link to={`/admin/petitions/${p.reference_code}`} className="inline-flex items-center gap-1 text-xs font-medium !text-fg">Open <ArrowUpRight className="size-3" /></Link>
+        <Link to={`/admin/petitions/${p.reference_code}`} className="inline-flex items-center gap-1 text-xs font-medium !text-cyan">Open <ArrowUpRight className="size-3" /></Link>
       </div>
     </div>
   )

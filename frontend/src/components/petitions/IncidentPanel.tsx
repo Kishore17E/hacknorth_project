@@ -66,7 +66,7 @@ export function IncidentPanel({ p, matches, onChanged }: { p: Petition; matches:
       <header className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3.5">
         <Network className="size-4 text-violet" />
         <h2 className="text-[15px] font-semibold">{p.incident_id ? `Incident ${p.incident_id}` : 'Merge into one incident'}</h2>
-        {p.incident_id && <span className="rounded-md bg-violet/15 px-1.5 py-0.5 text-[12px] font-semibold text-violet ">{members.length} petitions</span>}
+        {p.incident_id && <span className="rounded-md bg-violet/15 px-1.5 py-0.5 text-[10px] font-semibold text-violet uppercase">{members.length} petitions</span>}
         {candidates.length > 0 && <button onClick={openMerge} className="btn btn-primary btn-sm ml-auto"><GitMerge className="size-3.5" />{p.incident_id ? 'Add similar petitions' : 'Confirm same incident & merge'}</button>}
       </header>
       {p.incident_id ? (
@@ -76,7 +76,7 @@ export function IncidentPanel({ p, matches, onChanged }: { p: Petition; matches:
             {members.sort((a) => (a.reference_code === leadRef ? -1 : 1)).map((m) => (
               <li key={m.reference_code} className="flex flex-wrap items-center gap-3 px-5 py-3 text-sm">
                 {m.reference_code === leadRef ? <Star className="size-4 fill-current text-gold" aria-label="Lead petition" /> : <span className="size-4" />}
-                <Link to={`/admin/petitions/${m.reference_code}`} className="font-mono text-xs text-fg hover:underline">{m.reference_code}</Link>
+                <Link to={`/admin/petitions/${m.reference_code}`} className="font-mono text-xs text-cyan hover:underline">{m.reference_code}</Link>
                 <span className="min-w-0 flex-1 truncate">{m.summary}</span>
                 <span className="text-xs text-dim">{m.location_name?.split(',')[0]}</span>
                 <StatusBadge status={m.status} />
@@ -90,7 +90,7 @@ export function IncidentPanel({ p, matches, onChanged }: { p: Petition; matches:
       )}
 
       <Modal open={open} onClose={() => setOpen(false)} title="Merge into one incident" wide>
-        <p className="text-sm text-muted">Lead petition: <span className="font-mono text-fg">{lead.reference_code}</span>. Selected petitions take its team{lead.assignee ? ` (${lead.assignee})` : ''} and status ({lead.status}). Nothing is deleted.</p>
+        <p className="text-sm text-muted">Lead petition: <span className="font-mono text-cyan">{lead.reference_code}</span>. Selected petitions take its team{lead.assignee ? ` (${lead.assignee})` : ''} and status ({lead.status}). Nothing is deleted.</p>
         <ul className="mt-4 max-h-80 space-y-2 overflow-auto">
           {candidates.map((m) => {
             const full = allPetitions.find((x) => x.reference_code === m.reference_code)
@@ -99,9 +99,9 @@ export function IncidentPanel({ p, matches, onChanged }: { p: Petition; matches:
                 <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line p-3 hover:border-cyan/40">
                   <input type="checkbox" className="mt-1 size-4 accent-[var(--cp-accent)]" checked={pick.has(m.reference_code)} onChange={(e) => setPick((s) => { const n = new Set(s); if (e.target.checked) n.add(m.reference_code); else n.delete(m.reference_code); return n })} />
                   <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-2 text-xs"><span className="font-mono text-fg">{m.reference_code}</span><span className="rounded bg-violet/15 px-1.5 font-mono text-violet">{Math.round(m.similarity * 100)}% similar</span>{p.review?.duplicate_decisions?.[m.reference_code] === 'confirmed' && <span className="text-ok">confirmed duplicate</span>}{full?.incident_id && <span className="text-med">already in {full.incident_id}</span>}</span>
+                    <span className="flex flex-wrap items-center gap-2 text-xs"><span className="font-mono text-cyan">{m.reference_code}</span><span className="rounded bg-violet/15 px-1.5 font-mono text-violet">{Math.round(m.similarity * 100)}% similar</span>{p.review?.duplicate_decisions?.[m.reference_code] === 'confirmed' && <span className="text-ok">confirmed duplicate</span>}{full?.incident_id && <span className="text-med">already in {full.incident_id}</span>}</span>
                     <span className="mt-1 block text-sm">{m.summary}</span>
-                    <span className="text-xs text-dim">{m.location_name}, {full ? officialDepartment(full) : m.department}, {m.status}</span>
+                    <span className="text-xs text-dim">{m.location_name} · {full ? officialDepartment(full) : m.department} · {m.status}</span>
                   </span>
                 </label>
               </li>

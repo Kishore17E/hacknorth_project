@@ -49,6 +49,7 @@ export default function Transparency() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6">
+      <p className="eyebrow">{t('nav.transparency')}</p>
       <h1 className="mt-1.5 text-3xl font-semibold sm:text-4xl">{t('transparency.title')}</h1>
       <p className="mt-2 max-w-3xl text-muted">{t('transparency.lead')}</p>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-dim"><ShieldCheck className="size-4 text-ok" />{t('transparency.privacy')} {IS_MOCK && <DemoTag label={t('transparency.demo')} />}</p>
@@ -64,7 +65,7 @@ export default function Transparency() {
               { icon: Star, label: t('transparency.rating'), value: s.rating == null ? '—' : `${s.rating.toFixed(1)} / 5`, hint: s.rating == null ? t('transparency.noRatings') : t('transparency.ratings', { n: s.rated }) },
             ].map((k) => (
               <div key={k.label} className="panel p-4">
-                <div className="flex items-start justify-between gap-2"><span className="text-[13px] font-medium text-muted">{k.label}</span><k.icon className="size-[18px] text-fg" /></div>
+                <div className="flex items-start justify-between gap-2"><span className="text-[13px] font-medium text-muted">{k.label}</span><k.icon className="size-[18px] text-cyan" /></div>
                 <p className="mt-2 font-display text-[28px] leading-none font-bold">{k.value}</p>
                 {k.hint && <p className="mt-2 text-xs text-dim">{k.hint}</p>}
               </div>
@@ -89,18 +90,18 @@ export default function Transparency() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
             <div className="panel p-5">
-              <h2 className="text-[19px] font-semibold">{t('transparency.trend')}</h2>
+              <h2 className="font-semibold">{t('transparency.trend')}</h2>
               <p className="mb-3 text-xs text-dim">{t('transparency.trendHint')}</p>
               <TrendArea data={timeSeries(ps, 90, 'week')} />
             </div>
             <div className="panel p-5">
-              <h2 className="text-[19px] font-semibold">{t('transparency.topIssues')}</h2>
+              <h2 className="font-semibold">{t('transparency.topIssues')}</h2>
               <ul className="mt-3 space-y-2">
                 {s.cats.map(([c, n]) => <li key={c} className="flex items-center gap-3 text-sm"><span className="w-40 truncate text-muted">{c}</span><span className="h-2 flex-1 rounded-full bg-tint/10"><span className="block h-full rounded-full bg-cyan" style={{ width: `${(n / (s.cats[0]?.[1] || 1)) * 100}%` }} /></span><span className="w-6 text-right tabular-nums">{n}</span></li>)}
               </ul>
-              <h2 className="mt-6 text-[19px] font-semibold">{t('transparency.areas')}</h2>
+              <h2 className="mt-6 font-semibold">{t('transparency.areas')}</h2>
               <ul className="mt-3 space-y-1.5 text-sm">
-                {s.areas.map(([a, v]) => <li key={a} className="flex justify-between gap-3"><span className="text-muted">{a}</span><span className="tabular-nums">{v.n}, <span className="text-ok">{Math.round((v.done / v.n) * 100)}% {t('transparency.resolvedShort')}</span></span></li>)}
+                {s.areas.map(([a, v]) => <li key={a} className="flex justify-between gap-3"><span className="text-muted">{a}</span><span className="tabular-nums">{v.n} · <span className="text-ok">{Math.round((v.done / v.n) * 100)}% {t('transparency.resolvedShort')}</span></span></li>)}
               </ul>
             </div>
           </div>

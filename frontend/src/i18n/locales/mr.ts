@@ -165,7 +165,7 @@ const t = {
     "footerOfficials": "अधिकारी",
     "footerContact": "संपर्क",
     "footerContactText": "तक्रार कक्ष हेल्पलाइन (डेमो): 1800-000-0000",
-    "footerBuilt": "टीम CODENOVA ने तयार केले, HackNorth: Polar Edition, Track 1, PS 1.3",
+    "footerBuilt": "टीम CODENOVA ने तयार केले · HackNorth: Polar Edition · Track 1, PS 1.3",
     "footerDemo": "कृत्रिम डेमो डेटावर चालू आहे.",
     "footerLive": "CivicPulse बॅकएंडशी जोडलेले."
   },
@@ -203,7 +203,7 @@ const t = {
     "evidenceHint": "फोटो कर्मचाऱ्यांना समस्या समजण्यास मदत करतात. त्यांचे आपोआप विश्लेषण होत नाही.",
     "dropHere": "फोटो येथे ओढा, किंवा",
     "browse": "ब्राउझ करा",
-    "photosRule": "JPG, PNG, WebP किंवा HEIC, जास्तीत जास्त {{max}} फोटो, प्रत्येकी {{size}} MB (मोठे फोटो आपोआप लहान केले जातात)",
+    "photosRule": "JPG, PNG, WebP किंवा HEIC · जास्तीत जास्त {{max}} फोटो · प्रत्येकी {{size}} MB (मोठे फोटो आपोआप लहान केले जातात)",
     "choosePhotos": "फोटो निवडा",
     "takePhoto": "फोटो काढा",
     "preparing": "फोटो तयार होत आहेत…",

@@ -45,7 +45,7 @@ function QuickAssign({ p, dept }: { p: Petition; dept: Department }) {
     <select aria-label={`Assign ${p.reference_code}`} disabled={busy} value={p.assignee ?? ''} onChange={(e) => assign(e.target.value)} onClick={(e) => e.stopPropagation()}
       className={clsx('field h-8 w-40 py-0 pr-7 text-xs', !p.assignee && 'border-high/50 text-high')}>
       <option value="">{busy ? 'Assigning…' : 'Unassigned'}</option>
-      {[1, 2, 3, 4, 5].map((z) => <option key={z}>{`${dept} field team, Zone ${z}`}</option>)}
+      {[1, 2, 3, 4, 5].map((z) => <option key={z}>{`${dept} field team · Zone ${z}`}</option>)}
       {p.assignee && !p.assignee.startsWith(dept) && <option>{p.assignee}</option>}
     </select>
   )
@@ -70,12 +70,12 @@ function Overview({ petitions }: { petitions: Petition[] }) {
               <span className="absolute inset-x-0 top-0 h-1" style={{ background: m.color }} />
               <div className="flex items-center gap-3">
                 <span className="grid size-11 place-items-center rounded-xl" style={{ background: `${m.color}1c`, color: m.color }}><m.icon className="size-5" /></span>
-                <div><h2 className="text-[19px] font-semibold">{d}</h2><p className="text-xs text-muted">{open.length} open, {ps.length} total</p></div>
-                <ArrowUpRight className="ml-auto size-4 text-dim transition-colors group-hover:text-fg" />
+                <div><h2 className="font-semibold">{d}</h2><p className="text-xs text-muted">{open.length} open · {ps.length} total</p></div>
+                <ArrowUpRight className="ml-auto size-4 text-dim transition-colors group-hover:text-cyan" />
               </div>
               <div className="mt-4 grid grid-cols-4 gap-2 text-center">
                 {[{ l: 'Critical', v: crit, c: 'text-crit' }, { l: 'Overdue', v: overdue, c: 'text-high' }, { l: 'Unassigned', v: unassigned, c: 'text-med' }, { l: 'Resolved', v: `${r.rate}%`, c: 'text-ok' }].map((x) => (
-                  <div key={x.l} className="rounded-lg bg-bg-2/60 py-2"><p className={clsx('font-display text-lg font-semibold tabular-nums', x.c)}>{x.v}</p><p className="text-[12px] text-dim">{x.l}</p></div>
+                  <div key={x.l} className="rounded-lg bg-bg-2/60 py-2"><p className={clsx('font-display text-lg font-semibold tabular-nums', x.c)}>{x.v}</p><p className="text-[10px] text-dim">{x.l}</p></div>
                 ))}
               </div>
             </Link>
@@ -124,10 +124,11 @@ export default function Departments() {
       <div className="flex flex-wrap items-center gap-4">
         <span className="grid size-14 place-items-center rounded-2xl" style={{ background: `${m.color}1f`, color: m.color }}><m.icon className="size-7" /></span>
         <div>
+          <p className="eyebrow">Department workspace</p>
           <h1 className="text-2xl font-semibold sm:text-[28px]">{d}</h1>
         </div>
         <div className="ml-auto flex flex-wrap gap-1.5">
-          {DEPARTMENTS.map((x) => <button key={x} onClick={() => navigate(`/admin/departments/${x}`)} aria-pressed={x === d} className={clsx('rounded-full border px-3 py-1 text-xs', x === d ? 'border-transparent text-bg' : 'border-line-2 text-muted hover:text-fg')} style={x === d ? { background: DEPT_META[x].color } : undefined}>{x}</button>)}
+          {DEPARTMENTS.map((x) => <button key={x} onClick={() => navigate(`/admin/departments/${x}`)} aria-pressed={x === d} className={clsx('rounded-full border px-3 py-1 text-xs', x === d ? 'border-transparent text-white' : 'border-line-2 text-muted hover:text-fg')} style={x === d ? { background: DEPT_META[x].color } : undefined}>{x}</button>)}
         </div>
       </div>
 
@@ -140,22 +141,22 @@ export default function Departments() {
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatCard label="Open" value={data.open.length} icon={Clock} color={m.color} />
-        <StatCard label="Critical open" value={data.crit} icon={Siren} />
-        <StatCard label="Past demo SLA" value={data.overdue} icon={AlarmClock} />
-        <StatCard label="Resolved / closed" value={data.resolved} icon={CheckCircle2} />
+        <StatCard label="Critical open" value={data.crit} icon={Siren} color="#FF5D6C" />
+        <StatCard label="Past demo SLA" value={data.overdue} icon={AlarmClock} color="#FF9A4D" />
+        <StatCard label="Resolved / closed" value={data.resolved} icon={CheckCircle2} color="#3DDC97" />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <Panel title="Priority queue" subtitle="Open petitions by urgency, then time left against the demo SLA" bodyClass="p-0">
           <div className="max-h-[520px] overflow-auto">
             <table className="w-full min-w-[640px] text-sm">
-              <thead className="sticky top-0 bg-card"><tr className="border-b border-line text-left text-[12px] text-dim "><th className="px-4 py-2.5 font-medium">Petition</th><th className="px-4 py-2.5 font-medium">Urgency</th><th className="px-4 py-2.5 font-medium">SLA</th><th className="px-4 py-2.5 font-medium">Status</th><th className="px-4 py-2.5 font-medium">Assign</th></tr></thead>
+              <thead className="sticky top-0 bg-card"><tr className="border-b border-line text-left text-[11px] tracking-wider text-dim uppercase"><th className="px-4 py-2.5 font-medium">Petition</th><th className="px-4 py-2.5 font-medium">Urgency</th><th className="px-4 py-2.5 font-medium">SLA</th><th className="px-4 py-2.5 font-medium">Status</th><th className="px-4 py-2.5 font-medium">Assign</th></tr></thead>
               <tbody className="divide-y divide-line">
                 {data.queue.map((p) => {
                   const s = slaInfo(p)
                   return (
                     <tr key={p.reference_code} className="cursor-pointer hover:bg-tint/[0.03]" onClick={() => navigate(`/admin/petitions/${p.reference_code}`)}>
-                      <td className="max-w-[280px] px-4 py-2.5"><p className="truncate font-medium">{p.summary}</p><p className="text-[12px] text-dim">{p.reference_code}, {p.location_name?.split(',')[0]}, {timeAgo(p.created_at)}</p></td>
+                      <td className="max-w-[280px] px-4 py-2.5"><p className="truncate font-medium">{p.summary}</p><p className="text-[11px] text-dim">{p.reference_code} · {p.location_name?.split(',')[0]} · {timeAgo(p.created_at)}</p></td>
                       <td className="px-4 py-2.5"><UrgencyBadge urgency={officialUrgency(p)} /></td>
                       <td className={clsx('px-4 py-2.5 text-xs whitespace-nowrap tabular-nums', s.overdue ? 'font-medium text-crit' : s.nearing ? 'text-high' : 'text-muted')}>{fmtRemaining(s.remainingH)}</td>
                       <td className="px-4 py-2.5"><StatusBadge status={p.status} /></td>

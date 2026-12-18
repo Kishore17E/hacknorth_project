@@ -45,7 +45,7 @@ export default function PendingQueue() {
         <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {STATUSES.map((s) => (
             <button key={s} onClick={() => ['Submitted', 'Under Review', 'Assigned', 'In Progress'].includes(s) && setTab(s as Tab)} className="text-left">
-              <div className="flex justify-between text-xs"><span className="text-muted">{s}</span><span className="tabular-nums">{counts[s] ?? 0} <span className="text-dim">({Math.round(((counts[s] ?? 0) / total) * 100)}%)</span></span></div>
+              <div className="flex justify-between text-xs"><span className="text-muted">{s}</span><span className="font-mono">{counts[s] ?? 0} <span className="text-dim">({Math.round(((counts[s] ?? 0) / total) * 100)}%)</span></span></div>
               <div className="mt-1.5 h-2 rounded-full bg-tint/10"><div className="h-full rounded-full" style={{ width: `${((counts[s] ?? 0) / total) * 100}%`, background: `linear-gradient(90deg, ${STATUS_META[s].color}, color-mix(in srgb, ${STATUS_META[s].color} 50%, var(--cp-accent)))` }} /></div>
             </button>
           ))}
@@ -53,11 +53,11 @@ export default function PendingQueue() {
       </section>
 
       <Tabs label="Queue stages" value={tab} onChange={setTab} tabs={[
-        ...(reopened.length ? [{ id: 'Reopened' as const, label: 'Reopened by citizen', icon: RotateCcw, count: reopened.length }] : []),
-        { id: 'Submitted', label: 'Awaiting triage', icon: Inbox, count: counts.Submitted },
-        { id: 'Under Review', label: 'Under review', icon: ClipboardList, count: counts['Under Review'] },
-        { id: 'Assigned', label: 'Assigned', icon: UserCheck, count: counts.Assigned },
-        { id: 'In Progress', label: 'In progress', icon: Hammer, count: counts['In Progress'] },
+        ...(reopened.length ? [{ id: 'Reopened' as const, label: 'Reopened by citizen', icon: RotateCcw, count: reopened.length, tone: '#DC2626' }] : []),
+        { id: 'Submitted', label: 'Awaiting triage', icon: Inbox, count: counts.Submitted, tone: '#92A4B8' },
+        { id: 'Under Review', label: 'Under review', icon: ClipboardList, count: counts['Under Review'], tone: '#D08A2C' },
+        { id: 'Assigned', label: 'Assigned', icon: UserCheck, count: counts.Assigned, tone: '#A78BFA' },
+        { id: 'In Progress', label: 'In progress', icon: Hammer, count: counts['In Progress'], tone: '#FFC857' },
       ]} />
 
       <div className="panel flex flex-col gap-3 p-3 md:flex-row md:items-center">
@@ -69,7 +69,7 @@ export default function PendingQueue() {
       {loading && !petitions.length ? (
         <div className="grid gap-3 lg:grid-cols-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-44 rounded-2xl" />)}</div>
       ) : list.length ? (
-        <div className="grid gap-x-10 border-t border-line lg:grid-cols-2">{list.slice(0, 40).map((p, i) => <TriageCard key={p.reference_code} p={p} i={i} actions={actions} />)}</div>
+        <div className="grid gap-3 lg:grid-cols-2">{list.slice(0, 40).map((p, i) => <TriageCard key={p.reference_code} p={p} i={i} actions={actions} />)}</div>
       ) : <div className="panel"><EmptyState icon={<Hourglass className="size-5" />} title="This stage is empty" hint="No petitions match the current stage and filters." /></div>}
       {list.length > 40 && <p className="text-center text-xs text-dim">Showing 40 of {list.length}. Use search or department to narrow down.</p>}
     </div>

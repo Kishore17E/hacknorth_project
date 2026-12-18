@@ -74,7 +74,7 @@ export default function Dashboard() {
     <div className="space-y-6">
       <PageHeader
         eyebrow="Civic intelligence command centre"
-        title={scopedDepartment ? `Municipal Triage Overview, ${scopedDepartment}` : "Municipal Triage Overview"}
+        title={scopedDepartment ? `Municipal Triage Overview · ${scopedDepartment}` : "Municipal Triage Overview"}
         description={<>{scopedDepartment ? `What needs attention in the ${scopedDepartment} department right now.` : 'What needs attention right now, across the 6 municipal departments.'} {IS_MOCK && <DemoTag className="ml-1 align-middle" />}</>}
         actions={
           <>
@@ -87,20 +87,20 @@ export default function Dashboard() {
 
       {/* quick filters */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="field-label mr-1">Departments</span>
+        <span className="kicker mr-1">Departments</span>
         {DEPARTMENTS.map((d) => {
           const on = depts.includes(d)
           const m = DEPT_META[d]
           return (
             <button key={d} onClick={() => toggleDept(d)} aria-pressed={on}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${on ? 'border-transparent text-bg' : 'border-line-2 text-muted hover:text-fg'}`}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${on ? 'border-transparent text-white' : 'border-line-2 text-muted hover:text-fg'}`}
               style={on ? { background: m.color } : undefined}>
               <m.icon className="size-3" />{d}
             </button>
           )
         })}
-        {depts.length > 0 && <button onClick={() => setDepts([])} className="text-xs text-fg hover:underline">Clear</button>}
-        {loadedAt && <span className="ml-auto text-[12px] text-dim">Data loaded {timeAgo(loadedAt.toISOString())}</span>}
+        {depts.length > 0 && <button onClick={() => setDepts([])} className="text-xs text-cyan hover:underline">Clear</button>}
+        {loadedAt && <span className="ml-auto text-[11px] text-dim">Data loaded {timeAgo(loadedAt.toISOString())}</span>}
       </div>
 
       {/* KPIs */}
@@ -108,11 +108,11 @@ export default function Dashboard() {
         {firstLoad ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-[112px] rounded-2xl" />) : (
           <>
             <StatCard i={0} label="Total Petitions" value={o.total} icon={FileText} color="var(--cp-accent)" onClick={() => go('')} hint={IS_MOCK ? 'Synthetic demo dataset' : range ? `Last ${range} days` : 'All time'} />
-            <StatCard i={1} label="New Submissions" value={submittedCount} icon={Sparkles} onClick={() => go('status=Submitted')} hint="Awaiting initial review" />
-            <StatCard i={2} label="Critical Priority" value={o.critical} icon={AlertOctagon} onClick={() => go('urgency=Critical&status=open')} hint={`${o.high} high priority active`} />
-            <StatCard i={3} label="Pending / Assigned" value={o.pending} icon={Clock} onClick={() => go('status=open')} hint={`${assignedCount} assigned or in progress`} />
-            <StatCard i={4} label="Resolved / Closed" value={o.resolved} icon={CheckCircle2} onClick={() => go('status=Resolved')} hint={o.total ? `${Math.round((o.resolved / o.total) * 100)}% completion` : undefined} />
-            <StatCard i={5} label="Duplicate Linked" value={o.duplicates} icon={GitMerge} onClick={() => go('duplicates=1')} hint="Flagged for clerk review" />
+            <StatCard i={1} label="New Submissions" value={submittedCount} icon={Sparkles} color="#D97706" onClick={() => go('status=Submitted')} hint="Awaiting initial review" />
+            <StatCard i={2} label="Critical Priority" value={o.critical} icon={AlertOctagon} color="#DC2626" onClick={() => go('urgency=Critical&status=open')} hint={`${o.high} high priority active`} />
+            <StatCard i={3} label="Pending / Assigned" value={o.pending} icon={Clock} color="#CA8A04" onClick={() => go('status=open')} hint={`${assignedCount} assigned or in progress`} />
+            <StatCard i={4} label="Resolved / Closed" value={o.resolved} icon={CheckCircle2} color="#16A34A" onClick={() => go('status=Resolved')} hint={o.total ? `${Math.round((o.resolved / o.total) * 100)}% completion` : undefined} />
+            <StatCard i={5} label="Duplicate Linked" value={o.duplicates} icon={GitMerge} color="#7C5CD6" onClick={() => go('duplicates=1')} hint="Flagged for clerk review" />
           </>
         )}
       </div>
@@ -121,13 +121,13 @@ export default function Dashboard() {
       {!firstLoad && (attention.overdue.length + attention.unassigned.length + attention.nearing.length > 0) && (
         <section className="grid gap-3 md:grid-cols-3" aria-label="Needs attention">
           {[
-            { icon: AlarmClock, n: attention.overdue.length, t: 'past the demo SLA', cta: 'Review overdue', q: 'status=open&sort=urgency', tone: '' },
-            { icon: UserPlus, n: attention.unassigned.length, t: 'unassigned high-priority', cta: 'Assign now', q: 'status=open&urgency=Critical', tone: '' },
-            { icon: Timer, n: attention.nearing.length, t: 'nearing SLA breach', cta: 'Review now', q: 'status=open&sort=urgency', tone: '' },
+            { icon: AlarmClock, n: attention.overdue.length, t: 'past the demo SLA', cta: 'Review overdue', q: 'status=open&sort=urgency', tone: 'text-crit bg-crit/10 border-crit/30' },
+            { icon: UserPlus, n: attention.unassigned.length, t: 'unassigned high-priority', cta: 'Assign now', q: 'status=open&urgency=Critical', tone: 'text-high bg-high/10 border-high/30' },
+            { icon: Timer, n: attention.nearing.length, t: 'nearing SLA breach', cta: 'Review now', q: 'status=open&sort=urgency', tone: 'text-med bg-med/10 border-med/30' },
           ].map((c) => (
-            <div key={c.t} className={`flex items-center gap-3 border-y border-line py-3 ${c.tone}`}>
+            <div key={c.t} className={`flex items-center gap-3 rounded-2xl border px-4 py-3 ${c.tone}`}>
               <c.icon className="size-5 shrink-0" />
-              <p className="min-w-0 flex-1 text-[15px] text-fg"><span className="font-display text-[22px] font-semibold tabular-nums">{c.n}</span> {c.t}</p>
+              <p className="min-w-0 flex-1 text-sm text-fg"><span className="font-display text-lg font-bold tabular-nums">{c.n}</span> {c.t}</p>
               <button onClick={() => go(c.q)} disabled={!c.n} className="btn btn-ghost btn-sm">{c.cta}</button>
             </div>
           ))}
@@ -136,7 +136,7 @@ export default function Dashboard() {
 
       {/* urgent triage queue + department workload */}
       <div data-tour="urgent" className="grid gap-6 xl:grid-cols-[1.25fr_1fr]">
-        <Panel title="Urgent Triage Queue (Critical & High)" icon={<AlertOctagon className="size-4 text-crit" />} subtitle="Click any petition to inspect AI triage and duplicate matches" bodyClass="max-h-[680px] overflow-auto px-5"
+        <Panel title="Urgent Triage Queue (Critical & High)" icon={<AlertOctagon className="size-4 text-crit" />} subtitle="Click any petition to inspect AI triage and duplicate matches" bodyClass="max-h-[640px] space-y-3 overflow-auto p-4"
           actions={<Link to="/admin/emergency" className="btn btn-quiet btn-sm">View critical <ArrowUpRight className="size-3.5" /></Link>}>
           {firstLoad ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-36 rounded-2xl" />) : urgent.length ? urgent.slice(0, 5).map((p, i) => <TriageCard key={p.reference_code} p={p} i={i} actions={actions} />) : <p className="p-6 text-center text-sm text-muted">No open critical or high-urgency petitions.</p>}
         </Panel>
@@ -157,19 +157,20 @@ export default function Dashboard() {
             {statusCounts.map((s) => (
               <li key={s.status}>
                 <button onClick={() => go(`status=${encodeURIComponent(s.status)}`)} className="w-full text-left">
-                  <div className="flex justify-between text-sm"><span className="text-muted">{s.status}</span><span className="tabular-nums text-xs">{s.count} <span className="text-dim">({o.total ? Math.round((s.count / o.total) * 100) : 0}%)</span></span></div>
-                  <div className="mt-1.5 h-1.5 bg-line"><div className="h-full" style={{ width: `${o.total ? (s.count / o.total) * 100 : 0}%`, background: STATUS_META[s.status].color }} /></div>
+                  <div className="flex justify-between text-sm"><span className="text-muted">{s.status}</span><span className="font-mono text-xs">{s.count} <span className="text-dim">({o.total ? Math.round((s.count / o.total) * 100) : 0}%)</span></span></div>
+                  <div className="mt-1.5 h-2 rounded-full bg-tint/10"><div className="h-full rounded-full" style={{ width: `${o.total ? (s.count / o.total) * 100 : 0}%`, background: STATUS_META[s.status].color }} /></div>
                 </button>
               </li>
             ))}
           </ul>
         </Panel>
-        <Panel title="Latest Triage Activity" icon={<Activity className="size-4 text-fg" />} bodyClass="max-h-[340px] overflow-auto px-5">
+        <Panel title="Latest Triage Activity" icon={<Activity className="size-4 text-cyan" />} bodyClass="max-h-[300px] space-y-2 overflow-auto p-4">
           {activity.slice(0, 8).map((a, i) => (
-            <Link key={i} to={`/admin/petitions/${a.p.reference_code}`} className="flex items-start gap-3 border-b border-line py-3 text-[15px] transition-colors last:border-b-0 hover:bg-bg-2">
+            <Link key={i} to={`/admin/petitions/${a.p.reference_code}`} className="flex items-start gap-3 rounded-xl border border-line bg-bg-2/50 px-3 py-2.5 text-sm transition hover:border-cyan/40">
+              <span className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: STATUS_META[a.status].color }} />
               <span className="min-w-0 flex-1">
-                <span className="block">{a.status === 'Submitted' ? `New ${officialDepartment(a.p) ?? ''} petition in ${a.p.location_name?.split(',')[0]}` : a.status === 'Assigned' ? `${a.p.reference_code} assigned${a.p.assignee ? ` to ${a.p.assignee}` : ''}` : `${a.p.reference_code} moved to ${a.status}`}{(a.p.duplicate_count ?? 0) > 1 && a.status === 'Submitted' ? `, ${a.p.duplicate_count} similar linked` : ''}</span>
-                <span className="mt-0.5 block text-[13px] text-dim">{timeAgo(a.at)}</span>
+                <span className="block">{a.status === 'Submitted' ? `New ${officialDepartment(a.p) ?? ''} petition in ${a.p.location_name?.split(',')[0]}` : a.status === 'Assigned' ? `${a.p.reference_code} assigned${a.p.assignee ? ` to ${a.p.assignee}` : ''}` : `${a.p.reference_code} moved to ${a.status}`}{(a.p.duplicate_count ?? 0) > 1 && a.status === 'Submitted' ? ` · ${a.p.duplicate_count} similar linked` : ''}</span>
+                <span className="mt-0.5 block text-[11px] text-dim">{timeAgo(a.at)}</span>
               </span>
             </Link>
           ))}
@@ -189,7 +190,7 @@ export default function Dashboard() {
         </>}>
         <div className="flex flex-wrap gap-1.5 border-b border-line px-5 py-3">
           {([null, ...DEPARTMENTS] as (Department | null)[]).map((d) => (
-            <button key={d ?? 'all'} onClick={() => setQueueDept(d)} aria-pressed={queueDept === d} className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors ${queueDept === d ? 'bg-cyan text-on-accent' : 'border border-line text-muted hover:text-fg'}`}>{d ?? 'All'}</button>
+            <button key={d ?? 'all'} onClick={() => setQueueDept(d)} aria-pressed={queueDept === d} className={`rounded-lg px-3 py-1 text-xs font-medium transition ${queueDept === d ? 'bg-cyan text-on-accent' : 'border border-line text-muted hover:text-fg'}`}>{d ?? 'All'}</button>
           ))}
         </div>
         {firstLoad ? <div className="space-y-2 p-5">{[0, 1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-10" />)}</div> : <PetitionTable items={queueRows.slice(0, 10)} compact={settings.density === 'compact'} />}
@@ -197,7 +198,7 @@ export default function Dashboard() {
 
       {/* geography + performance */}
       <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
-        <Panel title="Geographic overview" icon={<MapIcon className="size-4 text-fg" />} subtitle="Open petitions on the city map" className="flex flex-col" bodyClass="relative flex-1 min-h-[340px] p-0"
+        <Panel title="Geographic overview" icon={<MapIcon className="size-4 text-cyan" />} subtitle="Open petitions on the city map" className="flex flex-col" bodyClass="relative flex-1 min-h-[340px] p-0"
           actions={<Link to="/admin/map" className="btn btn-quiet btn-sm">Hotspot map <ArrowUpRight className="size-3.5" /></Link>}>
           <div className="absolute inset-0">
             <BaseMap scrollWheelZoom={false}><ClusteredMarkers petitions={ps.filter(isOpen)} /></BaseMap>
@@ -206,7 +207,7 @@ export default function Dashboard() {
         <Panel title="Department performance" subtitle="Computed from petitions in the selected range" bodyClass="p-0">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[520px] text-sm">
-              <thead><tr className="border-b border-line text-left text-[12px] text-dim "><th className="px-5 py-3 font-medium">Department</th><th className="px-3 py-3 font-medium">Total</th><th className="px-3 py-3 font-medium">Open</th><th className="px-3 py-3 font-medium">Resolved</th><th className="px-5 py-3 font-medium">Avg. days</th></tr></thead>
+              <thead><tr className="border-b border-line text-left text-[11px] tracking-wider text-dim uppercase"><th className="px-5 py-3 font-medium">Department</th><th className="px-3 py-3 font-medium">Total</th><th className="px-3 py-3 font-medium">Open</th><th className="px-3 py-3 font-medium">Resolved</th><th className="px-5 py-3 font-medium">Avg. days</th></tr></thead>
               <tbody className="divide-y divide-line">
                 {perf.map((r) => {
                   const m = DEPT_META[r.department]

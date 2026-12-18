@@ -7,16 +7,6 @@ React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · i18next · 
 
 ---
 
-## Design system (Ink)
-
-The interface uses the **Ink** design system: white paper, black ink, one font (Epilogue), and hairline rules. Teal appears only for one meaning, "resolved". Dark mode is derived from the same tokens.
-
-- The tokens are in `src/styles/tokens.css`, and the base rules are in `src/styles/base.css`.
-- `src/index.css` maps the app's colour names (`bg-card`, `text-muted`, `text-crit` and so on) onto those tokens. Its first lines record the design decisions.
-- Urgency and status are shown by weight and fill, never by colour. Critical is solid ink, High and Medium are outlined, and Resolved is pale teal.
-- The home page's signature is the route that one real demo petition took: Report, Triage, Connect, Decide. Every value on it comes from that petition.
-- The illustrative testimonials were removed from the home page, so no invented quotes are shown, even labelled ones.
-
 ## 1. Install and run (Windows PowerShell)
 
 ```powershell

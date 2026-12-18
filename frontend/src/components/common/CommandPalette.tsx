@@ -35,7 +35,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     const pet = s
       ? petitions.filter((p) => [p.reference_code, p.summary, p.location_name ?? '', p.department ?? ''].some((v) => v.toLowerCase().includes(s))).slice(0, 8)
       : recent.map((r) => petitions.find((p) => p.reference_code === r)).filter((p): p is NonNullable<typeof p> => !!p).slice(0, 5)
-    return [...pet.map((p) => ({ type: 'petition' as const, id: p.reference_code, label: p.summary, to: `/admin/petitions/${p.reference_code}`, sub: `${p.reference_code}, ${p.location_name ?? ''}`, color: URGENCY_META[officialUrgency(p)].color })), ...pages.slice(0, s ? 5 : 6)]
+    return [...pet.map((p) => ({ type: 'petition' as const, id: p.reference_code, label: p.summary, to: `/admin/petitions/${p.reference_code}`, sub: `${p.reference_code} · ${p.location_name ?? ''}`, color: URGENCY_META[officialUrgency(p)].color })), ...pages.slice(0, s ? 5 : 6)]
   }, [q, petitions, recent, t])
 
   const go = (to: string) => { onClose(); navigate(to) }
@@ -50,16 +50,16 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-[1600] flex items-start justify-center p-4 pt-[12vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <div className="absolute inset-0 bg-scrim/60" onClick={onClose} />
-          <motion.div role="dialog" aria-label="Search" initial={{ y: -10, scale: 0.98 }} animate={{ y: 0, scale: 1 }} className="panel-solid relative w-full max-w-xl overflow-hidden shadow-card">
+          <div className="absolute inset-0 bg-[#0d1210]/60 backdrop-blur-sm" onClick={onClose} />
+          <motion.div role="dialog" aria-label="Search" initial={{ y: -10, scale: 0.98 }} animate={{ y: 0, scale: 1 }} className="panel-solid relative w-full max-w-xl overflow-hidden shadow-2xl">
             <div className="flex items-center gap-3 border-b border-line px-4">
               <Search className="size-4 text-dim" />
               <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setActive(0) }} onKeyDown={onKey} placeholder={t('nav.searchPlaceholder')} aria-label={t('common.search')}
                 className="h-14 flex-1 bg-transparent text-sm outline-none placeholder:text-dim" />
-              <kbd className="rounded border border-line-2 px-1.5 py-0.5 font-mono text-[12px] text-dim">Esc</kbd>
+              <kbd className="rounded border border-line-2 px-1.5 py-0.5 font-mono text-[10px] text-dim">Esc</kbd>
             </div>
             <ul className="max-h-[50vh] overflow-auto p-2" role="listbox">
-              {!q && recent.length > 0 && <li className="field-label px-3 pt-1 pb-2">Recently viewed</li>}
+              {!q && recent.length > 0 && <li className="kicker px-3 pt-1 pb-2">Recently viewed</li>}
               {results.map((r, i) => (
                 <li key={r.type + r.id}>
                   <button role="option" aria-selected={i === active} onMouseEnter={() => setActive(i)} onClick={() => go(r.to)}

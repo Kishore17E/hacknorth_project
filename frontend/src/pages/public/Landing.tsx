@@ -1,10 +1,12 @@
-import { ChevronDown, Languages } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Accessibility, ArrowRight, BrainCircuit, Camera, ChevronDown, Gauge, GitMerge, Keyboard, Languages, Map as MapIcon, MapPin, Mic, Quote, ScanSearch, Search, Send, ShieldCheck, Sparkles, UserCheck } from 'lucide-react'
 import { useMemo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { TourButton } from '../../components/tour/DemoTour'
 import { Link } from 'react-router-dom'
+import { HeroVisual } from '../../components/landing/HeroVisual'
 import { BaseMap } from '../../components/maps/BaseMap'
 import { ClusteredMarkers } from '../../components/maps/ClusteredMarkers'
-import { TourButton } from '../../components/tour/DemoTour'
 import { AnimatedNumber } from '../../components/ui/AnimatedNumber'
 import { DemoTag, StatusBadge, UrgencyBadge } from '../../components/ui/Badges'
 import { Skeleton } from '../../components/ui/States'
@@ -13,57 +15,37 @@ import { setLanguage } from '../../i18n'
 import { LANGUAGES } from '../../i18n/languages'
 import { IS_MOCK } from '../../services/config'
 import { DEPARTMENTS, type Petition } from '../../types/petition'
-import { byDepartment, hotspots, isOpen, officialDepartment, officialUrgency, overview } from '../../utils/analytics'
+import { byDepartment, hotspots, isOpen, officialDepartment, overview } from '../../utils/analytics'
 import { timeAgo } from '../../utils/format'
 import { DEPT_META } from '../../utils/meta'
 
-/** A page section: a left-aligned heading, an optional note on the right, then the body. */
-function Section({ title, aside, children, id, well }: { title: string; aside?: ReactNode; children: ReactNode; id?: string; well?: boolean }) {
+const fade = { initial: { opacity: 0, y: 16 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.5 } }
+
+function Section({ eyebrow, title, children, aside }: { eyebrow: string; title: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section id={id} className={well ? 'border-y border-line bg-bg-2' : ''}>
-      <div className="container py-[var(--section-gap)]">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <h2 className="max-w-[22ch]">{title}</h2>
-          {aside}
-        </div>
-        <div className="mt-12">{children}</div>
-      </div>
+    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <motion.div {...fade} className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="max-w-2xl"><p className="eyebrow">{eyebrow}</p><h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{title}</h2></div>
+        {aside}
+      </motion.div>
+      <div className="mt-10">{children}</div>
     </section>
   )
 }
 
-/**
- * Signature: the route one real petition took through the system, drawn as a line with four stops.
- * Every value on it is read from that petition; nothing here is illustrative.
- */
-function PetitionRoute({ p }: { p: Petition }) {
+function RecentCard({ p }: { p: Petition }) {
   const { t } = useTranslation()
   const d = officialDepartment(p)
-  const u = officialUrgency(p)
-  const linked = p.duplicate_count ?? 0
-  const stops: { k: string; body: ReactNode; reached: boolean }[] = [
-    { k: 's1', reached: true, body: <><span className="block">{p.location_name?.split(',')[0] ?? '—'}</span><span className="text-dim">{timeAgo(p.created_at)}</span></> },
-    { k: 's2', reached: true, body: <><span className="block">{d ? t(`dept.${d}`) : t('dept.unknown')}</span><span className="mt-1.5 inline-block"><UrgencyBadge urgency={u} /></span></> },
-    { k: 's3', reached: linked > 0, body: <span>{linked > 0 ? `${linked} similar ${linked === 1 ? 'report' : 'reports'} linked` : 'No similar reports yet'}</span> },
-    { k: 's4', reached: p.status !== 'Submitted', body: <><span className="block">{p.assignee ?? (p.status === 'Submitted' ? 'Waiting for an official' : 'Under official review')}</span><span className="mt-1.5 inline-block"><StatusBadge status={p.status} /></span></> },
-  ]
+  const m = d ? DEPT_META[d] : null
   return (
-    <figure className="route" aria-label={`Route of petition ${p.reference_code}`}>
-      <figcaption className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
-        <span className="text-[15px] font-medium" dir="auto">{p.summary}</span>
-        <Link to={`/track/${p.reference_code}`} className="font-mono text-[14px] underline underline-offset-4">{p.reference_code}</Link>
-      </figcaption>
-      <ol className="route-line mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
-        {stops.map((s, i) => (
-          <li key={s.k} className="route-stop" data-reached={s.reached || undefined}>
-            <span className="route-node" aria-hidden><span className="tabular-nums">{i + 1}</span></span>
-            <h3 className="mt-4 text-[17px] font-semibold">{t(`landing.${s.k}t`)}</h3>
-            <div className="mt-1.5 text-[15px] text-muted">{s.body}</div>
-            <p className="mt-3 max-w-[30ch] text-[13px] text-dim">{t(`landing.${s.k}d`)}</p>
-          </li>
-        ))}
-      </ol>
-    </figure>
+    <article className="panel flex h-full flex-col p-5">
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <span className="flex min-w-0 items-center gap-1.5 truncate text-muted">{m && <m.icon className="size-3.5 shrink-0" style={{ color: m.color }} />}{d ? t(`dept.${d}`) : t('dept.unknown')}{p.category && ` · ${p.category}`}</span>
+        <StatusBadge status={p.status} />
+      </div>
+      <p className="mt-3 leading-snug font-medium" dir="auto">{p.summary}</p>
+      <p className="mt-auto flex items-center gap-1.5 pt-4 text-xs text-dim"><MapPin className="size-3" />{p.location_name?.split(',')[0]} · {timeAgo(p.created_at)}</p>
+    </article>
   )
 }
 
@@ -81,139 +63,182 @@ export default function Landing() {
   const deptCounts = useMemo(() => Object.fromEntries(byDepartment(petitions).map((d) => [d.department, d.total])), [petitions])
   const recent = useMemo(() => petitions.slice(0, 6), [petitions])
   const openPs = useMemo(() => petitions.filter(isOpen), [petitions])
-  // The route shows one real petition that has travelled furthest: assigned, linked, still open.
-  const routed = useMemo(() => {
-    const score = (p: Petition) => (p.duplicate_count ? 2 : 0) + (p.assignee ? 2 : 0) + (p.status !== 'Submitted' ? 1 : 0) + (isOpen(p) ? 1 : 0)
-    return [...petitions].sort((a, b) => score(b) - score(a))[0]
-  }, [petitions])
+  const steps = [{ i: Send, k: 's1' }, { i: BrainCircuit, k: 's2' }, { i: GitMerge, k: 's3' }, { i: UserCheck, k: 's4' }]
+  const caps = [{ i: BrainCircuit, k: 'c1' }, { i: Gauge, k: 'c2' }, { i: ScanSearch, k: 'c3' }, { i: MapIcon, k: 'c4' }, { i: Camera, k: 'c5' }, { i: Languages, k: 'c6' }]
   const first = loading && !petitions.length
 
   return (
     <div className="overflow-x-clip">
-      {/* Corridor hero: one centred column. */}
-      <section className="container pt-[clamp(56px,9vh,104px)] pb-14 text-center" data-tour="hero">
-        <h1 className="mx-auto max-w-[16ch] text-balance">{t('landing.h1a')} {t('landing.h1b')}</h1>
-        <p className="lead mx-auto mt-6 max-w-[40ch]">{t('landing.eyebrow')}.</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link to="/submit" className="btn btn-primary min-h-12 px-6 text-[16px]">{t('landing.ctaReport')}</Link>
-          <Link to="/track" className="btn btn-ghost min-h-12 px-6 text-[16px]">{t('landing.ctaTrack')}</Link>
-        </div>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[14px]">
-          <Languages className="size-4 text-dim" aria-hidden />
-          <span className="sr-only">{t('common.language')}</span>
-          {LANGUAGES.slice(0, 7).map((l) => (
-            <button key={l.code} onClick={() => void setLanguage(l.code)} aria-pressed={i18n.language === l.code} lang={l.code}
-              className={`min-h-9 transition-colors ${i18n.language === l.code ? 'font-semibold text-fg underline underline-offset-4' : 'text-muted hover:text-fg'}`}>{l.native}</button>
-          ))}
-          <span className="text-dim">and {LANGUAGES.length - 7} more</span>
-        </div>
-      </section>
-
-      {/* Signature: one real petition's route. */}
-      <section className="container pb-[var(--section-gap)]">
-        <div className="panel p-6 sm:p-9">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <p className="max-w-[60ch] text-[15px] text-muted">{t('landing.lead')}</p>
-            <TourButton className="btn btn-quiet btn-sm" label={t('landing.tour')} />
+      <section className="relative">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_0%,color-mix(in_srgb,var(--cp-accent)_14%,transparent),transparent_70%)]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pt-8 pb-20 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:pt-14 lg:pb-24">
+          <div data-tour="hero">
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="eyebrow inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/5 px-3 py-1">
+              <span className="relative flex size-1.5"><span className="absolute size-full animate-ping rounded-full bg-cyan" /><span className="relative size-1.5 rounded-full bg-cyan" /></span>
+              {t('landing.eyebrow')}
+            </motion.p>
+            <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="mt-5 text-4xl leading-[1.1] font-semibold text-balance sm:text-5xl lg:text-[56px]">
+              {t('landing.h1a')} <span className="text-gradient">{t('landing.h1b')}</span>
+            </motion.h1>
+            <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }} className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{t('landing.lead')}</motion.p>
+            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }} className="mt-8 flex flex-wrap gap-3">
+              <Link to="/submit" className="btn btn-primary px-5 py-3 text-base"><Send className="size-4" /> {t('landing.ctaReport')}</Link>
+              <Link to="/track" className="btn btn-ghost px-5 py-3 text-base"><Search className="size-4" /> {t('landing.ctaTrack')}</Link>
+              <TourButton className="btn btn-quiet px-4 py-3 text-base" label={t('landing.tour')} />
+            </motion.div>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.32 }} className="mt-8">
+              <p className="mb-2 flex items-center gap-1.5 text-xs text-dim"><Languages className="size-3.5" />{t('common.language')}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {LANGUAGES.slice(0, 7).map((l) => (
+                  <button key={l.code} onClick={() => void setLanguage(l.code)} aria-pressed={i18n.language === l.code} lang={l.code}
+                    className={`rounded-full border px-3 py-1 text-sm transition-colors ${i18n.language === l.code ? 'border-cyan bg-cyan/10 text-fg' : 'border-line-2 text-muted hover:text-fg'}`}>{l.native}</button>
+                ))}
+                <span className="self-center px-1 text-xs text-dim">+{LANGUAGES.length - 7}</span>
+              </div>
+            </motion.div>
           </div>
-          {first || !routed ? <Skeleton className="h-56 w-full" /> : <PetitionRoute p={routed} />}
-          {IS_MOCK && <div className="mt-6"><DemoTag label="A synthetic demo petition" /></div>}
+
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="relative">
+            <div className="panel-solid overflow-hidden">
+              <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+                <p className="flex items-center gap-2 text-sm font-semibold"><MapIcon className="size-4 text-cyan" />{t('landing.mapTitle')}</p>
+                <span className="truncate text-[11px] text-dim">{t('landing.mapCaption')}</span>
+              </div>
+              <div className="relative h-[340px] sm:h-[420px]">
+                {first ? <Skeleton className="size-full rounded-none" /> : <BaseMap scrollWheelZoom={false}><ClusteredMarkers petitions={openPs} popups={false} /></BaseMap>}
+                {IS_MOCK && <div className="absolute right-2 bottom-6 z-[500]"><DemoTag label="Synthetic, approximate locations" /></div>}
+              </div>
+            </div>
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="panel-solid absolute -bottom-12 left-4 z-[600] hidden w-72 p-4 shadow-2xl sm:block lg:-left-10">
+              <div className="mb-2 flex items-center justify-between"><span className="flex items-center gap-1.5 text-xs font-medium text-cyan"><Sparkles className="size-3.5" /> AI triage</span><span className="font-mono text-[9px] text-dim">ILLUSTRATIVE</span></div>
+              <p className="text-sm leading-snug">“A water pipe is leaking near Central Bus Stand.”</p>
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-xs">
+                <span className="flex items-center gap-1"><span className="size-2 rounded-full" style={{ background: DEPT_META.Water.color }} />{t('dept.Water')} · 91%</span>
+                <UrgencyBadge urgency="High" />
+                <span className="text-cyan">2 similar</span>
+              </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Figures, set in a paper-2 well. */}
-      <section className="border-y border-line bg-bg-2">
-        <div className="container py-12">
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
+      <section className="border-y border-line bg-card/60">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+          <div className="mb-4 flex flex-wrap items-center gap-2">{IS_MOCK ? <DemoTag label="Demo dataset" /> : <span className="kicker">Live</span>}<span className="text-xs text-dim">{IS_MOCK ? t('landing.statsNote') : t('landing.statsLive')}</span></div>
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label}>
-                <div className="font-display text-[clamp(36px,4vw,52px)] leading-none font-semibold tabular-nums">{first ? <Skeleton className="h-11 w-24" /> : <AnimatedNumber value={s.value} />}</div>
-                <p className="mt-3 text-[15px] text-muted">{s.label}</p>
+                <div className="font-display text-3xl font-semibold tabular-nums sm:text-4xl">{first ? <Skeleton className="h-9 w-20" /> : <AnimatedNumber value={s.value} />}</div>
+                <p className="mt-1 text-sm text-muted">{s.label}</p>
               </div>
             ))}
           </div>
-          <p className="mt-8 text-[13px] text-dim">{IS_MOCK ? t('landing.statsNote') : t('landing.statsLive')}</p>
         </div>
       </section>
 
-      {/* Full-width city map. */}
-      <section aria-label={t('landing.mapTitle')}>
-        <div className="container flex flex-wrap items-baseline justify-between gap-3 pt-[var(--section-gap)] pb-6">
-          <h2>{t('landing.mapTitle')}</h2>
-          <span className="text-[14px] text-dim">{t('landing.mapCaption')}</span>
+      <Section eyebrow={t('landing.stepsEyebrow')} title={t('landing.stepsTitle')}>
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
+          <ol className="space-y-6">
+            {steps.map((s, i) => (
+              <motion.li key={s.k} {...fade} transition={{ delay: i * 0.08, duration: 0.45 }} className="flex gap-4">
+                <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl border border-line-2 bg-card text-cyan shadow-sm"><s.i className="size-5" /><span className="absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-cyan font-mono text-[10px] text-on-accent">{i + 1}</span></span>
+                <div><h3 className="font-semibold">{t(`landing.${s.k}t`)}</h3><p className="mt-1 text-sm text-muted">{t(`landing.${s.k}d`)}</p></div>
+              </motion.li>
+            ))}
+          </ol>
+          <motion.div {...fade} className="panel p-4 sm:p-6"><HeroVisual /></motion.div>
         </div>
-        <div className="relative h-[min(560px,70vh)] border-y border-line">
-          {first ? <Skeleton className="size-full rounded-none" /> : <BaseMap scrollWheelZoom={false}><ClusteredMarkers petitions={openPs} popups={false} /></BaseMap>}
-          {IS_MOCK && <div className="absolute right-3 bottom-7 z-[500]"><DemoTag label="Synthetic, approximate locations" /></div>}
-        </div>
-      </section>
-
-      <Section title={t('landing.deptTitle')} aside={IS_MOCK ? <DemoTag label="Counts: demo dataset" /> : undefined}>
-        <ul className="ledger border-y border-line">
-          {DEPARTMENTS.map((d) => {
-            const m = DEPT_META[d]
-            return (
-              <li key={d}>
-                <Link to="/submit" className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 py-5 transition-colors hover:bg-bg-2 md:grid-cols-[auto_minmax(0,14rem)_minmax(0,1fr)_auto]">
-                  <m.icon className="size-5" aria-hidden />
-                  <h3 className="text-[19px] font-semibold">{t(`dept.${d}`)}</h3>
-                  <p className="col-start-2 row-start-2 text-[15px] text-muted md:col-start-3 md:row-start-1">{t(`deptBlurb.${d}`)}</p>
-                  <span className="col-start-3 row-start-1 text-right tabular-nums md:col-start-4"><span className="text-[19px] font-semibold">{deptCounts[d] ?? 0}</span> <span className="text-[14px] text-dim">reports</span></span>
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
       </Section>
 
-      <Section title={t('landing.recentTitle')} aside={<p className="max-w-[36ch] text-[14px] text-dim">{t('landing.recentNote')}</p>} well>
-        {first ? <Skeleton className="h-72 w-full" /> : (
-          <ul className="ledger border-y border-line">
-            {recent.map((p) => {
-              const d = officialDepartment(p)
+      <section className="border-y border-line bg-card/50">
+        <Section eyebrow={t('landing.deptEyebrow')} title={t('landing.deptTitle')} aside={IS_MOCK ? <DemoTag label="Counts: demo dataset" /> : undefined}>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {DEPARTMENTS.map((d, i) => {
+              const m = DEPT_META[d]
               return (
-                <li key={p.reference_code} className="grid gap-x-6 gap-y-1 py-4 md:grid-cols-[minmax(0,1fr)_13rem_12rem_8rem] md:items-center">
-                  <p className="text-[16px] font-medium" dir="auto">{p.summary}</p>
-                  <span className="text-[14px] text-muted">{d ? t(`dept.${d}`) : t('dept.unknown')}{p.category ? `, ${p.category}` : ''}</span>
-                  <span className="text-[14px] text-dim">{p.location_name?.split(',')[0]}, {timeAgo(p.created_at)}</span>
-                  <span className="md:justify-self-end"><StatusBadge status={p.status} /></span>
-                </li>
+                <motion.div key={d} {...fade} transition={{ delay: (i % 3) * 0.07, duration: 0.45 }}>
+                  <Link to="/submit" className="panel group relative block overflow-hidden p-5 transition-colors hover:border-cyan/40">
+                    <div className="absolute inset-x-0 top-0 h-1" style={{ background: m.color }} />
+                    <div className="flex items-center justify-between">
+                      <span className="grid size-11 place-items-center rounded-xl transition-transform group-hover:scale-105" style={{ background: `${m.color}1f`, color: m.color }}><m.icon className="size-5" /></span>
+                      <span className="text-right"><span className="block font-display text-2xl font-semibold tabular-nums">{deptCounts[d] ?? 0}</span><span className="text-[11px] text-dim">reports</span></span>
+                    </div>
+                    <h3 className="mt-4 text-lg font-semibold">{t(`dept.${d}`)}</h3>
+                    <p className="mt-1 text-sm text-muted">{t(`deptBlurb.${d}`)}</p>
+                  </Link>
+                </motion.div>
               )
             })}
-          </ul>
-        )}
+          </div>
+        </Section>
+      </section>
+
+      <Section eyebrow={t('landing.capEyebrow')} title={t('landing.capTitle')}>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {caps.map((c, i) => (
+            <motion.div key={c.k} {...fade} transition={{ delay: (i % 3) * 0.07, duration: 0.45 }} className="panel p-6">
+              <div className="grid size-10 place-items-center rounded-xl bg-cyan/10 text-cyan ring-1 ring-cyan/20"><c.i className="size-5" /></div>
+              <h3 className="mt-4 text-lg font-semibold">{t(`landing.${c.k}t`)}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{t(`landing.${c.k}d`)}</p>
+            </motion.div>
+          ))}
+        </div>
       </Section>
 
-      <Section title={t('landing.faqTitle')}>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <section className="border-y border-line bg-card/50">
+        <Section eyebrow={t('landing.recentEyebrow')} title={t('landing.recentTitle')} aside={<p className="max-w-xs text-xs text-dim">{t('landing.recentNote')}</p>}>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {first ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-36 rounded-2xl" />) : recent.map((p, i) => (
+              <motion.div key={p.reference_code} {...fade} transition={{ delay: (i % 3) * 0.06, duration: 0.4 }}><RecentCard p={p} /></motion.div>
+            ))}
+          </div>
+        </Section>
+      </section>
+
+      <Section eyebrow={t('landing.testiEyebrow')} title={t('landing.testiTitle')} aside={<DemoTag label={t('landing.testiNote')} />}>
+        <div className="grid gap-4 md:grid-cols-3">
+          {[1, 2, 3].map((n) => (
+            <motion.figure key={n} {...fade} transition={{ delay: n * 0.07, duration: 0.45 }} className="panel p-6">
+              <Quote className="size-6 text-cyan/60" />
+              <blockquote className="mt-3 leading-relaxed">{t(`landing.t${n}`)}</blockquote>
+              <figcaption className="mt-4 text-sm text-muted">{t(`landing.t${n}r`)}</figcaption>
+            </motion.figure>
+          ))}
+        </div>
+      </Section>
+
+      <section className="border-t border-line bg-card/50">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <div className="ledger border-y border-line">
+            <p className="eyebrow">{t('landing.faqEyebrow')}</p>
+            <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">{t('landing.faqTitle')}</h2>
+            <div className="mt-8 space-y-3">
               {[1, 2, 3, 4, 5].map((n) => (
-                <details key={n} className="group py-1 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 text-[17px] font-medium">{t(`landing.q${n}`)}<ChevronDown className="size-4 shrink-0 text-dim transition-transform group-open:rotate-180" /></summary>
-                  <p className="max-w-[62ch] pb-5 text-[15px] text-muted">{t(`landing.a${n}`)}</p>
+                <details key={n} className="group rounded-xl border border-line bg-card p-4 [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer items-center justify-between gap-4 font-medium">{t(`landing.q${n}`)}<ChevronDown className="size-4 shrink-0 text-dim transition-transform group-open:rotate-180" /></summary>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{t(`landing.a${n}`)}</p>
                 </details>
               ))}
             </div>
-            <Link to="/help" className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-medium underline underline-offset-4">{t('nav.help')}</Link>
+            <Link to="/help" className="mt-5 inline-flex items-center gap-1 text-sm text-cyan hover:underline">{t('nav.help')} <ArrowRight className="size-3.5 rtl-flip" /></Link>
           </div>
-          <div>
-            <h3 className="text-[19px] font-semibold">{t('landing.a11yTitle')}</h3>
-            <p className="mt-2 max-w-[48ch] text-[15px] text-muted">{t('landing.a11yText')}</p>
-          </div>
-        </div>
-      </Section>
-
-      {/* Close on the one action. */}
-      <section className="border-t border-line">
-        <div className="container flex flex-col items-start justify-between gap-6 py-[var(--section-gap)] md:flex-row md:items-end">
-          <div>
-            <h2 className="max-w-[20ch]">{t('landing.ctaTitle')}</h2>
-            <p className="mt-3 max-w-[52ch] text-[16px] text-muted">{t('landing.ctaText')}</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/submit" className="btn btn-primary min-h-12 px-6 text-[16px]">{t('landing.ctaReport')}</Link>
-            <Link to="/track" className="btn btn-ghost min-h-12 px-6 text-[16px]">{t('landing.ctaTrack')}</Link>
+          <div className="space-y-5">
+            <div className="panel p-6">
+              <div className="flex items-center gap-2"><Accessibility className="size-5 text-cyan" /><h3 className="text-lg font-semibold">{t('landing.a11yTitle')}</h3></div>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{t('landing.a11yText')}</p>
+              <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-muted">
+                {[{ i: Keyboard, l: 'Keyboard' }, { i: Mic, l: 'Voice input' }, { i: Languages, l: '11 languages' }, { i: ShieldCheck, l: 'Private evidence' }].map((x) => <span key={x.l} className="flex items-center gap-2 rounded-lg border border-line px-3 py-2"><x.i className="size-3.5 text-cyan" />{x.l}</span>)}
+              </div>
+            </div>
+            <div className="panel relative overflow-hidden p-6 text-center">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--cp-accent)_14%,transparent),transparent_70%)]" />
+              <h3 className="relative text-2xl font-semibold">{t('landing.ctaTitle')}</h3>
+              <p className="relative mt-2 text-sm text-muted">{t('landing.ctaText')}</p>
+              <div className="relative mt-5 flex flex-wrap justify-center gap-2">
+                <Link to="/submit" className="btn btn-primary">{t('landing.ctaReport')} <ArrowRight className="size-4 rtl-flip" /></Link>
+                <Link to="/track" className="btn btn-ghost">{t('landing.ctaTrack')}</Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -58,18 +58,18 @@ export default function Analytics() {
         actions={<Segmented label="Date range" value={range} onChange={setRange} options={[{ value: 7, label: '7 days' }, { value: 30, label: '30 days' }, { value: 90, label: '90 days' }, { value: 0, label: 'All' }]} />} />
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="field-label mr-1">Departments</span>
+        <span className="kicker mr-1">Departments</span>
         {DEPARTMENTS.map((d) => {
           const on = depts.includes(d)
           const m = DEPT_META[d]
           return (
             <button key={d} onClick={() => setDepts((x) => (on ? x.filter((y) => y !== d) : [...x, d]))} aria-pressed={on}
-              className={clsx('inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs', on ? 'border-transparent text-bg' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}>
+              className={clsx('inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs', on ? 'border-transparent text-white' : 'border-line-2 text-muted hover:text-fg')} style={on ? { background: m.color } : undefined}>
               <m.icon className="size-3" />{d}
             </button>
           )
         })}
-        {depts.length > 0 && <button onClick={() => setDepts([])} className="text-xs text-fg hover:underline">All departments</button>}
+        {depts.length > 0 && <button onClick={() => setDepts([])} className="text-xs text-cyan hover:underline">All departments</button>}
       </div>
 
       {firstLoad ? <Skeleton className="h-40 rounded-2xl" /> : !ps.length ? <div className="panel"><EmptyState title="No petitions in this range" hint="Widen the date range or clear department filters." /></div> : (
@@ -90,10 +90,10 @@ export default function Analytics() {
           </section>
 
           <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-            <StatCard label="Petitions in range" value={o.total} icon={TrendingUp} />
-            <StatCard label="Resolution rate (%)" value={o.total ? Math.round((o.resolved / o.total) * 100) : 0} icon={CheckCircle2} hint={`${o.resolved} resolved`} />
-            <StatCard label="Avg. days to resolve" value={avgDays ?? 0} icon={Timer} hint={avgDays == null ? 'No resolved petitions' : 'Submission → resolution'} />
-            <StatCard label="With similar petitions (%)" value={o.total ? Math.round((dup.withMatches / o.total) * 100) : 0} icon={GitMerge} hint={`${dup.withMatches} petitions`} />
+            <StatCard label="Petitions in range" value={o.total} icon={TrendingUp} color="#D08A2C" />
+            <StatCard label="Resolution rate (%)" value={o.total ? Math.round((o.resolved / o.total) * 100) : 0} icon={CheckCircle2} color="#3DDC97" hint={`${o.resolved} resolved`} />
+            <StatCard label="Avg. days to resolve" value={avgDays ?? 0} icon={Timer} color="#F5C84C" hint={avgDays == null ? 'No resolved petitions' : 'Submission → resolution'} />
+            <StatCard label="With similar petitions (%)" value={o.total ? Math.round((dup.withMatches / o.total) * 100) : 0} icon={GitMerge} color="#A78BFA" hint={`${dup.withMatches} petitions`} />
           </div>
 
           <Tabs label="Analytics sections" value={tab} onChange={setTab} tabs={[
@@ -139,7 +139,7 @@ export default function Analytics() {
                     <XAxis type="number" {...AXIS} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" {...AXIS} width={140} tick={{ fill: 'var(--cp-muted)', fontSize: 11 }} />
                     <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.08)' }} />
-                    <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={[0, 6, 6, 0]} barSize={14}>{cats.map((c) => <Cell key={c.name} fill={DEPT_META[c.dept as Department]?.color ?? 'var(--cp-dim)'} />)}</Bar>
+                    <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={[0, 6, 6, 0]} barSize={14}>{cats.map((c) => <Cell key={c.name} fill={DEPT_META[c.dept as Department]?.color ?? '#92A4B8'} />)}</Bar>
                   </BarChart>
                 </ResponsiveContainer>
               ) : <p className="py-10 text-center text-sm text-muted">The backend does not provide complaint categories.</p>}
@@ -152,10 +152,10 @@ export default function Analytics() {
               <Panel title="Repeated complaint hotspots" icon={<Flame className="size-4 text-crit" />} subtitle="Localities with 3+ related petitions">
               {hs.length ? (
                 <ResponsiveContainer width="100%" height={Math.max(200, hs.length * 40)}>
-                  <BarChart data={hs.map((h) => ({ name: `${h.location_name.split(',')[0]}, ${h.department}`, count: h.count, fill: URGENCY_META[h.top_urgency].color }))} layout="vertical" margin={{ left: 8, right: 16 }}>
+                  <BarChart data={hs.map((h) => ({ name: `${h.location_name.split(',')[0]} · ${h.department}`, count: h.count, fill: URGENCY_META[h.top_urgency].color }))} layout="vertical" margin={{ left: 8, right: 16 }}>
                     <CartesianGrid {...GRID} horizontal={false} vertical />
                     <XAxis type="number" {...AXIS} allowDecimals={false} />
-                    <YAxis type="category" dataKey="name" {...AXIS} width={170} tick={{ fill: 'var(--cp-dim)', fontSize: 11 }} />
+                    <YAxis type="category" dataKey="name" {...AXIS} width={170} tick={{ fill: '#92A4B8', fontSize: 11 }} />
                     <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
                     <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={[0, 6, 6, 0]} barSize={16}>{hs.map((h) => <Cell key={h.key} fill={URGENCY_META[h.top_urgency].color} />)}</Bar>
                   </BarChart>
@@ -177,7 +177,7 @@ export default function Analytics() {
           )}
           {tab === 'duplicates' && (
             <>
-              <Panel title="Duplicate complaint statistics" icon={<GitMerge className="size-4 text-fg" />} subtitle="Share of each department’s petitions that have at least one similar petition">
+              <Panel title="Duplicate complaint statistics" icon={<GitMerge className="size-4 text-[#A78BFA]" />} subtitle="Share of each department’s petitions that have at least one similar petition">
             <div className="grid gap-6 lg:grid-cols-[1fr_260px]">
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={dup.byDepartment} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
@@ -190,7 +190,7 @@ export default function Analytics() {
               </ResponsiveContainer>
               <div className="space-y-3">
                 <div className="rounded-xl border border-line bg-bg-2/60 p-4"><p className="text-xs text-dim">Petitions with similar matches</p><p className="mt-1 font-display text-2xl font-semibold">{dup.withMatches}</p></div>
-                <div className="rounded-xl border border-line bg-bg-2/60 p-4"><p className="text-xs text-dim">Duplicates confirmed by officers</p><p className="mt-1 font-display text-2xl font-semibold">{dup.confirmed}</p><p className="mt-1 text-[12px] text-dim">Confirm duplicates on a petition’s detail page.</p></div>
+                <div className="rounded-xl border border-line bg-bg-2/60 p-4"><p className="text-xs text-dim">Duplicates confirmed by officers</p><p className="mt-1 font-display text-2xl font-semibold">{dup.confirmed}</p><p className="mt-1 text-[11px] text-dim">Confirm duplicates on a petition’s detail page.</p></div>
               </div>
             </div>
           </Panel>

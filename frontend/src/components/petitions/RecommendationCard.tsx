@@ -17,24 +17,24 @@ export function RecommendationCard({ r, decision, onDecide, compact, petitions }
         <span className="grid size-7 place-items-center rounded-lg" style={{ background: `${m.color}1c`, color: m.color }}><m.icon className="size-3.5" /></span>
         <UrgencyBadge urgency={r.priority} />
         <span className="text-xs text-muted">Suggested: {r.department}</span>
-        <span className={clsx('ml-auto inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-medium ', r.source === 'backend' ? 'bg-cyan/10 text-fg' : 'bg-violet/10 text-violet')}>
+        <span className={clsx('ml-auto inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase', r.source === 'backend' ? 'bg-cyan/10 text-cyan' : 'bg-violet/10 text-violet')}>
           <Lightbulb className="size-3" />{r.source === 'backend' ? 'Backend model' : 'Rule-based'}
         </span>
       </div>
       <div className="mt-3 flex items-start justify-between gap-3">
         <h3 className="font-semibold">{r.title}</h3>
-        {onDecide && <span className={clsx('shrink-0 rounded-md border px-2 py-0.5 tabular-nums text-[12px] ', !decision ? 'border-line-2 text-muted' : decision === 'approved' ? 'border-ok/40 text-ok' : decision === 'reviewed' ? 'border-info/40 text-info' : 'border-line text-dim')}>Status: {decision ?? 'pending'}</span>}
+        {onDecide && <span className={clsx('shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase', !decision ? 'border-line-2 text-muted' : decision === 'approved' ? 'border-ok/40 text-ok' : decision === 'reviewed' ? 'border-info/40 text-info' : 'border-line text-dim')}>Status: {decision ?? 'pending'}</span>}
       </div>
       {r.location_name && <p className="mt-0.5 flex items-center gap-1 text-xs text-muted"><MapPin className="size-3" />{r.location_name}</p>}
       <dl className="mt-3 space-y-2.5 text-sm">
-        <div><dt className="field-label">Why</dt><dd className="mt-0.5 text-muted">{r.reason}</dd></div>
-        <div><dt className="field-label">Recommended human action</dt><dd className="mt-0.5">{r.action}</dd></div>
-        {r.rule && <div><dt className="field-label">Rule</dt><dd className="mt-0.5 text-xs text-muted">{r.rule}</dd></div>}
+        <div><dt className="kicker">Why</dt><dd className="mt-0.5 text-muted">{r.reason}</dd></div>
+        <div><dt className="kicker">Recommended human action</dt><dd className="mt-0.5">{r.action}</dd></div>
+        {r.rule && <div><dt className="kicker">Rule</dt><dd className="mt-0.5 text-xs text-muted">{r.rule}</dd></div>}
         {!compact && (
           <div>
-            <dt className="field-label">Supporting petitions ({r.related.length})</dt>
+            <dt className="kicker">Supporting petitions ({r.related.length})</dt>
             <dd className="mt-1 flex flex-wrap gap-1.5">
-              {r.related.slice(0, 8).map((ref) => <Link key={ref} to={`/admin/petitions/${ref}`} className="rounded-md border border-line-2 px-1.5 py-0.5 font-mono text-[12px] text-fg hover:border-cyan/50">{ref}</Link>)}
+              {r.related.slice(0, 8).map((ref) => <Link key={ref} to={`/admin/petitions/${ref}`} className="rounded-md border border-line-2 px-1.5 py-0.5 font-mono text-[11px] text-cyan hover:border-cyan/50">{ref}</Link>)}
               {r.related.length > 8 && <span className="text-xs text-dim">+{r.related.length - 8} more</span>}
             </dd>
           </div>

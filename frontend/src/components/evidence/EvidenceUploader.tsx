@@ -101,8 +101,8 @@ export function EvidenceUploader({ photos, setPhotos, video, setVideo }: { photo
       <div onDragOver={(e) => { e.preventDefault(); setDrag(true) }} onDragLeave={() => setDrag(false)} onDrop={onDrop}
         onClick={(e) => { if ((e.target as HTMLElement).closest('button')) return; input.current?.click() }}
         className={clsx('relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors hover:border-cyan/60', drag ? 'border-cyan bg-cyan/[0.06]' : 'border-line-2 bg-bg-2/40')}>
-        <motion.div animate={drag ? { y: -4, scale: 1.05 } : { y: 0, scale: 1 }} className="grid size-14 place-items-center rounded-2xl bg-cyan/10 text-fg"><UploadCloud className="size-7" /></motion.div>
-        <p className="mt-3 text-sm">{t('submit.dropHere')} <button type="button" onClick={() => input.current?.click()} className="font-medium text-fg underline-offset-2 hover:underline">{t('submit.browse')}</button></p>
+        <motion.div animate={drag ? { y: -4, scale: 1.05 } : { y: 0, scale: 1 }} className="grid size-14 place-items-center rounded-2xl bg-cyan/10 text-cyan"><UploadCloud className="size-7" /></motion.div>
+        <p className="mt-3 text-sm">{t('submit.dropHere')} <button type="button" onClick={() => input.current?.click()} className="font-medium text-cyan underline-offset-2 hover:underline">{t('submit.browse')}</button></p>
         <p className="mt-1 text-xs text-dim">{t('submit.photosRule', { max: MAX_PHOTOS, size: MAX_PHOTO_MB })}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           <button type="button" onClick={() => input.current?.click()} className="btn btn-primary btn-sm" disabled={busy || photos.length >= MAX_PHOTOS}><ImagePlus className="size-4" /> {t('submit.choosePhotos')}</button>
@@ -122,12 +122,12 @@ export function EvidenceUploader({ photos, setPhotos, video, setVideo }: { photo
             {photos.map((p) => (
               <motion.li key={p.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="group relative overflow-hidden rounded-xl border border-line bg-bg-2">
                 {noPreview[p.id] ? (
-                  <div className="grid aspect-[4/3] w-full place-items-center bg-bg-2 text-center text-[12px] text-dim"><span><ImagePlus className="mx-auto mb-1 size-5" />{t('submit.noPreview')}</span></div>
+                  <div className="grid aspect-[4/3] w-full place-items-center bg-bg-2 text-center text-[11px] text-dim"><span><ImagePlus className="mx-auto mb-1 size-5" />{t('submit.noPreview')}</span></div>
                 ) : <img src={p.url} alt={p.file.name} onError={() => setNoPreview((x) => ({ ...x, [p.id]: true }))} className="aspect-[4/3] w-full object-cover" />}
-                <div className="px-2 py-1.5 text-[12px]"><p className="truncate">{p.file.name}</p><p className="text-dim">{fmtSize(p.file.size)}{p.width ? `, ${p.width}×${p.height}` : ''}</p></div>
+                <div className="px-2 py-1.5 text-[11px]"><p className="truncate">{p.file.name}</p><p className="text-dim">{fmtSize(p.file.size)}{p.width ? ` · ${p.width}×${p.height}` : ''}</p></div>
                 <div className="absolute top-1.5 right-1.5 flex gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
-                  <button type="button" onClick={() => { replaceId.current = p.id; replaceInput.current?.click() }} className="grid size-7 place-items-center rounded-lg bg-scrim/60 text-bg" aria-label={`${t('common.replace')} ${p.file.name}`}><RefreshCw className="size-3.5" /></button>
-                  <button type="button" onClick={() => setPhotos(photos.filter((x) => x.id !== p.id))} className="grid size-7 place-items-center rounded-lg bg-scrim/60 text-bg" aria-label={`${t('common.remove')} ${p.file.name}`}><Trash2 className="size-3.5" /></button>
+                  <button type="button" onClick={() => { replaceId.current = p.id; replaceInput.current?.click() }} className="grid size-7 place-items-center rounded-lg bg-black/60 text-white" aria-label={`${t('common.replace')} ${p.file.name}`}><RefreshCw className="size-3.5" /></button>
+                  <button type="button" onClick={() => setPhotos(photos.filter((x) => x.id !== p.id))} className="grid size-7 place-items-center rounded-lg bg-black/60 text-white" aria-label={`${t('common.remove')} ${p.file.name}`}><Trash2 className="size-3.5" /></button>
                 </div>
               </motion.li>
             ))}
@@ -147,7 +147,7 @@ export function EvidenceUploader({ photos, setPhotos, video, setVideo }: { photo
           ) : <button type="button" onClick={() => videoInput.current?.click()} className="btn btn-ghost btn-sm">{t('submit.browse')}</button>}
           <input ref={videoInput} type="file" accept={VIDEO_TYPES.join(',')} hidden onChange={(e) => { void pickVideo(e.target.files); e.target.value = '' }} />
         </div>
-        {video && <video src={video.url} controls className="mt-3 max-h-48 w-full rounded-lg bg-scrim" />}
+        {video && <video src={video.url} controls className="mt-3 max-h-48 w-full rounded-lg bg-black" />}
       </div>
     </div>
   )

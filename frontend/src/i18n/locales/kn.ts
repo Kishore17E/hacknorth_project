@@ -165,7 +165,7 @@ const t = {
     "footerOfficials": "ಅಧಿಕಾರಿಗಳು",
     "footerContact": "ಸಂಪರ್ಕಿಸಿ",
     "footerContactText": "ದೂರು ಕೋಶ ಸಹಾಯವಾಣಿ (ಡೆಮೊ): 1800-000-0000",
-    "footerBuilt": "ತಂಡ CODENOVA ನಿರ್ಮಿಸಿದೆ, HackNorth: Polar Edition, Track 1, PS 1.3",
+    "footerBuilt": "ತಂಡ CODENOVA ನಿರ್ಮಿಸಿದೆ · HackNorth: Polar Edition · Track 1, PS 1.3",
     "footerDemo": "ಕೃತಕ ಡೆಮೊ ಡೇಟಾದಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿದೆ.",
     "footerLive": "CivicPulse ಬ್ಯಾಕೆಂಡ್‌ಗೆ ಸಂಪರ್ಕಗೊಂಡಿದೆ."
   },
@@ -203,7 +203,7 @@ const t = {
     "evidenceHint": "ಫೋಟೋಗಳು ಸಿಬ್ಬಂದಿಗೆ ಸಮಸ್ಯೆ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ. ಅವುಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ವಿಶ್ಲೇಷಿಸುವುದಿಲ್ಲ.",
     "dropHere": "ಫೋಟೋಗಳನ್ನು ಇಲ್ಲಿಗೆ ಎಳೆಯಿರಿ, ಅಥವಾ",
     "browse": "ಬ್ರೌಸ್ ಮಾಡಿ",
-    "photosRule": "JPG, PNG, WebP ಅಥವಾ HEIC, ಗರಿಷ್ಠ {{max}} ಫೋಟೋಗಳು, ಪ್ರತಿಯೊಂದೂ {{size}} MB (ದೊಡ್ಡ ಫೋಟೋಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಚಿಕ್ಕದಾಗಿಸಲಾಗುತ್ತದೆ)",
+    "photosRule": "JPG, PNG, WebP ಅಥವಾ HEIC · ಗರಿಷ್ಠ {{max}} ಫೋಟೋಗಳು · ಪ್ರತಿಯೊಂದೂ {{size}} MB (ದೊಡ್ಡ ಫೋಟೋಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಚಿಕ್ಕದಾಗಿಸಲಾಗುತ್ತದೆ)",
     "choosePhotos": "ಫೋಟೋಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ",
     "takePhoto": "ಫೋಟೋ ತೆಗೆಯಿರಿ",
     "preparing": "ಫೋಟೋಗಳನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತಿದೆ…",

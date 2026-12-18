@@ -28,12 +28,12 @@ function Row({ p, maxDays }: { p: Petition; maxDays: number }) {
     <li className="border-b border-line last:border-0">
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full flex-col gap-3 px-5 py-4 text-left hover:bg-tint/[0.03] lg:flex-row lg:items-center">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2"><span className="font-mono text-xs text-fg">{p.reference_code}</span><DepartmentBadge department={officialDepartment(p)} /><UrgencyBadge urgency={officialUrgency(p)} /><StatusBadge status={p.status} /></div>
+          <div className="flex flex-wrap items-center gap-2"><span className="font-mono text-xs text-cyan">{p.reference_code}</span><DepartmentBadge department={officialDepartment(p)} /><UrgencyBadge urgency={officialUrgency(p)} /><StatusBadge status={p.status} /></div>
           <p className="mt-1.5 truncate font-medium" dir="auto">{p.summary}</p>
           <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-dim"><span className="inline-flex items-center gap-1"><MapPin className="size-3" />{p.location_name?.split(',')[0]}</span><span>Filed {fmtDate(p.created_at)}</span>{p.assignee && <span className="inline-flex items-center gap-1"><UserCheck className="size-3" />{p.assignee}</span>}{(p.evidence?.length ?? 0) > 0 && <span className="inline-flex items-center gap-1"><ImageIcon className="size-3" />{p.evidence!.length}</span>}</p>
         </div>
         <div className="w-full shrink-0 lg:w-56">
-          <div className="flex justify-between text-xs"><span className="text-muted">Time to resolve</span><span className="tabular-nums font-medium">{d == null ? '—' : `${d.toFixed(1)} d`}</span></div>
+          <div className="flex justify-between text-xs"><span className="text-muted">Time to resolve</span><span className="font-mono font-medium">{d == null ? '—' : `${d.toFixed(1)} d`}</span></div>
           <div className="mt-1.5 h-2 rounded-full bg-tint/10"><div className="h-full rounded-full" style={{ width: `${d == null ? 0 : Math.min(100, (d / maxDays) * 100)}%`, background: d != null && d <= 3 ? 'var(--cp-ok)' : d != null && d <= 7 ? 'var(--cp-med)' : 'var(--cp-high)' }} /></div>
         </div>
         <ChevronDown className={clsx('hidden size-4 shrink-0 text-dim transition-transform lg:block', open && 'rotate-180')} />
@@ -42,7 +42,7 @@ function Row({ p, maxDays }: { p: Petition; maxDays: number }) {
         <div className="grid gap-6 bg-bg-2/40 px-5 pt-2 pb-5 md:grid-cols-[1fr_1.2fr]">
           <StatusTimeline p={p} />
           <div className="space-y-3 text-sm">
-            <div className="rounded-xl border border-ok/30 bg-ok/[0.07] p-3"><p className="field-label text-ok">Resolution</p><p className="mt-1">{p.resolution_note ?? '—'}</p><p className="mt-1 text-xs text-dim">{fmtDateTime(p.resolved_at)}</p></div>
+            <div className="rounded-xl border border-ok/30 bg-ok/[0.07] p-3"><p className="kicker text-ok">Resolution</p><p className="mt-1">{p.resolution_note ?? '—'}</p><p className="mt-1 text-xs text-dim">{fmtDateTime(p.resolved_at)}</p></div>
             <p className="rounded-xl border border-line bg-card p-3 text-muted" dir="auto">{p.translated_text ?? p.text}</p>
             {(p.notes?.length ?? 0) > 0 && <ul className="space-y-1.5">{p.notes!.map((n, i) => <li key={i} className="rounded-lg bg-card p-2 text-xs"><span className="text-muted">{n.author}:</span> {n.text}</li>)}</ul>}
             <Link to={`/admin/petitions/${p.reference_code}`} className="btn btn-ghost btn-sm">Open full record <ArrowUpRight className="size-3.5" /></Link>
@@ -79,10 +79,10 @@ export default function History() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {loading && !petitions.length ? [0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-28 rounded-2xl" />) : (
           <>
-            <StatCard label="Resolved / closed" value={done.length} icon={CheckCircle2} hint={`${Math.round((done.length / (petitions.length || 1)) * 100)}% of all petitions`} />
-            <StatCard label="Avg. days to resolve" value={Math.round(avg * 10) / 10} icon={Timer} hint="Submission → resolution" />
-            <StatCard label="Closed (confirmed)" value={done.filter((p) => p.status === 'Closed').length} icon={Lock} hint="Petitioner confirmed the fix" />
-            <StatCard label={`Fastest: ${perf[0]?.department ?? '—'}`} value={perf[0]?.avgDays ?? 0} icon={Trophy} hint="Average days to resolve" />
+            <StatCard label="Resolved / closed" value={done.length} icon={CheckCircle2} color="#3DDC97" hint={`${Math.round((done.length / (petitions.length || 1)) * 100)}% of all petitions`} />
+            <StatCard label="Avg. days to resolve" value={Math.round(avg * 10) / 10} icon={Timer} color="#D08A2C" hint="Submission → resolution" />
+            <StatCard label="Closed (confirmed)" value={done.filter((p) => p.status === 'Closed').length} icon={Lock} color="#A78BFA" hint="Petitioner confirmed the fix" />
+            <StatCard label={`Fastest: ${perf[0]?.department ?? '—'}`} value={perf[0]?.avgDays ?? 0} icon={Trophy} color="#FFC857" hint="Average days to resolve" />
           </>
         )}
       </div>
@@ -95,7 +95,7 @@ export default function History() {
               <li key={r.department} className="flex items-center gap-3 text-sm">
                 <span className="flex w-28 items-center gap-2"><M.icon className="size-4" style={{ color: M.color }} />{r.department}</span>
                 <span className="h-2.5 flex-1 rounded-full bg-tint/10"><span className="block h-full rounded-full" style={{ width: `${(r.avgDays! / (perf[perf.length - 1]?.avgDays || 1)) * 100}%`, background: M.color }} /></span>
-                <span className="w-14 text-right tabular-nums text-xs">{r.avgDays} d</span>
+                <span className="w-14 text-right font-mono text-xs">{r.avgDays} d</span>
               </li>
             ) })}
           </ul>

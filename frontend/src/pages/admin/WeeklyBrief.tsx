@@ -55,8 +55,9 @@ export default function WeeklyBrief() {
       <article data-tour="brief" className="print-sheet panel space-y-6 p-6 sm:p-8">
         <header className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
           <div>
+            <p className="eyebrow">CivicPulse AI · Weekly brief</p>
             <h1 className="mt-1 text-2xl font-bold">Municipal grievance summary</h1>
-            <p className="text-sm text-muted">{fmtDate(new Date(now - 7 * D).toISOString())} to {fmtDate(new Date(now).toISOString())}, prepared for {settings.name}{settings.demoRole === 'officer' && settings.demoDepartment ? ` (${settings.demoDepartment})` : ''}</p>
+            <p className="text-sm text-muted">{fmtDate(new Date(now - 7 * D).toISOString())} – {fmtDate(new Date(now).toISOString())} · prepared for {settings.name}{settings.demoRole === 'officer' && settings.demoDepartment ? ` (${settings.demoDepartment})` : ''}</p>
           </div>
           {IS_MOCK && <DemoTag label="Synthetic demo data" />}
         </header>
@@ -72,29 +73,29 @@ export default function WeeklyBrief() {
         </section>
 
         <section>
-          <h2 className="mb-2 text-[19px] font-semibold">Departments this week</h2>
+          <h2 className="mb-2 font-semibold">Departments this week</h2>
           <table className="w-full text-sm">
-            <thead><tr className="border-b border-line text-left text-[12px] text-dim "><th className="py-2">Department</th><th>Received</th><th>Resolved</th><th>Open</th><th>Past target</th></tr></thead>
+            <thead><tr className="border-b border-line text-left text-[11px] tracking-wider text-dim uppercase"><th className="py-2">Department</th><th>Received</th><th>Resolved</th><th>Open</th><th>Past target</th></tr></thead>
             <tbody className="divide-y divide-line">{b.depts.map((r) => <tr key={r.d}><td className="py-2"><span className="flex items-center gap-2">{(() => { const I = DEPT_META[r.d].icon; return <I className="size-4" style={{ color: DEPT_META[r.d].color }} /> })()}{r.d}</span></td><td className="tabular-nums">{r.recv}</td><td className="tabular-nums">{r.res}</td><td className="tabular-nums">{r.open}</td><td className={`tabular-nums ${r.overdue ? 'font-semibold text-crit' : ''}`}>{r.overdue}</td></tr>)}</tbody>
           </table>
         </section>
 
         <section>
-          <h2 className="mb-2 text-[19px] font-semibold">Critical petitions needing action</h2>
-          {b.critical.length ? <ul className="divide-y divide-line text-sm">{b.critical.map((p) => <li key={p.reference_code} className="flex flex-wrap items-center gap-3 py-2"><span className="size-2 rounded-full" style={{ background: URGENCY_META.Critical.color }} /><span className="font-mono text-xs text-fg">{p.reference_code}</span><span className="min-w-0 flex-1">{p.summary}</span><span className="text-xs text-dim">{p.location_name?.split(',')[0]}</span><span className={`text-xs ${slaInfo(p).overdue ? 'font-semibold text-crit' : 'text-dim'}`}>{fmtRemaining(slaInfo(p).remainingH)}</span></li>)}</ul> : <p className="text-sm text-muted">No open critical petitions.</p>}
+          <h2 className="mb-2 font-semibold">Critical petitions needing action</h2>
+          {b.critical.length ? <ul className="divide-y divide-line text-sm">{b.critical.map((p) => <li key={p.reference_code} className="flex flex-wrap items-center gap-3 py-2"><span className="size-2 rounded-full" style={{ background: URGENCY_META.Critical.color }} /><span className="font-mono text-xs text-cyan">{p.reference_code}</span><span className="min-w-0 flex-1">{p.summary}</span><span className="text-xs text-dim">{p.location_name?.split(',')[0]}</span><span className={`text-xs ${slaInfo(p).overdue ? 'font-semibold text-crit' : 'text-dim'}`}>{fmtRemaining(slaInfo(p).remainingH)}</span></li>)}</ul> : <p className="text-sm text-muted">No open critical petitions.</p>}
         </section>
 
         <div className="grid gap-6 sm:grid-cols-2">
           <section>
-            <h2 className="mb-2 text-[19px] font-semibold">Repeat-complaint hotspots</h2>
-            {b.hot.length ? <ul className="space-y-1.5 text-sm">{b.hot.map((h) => <li key={h.key} className="flex justify-between gap-3"><span>{h.location_name}, {h.department}</span><span className="tabular-nums text-xs">{h.count}×</span></li>)}</ul> : <p className="text-sm text-muted">None this week.</p>}
+            <h2 className="mb-2 font-semibold">Repeat-complaint hotspots</h2>
+            {b.hot.length ? <ul className="space-y-1.5 text-sm">{b.hot.map((h) => <li key={h.key} className="flex justify-between gap-3"><span>{h.location_name} · {h.department}</span><span className="font-mono text-xs">{h.count}×</span></li>)}</ul> : <p className="text-sm text-muted">None this week.</p>}
           </section>
           <section>
-            <h2 className="mb-2 text-[19px] font-semibold">Suggested actions <span className="text-xs font-normal text-dim">(need approval)</span></h2>
-            {b.recs.length ? <ul className="list-disc space-y-1.5 pl-5 text-sm">{b.recs.map((r) => <li key={r.id}><span className="font-medium">{r.title}</span>{r.location_name ? `, ${r.location_name}` : ''}</li>)}</ul> : <p className="text-sm text-muted">No pattern-based suggestions.</p>}
+            <h2 className="mb-2 font-semibold">Suggested actions <span className="text-xs font-normal text-dim">(need approval)</span></h2>
+            {b.recs.length ? <ul className="list-disc space-y-1.5 pl-5 text-sm">{b.recs.map((r) => <li key={r.id}><span className="font-medium">{r.title}</span>{r.location_name ? ` · ${r.location_name}` : ''}</li>)}</ul> : <p className="text-sm text-muted">No pattern-based suggestions.</p>}
           </section>
         </div>
-        <footer className="border-t border-line pt-3 text-[12px] text-dim">Generated by CivicPulse AI from {IS_MOCK ? 'the synthetic demo dataset' : 'live backend data'}. Targets are demo values. Suggested actions are recommendations, not actions taken.</footer>
+        <footer className="border-t border-line pt-3 text-[11px] text-dim">Generated by CivicPulse AI from {IS_MOCK ? 'the synthetic demo dataset' : 'live backend data'}. Targets are demo values. Suggested actions are recommendations, not actions taken.</footer>
       </article>
     </div>
   )

@@ -29,6 +29,7 @@ export default function DemoLogin() {
   return (
     <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:py-20">
       <div>
+        <p className="eyebrow">Command centre</p>
         <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Official sign-in</h1>
         <p className="mt-3 text-muted">The command centre is for grievance-cell staff and department officers. Choose a role to explore it.</p>
         <div className="mt-6 flex gap-3 rounded-2xl border border-med/30 bg-med/10 p-4 text-sm">
@@ -47,7 +48,7 @@ export default function DemoLogin() {
             {([['admin', 'Administrator', 'All departments, assignment and analytics', ShieldCheck], ['officer', 'Department officer', 'Your department’s queue and workspace', Building2]] as const).map(([v, l, d, Icon]) => (
               <button type="button" key={v} onClick={() => setRole(v)} aria-pressed={role === v}
                 className={clsx('rounded-xl border p-4 text-left transition-colors', role === v ? 'border-cyan bg-cyan/10' : 'border-line-2 hover:border-cyan/40')}>
-                <Icon className="size-5 text-fg" />
+                <Icon className="size-5 text-cyan" />
                 <p className="mt-2 text-sm font-semibold">{l}</p>
                 <p className="mt-0.5 text-xs text-muted">{d}</p>
               </button>

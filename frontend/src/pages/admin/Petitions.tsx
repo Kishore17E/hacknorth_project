@@ -125,7 +125,7 @@ export default function Petitions() {
 
   return (
     <div>
-      <PageHeader eyebrow="Grievance Operations Queue" title={`Grievance Operations Queue: Petition Management (${petitions.length})`}
+      <PageHeader eyebrow="Grievance Operations Queue" title={`Petition Management (${petitions.length})`}
         description={<>Search, filter and open any petition to review the AI analysis. {IS_MOCK && <DemoTag className="ml-1 align-middle" />}</>}
         actions={
           <>
@@ -179,10 +179,10 @@ export default function Petitions() {
             )}
             <label className="flex items-center gap-2 text-xs text-muted">From <input type="date" className="field h-8 w-auto py-0 text-xs" value={get('from')} onChange={(e) => set({ from: e.target.value })} /></label>
             <label className="flex items-center gap-2 text-xs text-muted">To <input type="date" className="field h-8 w-auto py-0 text-xs" value={get('to')} onChange={(e) => set({ to: e.target.value })} /></label>
-            <button onClick={() => set({ duplicates: get('duplicates') ? null : '1' })} aria-pressed={!!get('duplicates')} className={clsx('btn btn-sm', get('duplicates') ? 'border border-cyan/50 bg-cyan/10 text-fg' : 'btn-ghost')}><GitMerge className="size-3.5" /> Has similar</button>
-            <button onClick={() => set({ bookmarked: get('bookmarked') ? null : '1' })} aria-pressed={!!get('bookmarked')} className={clsx('btn btn-sm', get('bookmarked') ? 'border border-cyan/50 bg-cyan/10 text-fg' : 'btn-ghost')}><Bookmark className="size-3.5" /> Bookmarked ({bookmarks.length})</button>
+            <button onClick={() => set({ duplicates: get('duplicates') ? null : '1' })} aria-pressed={!!get('duplicates')} className={clsx('btn btn-sm', get('duplicates') ? 'border border-cyan/50 bg-cyan/10 text-cyan' : 'btn-ghost')}><GitMerge className="size-3.5" /> Has similar</button>
+            <button onClick={() => set({ bookmarked: get('bookmarked') ? null : '1' })} aria-pressed={!!get('bookmarked')} className={clsx('btn btn-sm', get('bookmarked') ? 'border border-cyan/50 bg-cyan/10 text-cyan' : 'btn-ghost')}><Bookmark className="size-3.5" /> Bookmarked ({bookmarks.length})</button>
             {settings.myDepartments.length > 0 && (
-              <button onClick={() => set({ mine: get('mine') ? null : '1' })} aria-pressed={!!get('mine')} className={clsx('btn btn-sm', get('mine') ? 'border border-cyan/50 bg-cyan/10 text-fg' : 'btn-ghost')}><Filter className="size-3.5" /> My departments</button>
+              <button onClick={() => set({ mine: get('mine') ? null : '1' })} aria-pressed={!!get('mine')} className={clsx('btn btn-sm', get('mine') ? 'border border-cyan/50 bg-cyan/10 text-cyan' : 'btn-ghost')}><Filter className="size-3.5" /> My departments</button>
             )}
             {activeFilters.length > 0 && <button onClick={() => setParams(new URLSearchParams(view !== 'table' ? { view } : {}), { replace: true })} className="btn btn-quiet btn-sm"><X className="size-3.5" /> Clear filters</button>}
             <div className="ml-auto flex items-center gap-2">
@@ -193,22 +193,22 @@ export default function Petitions() {
                   <option value="urgency:asc">Most urgent first</option>
                   <option value="confidence:desc">Highest confidence</option>
                   <option value="status:asc">Status</option>
-                  <option value="department:asc">Department, A to Z</option>
+                  <option value="department:asc">Department A–Z</option>
                 </select>
               </label>
               <Segmented label="View" value={view} onChange={(v) => set({ view: v === 'table' ? null : v })} options={[{ value: 'table', label: 'Table' }, { value: 'cards', label: 'Cards' }]} />
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">
-            <span className="field-label">Saved views</span>
+            <span className="kicker">Saved views</span>
             {savedViews.map((v) => (
               <span key={v.id} className="inline-flex items-center overflow-hidden rounded-full border border-line-2 text-xs">
-                <button onClick={() => setParams(new URLSearchParams(v.query), { replace: true })} className={clsx('px-3 py-1 hover:bg-tint/5', currentQuery === v.query && 'bg-cyan/10 text-fg')}>{v.name}</button>
+                <button onClick={() => setParams(new URLSearchParams(v.query), { replace: true })} className={clsx('px-3 py-1 hover:bg-tint/5', currentQuery === v.query && 'bg-cyan/10 text-cyan')}>{v.name}</button>
                 <button onClick={() => deleteView(v.id)} className="border-l border-line-2 px-1.5 py-1 text-dim hover:text-crit" aria-label={`Delete view ${v.name}`}><Trash2 className="size-3" /></button>
               </span>
             ))}
             {activeFilters.length > 0 && (viewName == null ? (
-              <button onClick={() => setViewName(activeFilters.map((k) => get(k)).join(', ').slice(0, 40))} className="btn btn-quiet btn-sm"><BookmarkPlus className="size-3.5" /> Save current filters</button>
+              <button onClick={() => setViewName(activeFilters.map((k) => get(k)).join(' · ').slice(0, 40))} className="btn btn-quiet btn-sm"><BookmarkPlus className="size-3.5" /> Save current filters</button>
             ) : (
               <form onSubmit={(e) => { e.preventDefault(); if (viewName.trim()) { saveView(viewName.trim(), currentQuery); toast('success', 'View saved', viewName.trim()) } setViewName(null) }} className="flex items-center gap-1.5">
                 <input autoFocus aria-label="View name" className="field h-8 w-48 py-0 text-xs" value={viewName} onChange={(e) => setViewName(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && setViewName(null)} />
@@ -235,7 +235,7 @@ export default function Petitions() {
         ) : (
           <>
             <div className="flex items-center justify-between px-4 py-2.5 text-xs text-muted">
-              <span>Showing <span className="text-fg">{(current - 1) * size + 1} to {Math.min(current * size, filtered.length)}</span> of {filtered.length}{filtered.length !== petitions.length && ` (filtered from ${petitions.length})`}</span>
+              <span>Showing <span className="text-fg">{(current - 1) * size + 1}–{Math.min(current * size, filtered.length)}</span> of {filtered.length}{filtered.length !== petitions.length && ` (filtered from ${petitions.length})`}</span>
               <span className="hidden items-center gap-1 sm:flex">{view === 'table' ? <List className="size-3.5" /> : <LayoutGrid className="size-3.5" />}{view === 'table' ? 'Table view' : 'Card view'}</span>
             </div>
             {selected.size > 0 && (
@@ -257,7 +257,7 @@ export default function Petitions() {
                   <span key={n} className="flex items-center gap-1">
                     {i > 0 && n - arr[i - 1] > 1 && <span className="px-1 text-dim">…</span>}
                     <button onClick={() => set({ page: String(n) }, true)} aria-current={n === current ? 'page' : undefined}
-                      className={clsx('grid size-8 place-items-center rounded-lg text-xs', n === current ? 'bg-cyan/15 font-semibold text-fg' : 'text-muted hover:bg-tint/5')}>{n}</button>
+                      className={clsx('grid size-8 place-items-center rounded-lg text-xs', n === current ? 'bg-cyan/15 font-semibold text-cyan' : 'text-muted hover:bg-tint/5')}>{n}</button>
                   </span>
                 ))}
               </div>

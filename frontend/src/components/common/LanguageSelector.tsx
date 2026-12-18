@@ -29,20 +29,20 @@ export function LanguageSelector({ compact, align = 'right' }: { compact?: boole
       <AnimatePresence>
         {open && (
           <motion.ul role="listbox" aria-label={t('common.language')} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
-            className={clsx('panel-solid absolute z-[1300] mt-2 max-h-[70vh] w-64 overflow-auto p-1.5 shadow-card', align === 'right' ? 'right-0' : 'left-0')}>
+            className={clsx('panel-solid absolute z-[1300] mt-2 max-h-[70vh] w-64 overflow-auto p-1.5 shadow-2xl', align === 'right' ? 'right-0' : 'left-0')}>
             {LANGUAGES.map((l) => (
               <li key={l.code}>
                 <button role="option" aria-selected={l.code === current.code} onClick={() => { void setLanguage(l.code); setOpen(false) }}
                   className={clsx('flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-tint/5', l.code === current.code && 'bg-cyan/10')}>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium" lang={l.code}>{l.native}</span>
-                    <span className="text-[12px] text-dim">{l.english}{l.coverage === 'partial' && ', partial'}</span>
+                    <span className="text-[11px] text-dim">{l.english}{l.coverage === 'partial' && ' · partial'}</span>
                   </span>
-                  {l.code === current.code && <Check className="size-4 text-fg" />}
+                  {l.code === current.code && <Check className="size-4 text-cyan" />}
                 </button>
               </li>
             ))}
-            <li className="border-t border-line px-3 pt-2 pb-1 text-[12px] leading-snug text-dim">Interface translations only. Complaint text is shown as written; translations of complaints come from the backend.</li>
+            <li className="border-t border-line px-3 pt-2 pb-1 text-[11px] leading-snug text-dim">Interface translations only. Complaint text is shown as written; translations of complaints come from the backend.</li>
           </motion.ul>
         )}
       </AnimatePresence>

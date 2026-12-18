@@ -99,7 +99,7 @@ export default function PetitionDetail() {
   async function decideDuplicate(m: DuplicateMatch, d: DuplicateDecision) {
     if (!p) return
     if (d === 'confirmed') {
-      const ok = await confirm({ title: 'Confirm duplicate?', body: <>Mark <span className="font-mono text-fg">{m.reference_code}</span> as describing the same incident as <span className="font-mono text-fg">{p.reference_code}</span>. Both stay open; they will be handled together.</>, confirmLabel: 'Confirm duplicate' })
+      const ok = await confirm({ title: 'Confirm duplicate?', body: <>Mark <span className="font-mono text-cyan">{m.reference_code}</span> as describing the same incident as <span className="font-mono text-cyan">{p.reference_code}</span>. Both stay open; they will be handled together.</>, confirmLabel: 'Confirm duplicate' })
       if (!ok) return
     }
     setBusyDup(m.reference_code)
@@ -126,19 +126,19 @@ export default function PetitionDetail() {
       ) : (
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-sm text-fg">{p.reference_code}</span>
+            <span className="font-mono text-sm text-cyan">{p.reference_code}</span>
             <StatusBadge status={p.status} />
             <UrgencyBadge urgency={officialUrgency(p)} />
             <DepartmentBadge department={officialDepartment(p)} />
-            {p.incident_id && <button onClick={() => setTab('duplicates')} className="inline-flex items-center gap-1 rounded-full bg-violet/15 px-2.5 py-0.5 text-xs font-medium text-violet "><GitMerge className="size-3" />{p.incident_id}</button>}
-            {(p.reopened_count ?? 0) > 0 && <span className="rounded-full bg-crit/15 px-2.5 py-0.5 text-xs font-medium text-crit ">Reopened by citizen</span>}
+            {p.incident_id && <button onClick={() => setTab('duplicates')} className="inline-flex items-center gap-1 rounded-full bg-violet/15 px-2.5 py-0.5 text-xs font-medium text-violet ring-1 ring-violet/40"><GitMerge className="size-3" />{p.incident_id}</button>}
+            {(p.reopened_count ?? 0) > 0 && <span className="rounded-full bg-crit/15 px-2.5 py-0.5 text-xs font-medium text-crit ring-1 ring-crit/40">Reopened by citizen</span>}
             <button onClick={() => { toggleBookmark(p.reference_code); toast('info', isBookmarked(p.reference_code) ? 'Bookmark removed' : 'Bookmarked', p.reference_code) }} aria-pressed={isBookmarked(p.reference_code)} className="btn btn-ghost btn-sm ml-auto">
-              <Bookmark className={`size-3.5 ${isBookmarked(p.reference_code) ? 'fill-current text-fg' : ''}`} />{isBookmarked(p.reference_code) ? 'Bookmarked' : 'Bookmark'}
+              <Bookmark className={`size-3.5 ${isBookmarked(p.reference_code) ? 'fill-current text-cyan' : ''}`} />{isBookmarked(p.reference_code) ? 'Bookmarked' : 'Bookmark'}
             </button>
           </div>
           <h1 className="mt-2 text-2xl font-semibold sm:text-[28px]">{p.title || p.summary}</h1>
           <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
-            <span className="inline-flex items-center gap-1.5"><MapPin className="size-4" />{p.location_name ?? 'No location'}{p.location_is_demo && <span className="text-[12px] text-med">(approx. demo location)</span>}</span>
+            <span className="inline-flex items-center gap-1.5"><MapPin className="size-4" />{p.location_name ?? 'No location'}{p.location_is_demo && <span className="text-[11px] text-med">(approx. demo location)</span>}</span>
             <span className="inline-flex items-center gap-1.5"><CalendarDays className="size-4" />{fmtDateTime(p.created_at)}</span>
             <span className="inline-flex items-center gap-1.5"><Clock className="size-4" />Updated {timeAgo(p.updated_at ?? p.created_at)}</span>
             {p.assignee && <span className="inline-flex items-center gap-1.5"><UserCog className="size-4" />{p.assignee}</span>}
@@ -160,16 +160,16 @@ export default function PetitionDetail() {
           {tab === 'overview' && (
             <>
           <Panel title="Original petition" icon={<FileText className="size-4 text-muted" />} subtitle="As submitted by the citizen"
-            actions={p && <span className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2 py-1 text-xs text-muted"><Languages className="size-3.5" />{langByCode(p.language ?? 'en').native}, {langByCode(p.language ?? 'en').english}</span>}>
+            actions={p && <span className="inline-flex items-center gap-1.5 rounded-lg border border-line px-2 py-1 text-xs text-muted"><Languages className="size-3.5" />{langByCode(p.language ?? 'en').native} · {langByCode(p.language ?? 'en').english}</span>}>
             {loading || !p ? <div className="space-y-2"><Skeleton className="h-4" /><Skeleton className="h-4 w-5/6" /><Skeleton className="h-4 w-2/3" /></div> : (
               <>
                 <p className="leading-relaxed whitespace-pre-line text-fg/90" dir="auto" lang={p.language ?? undefined}>{p.text}</p>
                 {p.address && <p className="mt-3 text-xs text-muted">Address / landmark (staff only): {p.address}</p>}
                 {p.language && p.language !== 'en' && (
                   <div className="mt-4 rounded-xl border border-line bg-bg-2/60 p-4">
-                    <p className="field-label flex items-center gap-1.5"><Languages className="size-3" /> English translation</p>
+                    <p className="kicker flex items-center gap-1.5"><Languages className="size-3" /> English translation</p>
                     {p.translated_text
-                      ? <><p className="mt-1.5 text-sm leading-relaxed">{p.translated_text}</p><p className="mt-1.5 text-[12px] text-dim">{IS_MOCK ? 'Hand-written translation in the synthetic dataset.' : 'Provided by the backend.'}</p></>
+                      ? <><p className="mt-1.5 text-sm leading-relaxed">{p.translated_text}</p><p className="mt-1.5 text-[11px] text-dim">{IS_MOCK ? 'Hand-written translation in the synthetic dataset.' : 'Provided by the backend.'}</p></>
                       : <p className="mt-1.5 text-sm text-med">Translation unavailable. {IS_MOCK ? 'Demo mode does not translate new submissions.' : 'The backend did not return a translation.'}</p>}
                   </div>
                 )}
@@ -195,12 +195,12 @@ export default function PetitionDetail() {
             <>
           {p && <Panel title="Status history" icon={<Tag className="size-4 text-muted" />}><StatusTimeline p={p} /></Panel>}
               <Panel title="Internal notes" icon={<FileText className="size-4 text-muted" />}>
-                {p.notes?.length ? <ul className="space-y-2">{[...p.notes].reverse().map((n, i) => <li key={i} className="rounded-xl bg-bg-2/60 p-3 text-sm"><p>{n.text}</p><p className="mt-1 text-[12px] text-dim">{n.author}, {fmtDateTime(n.at)}</p></li>)}</ul> : <p className="text-sm text-muted">No notes yet. Add one from Officer review.</p>}
+                {p.notes?.length ? <ul className="space-y-2">{[...p.notes].reverse().map((n, i) => <li key={i} className="rounded-xl bg-bg-2/60 p-3 text-sm"><p>{n.text}</p><p className="mt-1 text-[11px] text-dim">{n.author} · {fmtDateTime(n.at)}</p></li>)}</ul> : <p className="text-sm text-muted">No notes yet. Add one from Officer review.</p>}
               </Panel>
-              <Panel title="Previous petitions from this area" subtitle={`${p.location_name?.split(',')[0]}, ${officialDepartment(p) ?? 'all departments'}`} bodyClass="p-0">
+              <Panel title="Previous petitions from this area" subtitle={`${p.location_name?.split(',')[0]} · ${officialDepartment(p) ?? 'all departments'}`} bodyClass="p-0">
                 <ul className="divide-y divide-line">
                   {petitions.filter((x) => x.reference_code !== p.reference_code && x.location_name === p.location_name && officialDepartment(x) === officialDepartment(p) && x.created_at < p.created_at).slice(0, 8).map((x) => (
-                    <li key={x.reference_code}><RLink to={`/admin/petitions/${x.reference_code}`} className="flex items-center gap-3 px-5 py-3 text-sm hover:bg-tint/[0.03]"><span className="font-mono text-xs text-fg">{x.reference_code}</span><span className="min-w-0 flex-1 truncate">{x.summary}</span><StatusBadge status={x.status} /><span className="text-xs text-dim">{timeAgo(x.created_at)}</span></RLink></li>
+                    <li key={x.reference_code}><RLink to={`/admin/petitions/${x.reference_code}`} className="flex items-center gap-3 px-5 py-3 text-sm hover:bg-tint/[0.03]"><span className="font-mono text-xs text-cyan">{x.reference_code}</span><span className="min-w-0 flex-1 truncate">{x.summary}</span><StatusBadge status={x.status} /><span className="text-xs text-dim">{timeAgo(x.created_at)}</span></RLink></li>
                   ))}
                   {!petitions.some((x) => x.reference_code !== p.reference_code && x.location_name === p.location_name && officialDepartment(x) === officialDepartment(p) && x.created_at < p.created_at) && <li className="px-5 py-6 text-center text-sm text-muted">No earlier petitions of this department from this area.</li>}
                 </ul>
@@ -208,7 +208,7 @@ export default function PetitionDetail() {
             </>
           )}
           {tab === 'location' && p && (
-            <Panel title="Location" icon={<MapPin className="size-4 text-muted" />} subtitle={`${p.location_name ?? ''}${p.location_is_demo ? ', approximate demo location' : ''}`} bodyClass="p-0">
+            <Panel title="Location" icon={<MapPin className="size-4 text-muted" />} subtitle={`${p.location_name ?? ''}${p.location_is_demo ? ' · approximate demo location' : ''}`} bodyClass="p-0">
               {p.latitude != null && p.longitude != null ? <div className="h-[420px]"><BaseMap center={[p.latitude, p.longitude]} zoom={15}><ClusteredMarkers petitions={petitions.filter((x) => x.location_name === p.location_name)} selected={p.reference_code} /></BaseMap></div> : <p className="p-6 text-sm text-muted">No coordinates provided.</p>}
             </Panel>
           )}
@@ -220,7 +220,7 @@ export default function PetitionDetail() {
             {recs == null ? <Skeleton className="h-28" /> : recs.length ? (
               <div className="space-y-3">{recs.map((r) => <RecommendationCard key={r.id} r={r} compact />)}</div>
             ) : <p className="p-2 text-sm text-muted">No pattern-based recommendation for this petition.</p>}
-            <Link to="/admin/recommendations" className="mt-3 inline-block text-[13px] font-medium underline underline-offset-4">See all recommendations</Link>
+            <Link to="/admin/recommendations" className="mt-3 inline-block text-xs text-cyan hover:underline">All recommendations →</Link>
           </Panel>
         </div>
       </div>
