@@ -7,15 +7,22 @@ React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · i18next · 
 
 ---
 
-## Design system (Ink)
+## Design system (Almanac)
 
-The interface uses the **Ink** design system: white paper, black ink, one font (Epilogue), and hairline rules. Teal appears only for one meaning, "resolved". Dark mode is derived from the same tokens.
+The interface is styled like a reference book. The paper is cool slate, and every working surface is a pale printed sheet with a firm ink rule at its top. Text is blue-black. Headings use Hanken Grotesk, body text uses Newsreader, and all figures use IBM Plex Mono so numbers line up. Corners are square. Deep magenta is the only colour; it marks the main action, link underlines and the one data series a chart is about. Dark mode is the same design on night slate.
 
 - The tokens are in `src/styles/tokens.css`, and the base rules are in `src/styles/base.css`.
-- `src/index.css` maps the app's colour names (`bg-card`, `text-muted`, `text-crit` and so on) onto those tokens. Its first lines record the design decisions.
-- Urgency and status are shown by weight and fill, never by colour. Critical is solid ink, High and Medium are outlined, and Resolved is pale teal.
-- The home page's signature is the route that one real demo petition took: Report, Triage, Connect, Decide. Every value on it comes from that petition.
-- The illustrative testimonials were removed from the home page, so no invented quotes are shown, even labelled ones.
+- `src/index.css` maps the app's colour names (`bg-card`, `text-muted`, `bg-cyan` and so on) onto those tokens. Its first lines record the design decisions.
+- Urgency and status are shown by fill and outline, not colour.
+- The home page is a set of questions a citizen would ask, each answered with real demo data:
+  - the record of one petition, event by event
+  - departments as a table
+  - figures with one large chart of petitions received each day
+  - the city map
+  - recent reports as a table
+  - the FAQ
+- The hero is a desk where a citizen can track a petition by reference or start a report. The header has the same tracking search on every page.
+- No invented quotes or testimonials are shown.
 
 ## 1. Install and run (Windows PowerShell)
 

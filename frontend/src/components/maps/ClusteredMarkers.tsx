@@ -11,7 +11,7 @@ import { StatusBadge, UrgencyBadge } from '../ui/Badges'
 
 const CELL = 58 // px grid for clustering
 
-// Ink markers: urgency is weight (ink fill for Critical, an outline for the rest), never a colour.
+// Markers: urgency is weight (ink fill for Critical, an outline for the rest), never a colour.
 function dotIcon(u: Urgency, selected: boolean) {
   const size = selected ? 22 : 16
   const fill = u === 'Critical' ? 'var(--cp-fg)' : u === 'High' ? 'var(--cp-muted)' : 'var(--cp-card)'

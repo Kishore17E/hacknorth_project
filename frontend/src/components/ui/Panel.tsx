@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-/** A section on paper: heading over a hairline. Icons are accepted but not drawn (Ink keeps headings type-only). */
+/** A section printed on the sheet: a firm ink rule at its head. Icons are accepted but not drawn (headings stay type-only). */
 export function Panel({ title, subtitle, icon: _icon, actions, children, className = '', bodyClass = 'p-5' }: { title?: ReactNode; subtitle?: ReactNode; icon?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; bodyClass?: string }) {
   return (
     <section className={`panel overflow-hidden ${className}`}>

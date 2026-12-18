@@ -17,9 +17,9 @@ export function DepartmentBars({ data, onSelect, height = 260, grouped }: { data
           <YAxis {...AXIS} allowDecimals={false} />
           <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
           <Legend wrapperStyle={legendStyle} iconType="circle" iconSize={8} />
-          <Bar isAnimationActive={false} dataKey="total" name="Total" fill="var(--cp-line-2)" radius={[5, 5, 0, 0]} maxBarSize={22} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { department: Department }).department)} />
-          <Bar isAnimationActive={false} dataKey="resolved" name="Resolved" fill="var(--cp-ok)" radius={[5, 5, 0, 0]} maxBarSize={22} />
-          <Bar isAnimationActive={false} dataKey="open" name="Open" fill="var(--cp-fg)" radius={[5, 5, 0, 0]} maxBarSize={22} />
+          <Bar isAnimationActive={false} dataKey="total" name="Total" fill="var(--cp-line-2)" radius={0} maxBarSize={22} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { department: Department }).department)} />
+          <Bar isAnimationActive={false} dataKey="resolved" name="Resolved" fill="var(--cp-ok)" radius={0} maxBarSize={22} />
+          <Bar isAnimationActive={false} dataKey="open" name="Open" fill="var(--cp-fg)" radius={0} maxBarSize={22} />
         </BarChart>
       </ResponsiveContainer>
     )
@@ -31,7 +31,7 @@ export function DepartmentBars({ data, onSelect, height = 260, grouped }: { data
         <XAxis dataKey="department" {...AXIS} interval={0} tick={{ fontSize: 11 }} tickFormatter={shortDept} />
         <YAxis {...AXIS} allowDecimals={false} />
         <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
-        <Bar isAnimationActive={false} dataKey="total" name="Petitions" radius={[6, 6, 0, 0]} maxBarSize={44} cursor={onSelect ? 'pointer' : undefined}
+        <Bar isAnimationActive={false} dataKey="total" name="Petitions" radius={0} maxBarSize={44} cursor={onSelect ? 'pointer' : undefined}
           onClick={(d: unknown) => onSelect?.((d as { department: Department }).department)}>
           {data.map((d) => <Cell key={d.department} fill={DEPT_META[d.department].color} fillOpacity={1} />)}
         </Bar>
@@ -102,7 +102,7 @@ export function StatusBars({ data, onSelect, height = 220 }: { data: { status: S
         <XAxis type="number" {...AXIS} allowDecimals={false} />
         <YAxis type="category" dataKey="status" {...AXIS} width={92} tick={{ fill: 'var(--cp-dim)', fontSize: 12 }} />
         <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
-        <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={[0, 6, 6, 0]} barSize={16} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { status: Status }).status)}>
+        <Bar isAnimationActive={false} dataKey="count" name="Petitions" radius={0} barSize={16} cursor={onSelect ? 'pointer' : undefined} onClick={(d: unknown) => onSelect?.((d as { status: Status }).status)}>
           {data.map((d) => <Cell key={d.status} fill={STATUS_META[d.status].color} />)}
         </Bar>
       </BarChart>
@@ -119,8 +119,8 @@ export function WorkloadStacked({ data, height = 260 }: { data: ({ department: D
         <YAxis {...AXIS} allowDecimals={false} />
         <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(146,164,184,0.06)' }} />
         <Legend wrapperStyle={legendStyle} iconType="circle" iconSize={8} />
-        {(['Critical', 'High', 'Medium', 'Low'] as Urgency[]).map((u, i, arr) => (
-          <Bar isAnimationActive={false} key={u} dataKey={u} stackId="w" fill={URGENCY_META[u].color} maxBarSize={44} radius={i === arr.length - 1 ? [6, 6, 0, 0] : 0} />
+        {(['Critical', 'High', 'Medium', 'Low'] as Urgency[]).map((u) => (
+          <Bar isAnimationActive={false} key={u} dataKey={u} stackId="w" fill={URGENCY_META[u].color} maxBarSize={44} radius={0} />
         ))}
       </BarChart>
     </ResponsiveContainer>
